@@ -15,7 +15,7 @@ size_categories:
 
 # KOLLEMA in one page
 
-Numbered sheets of 40 Herculaneum papyri: 58,228 crops of 192 voxels, 17,901 cm2 of sheet, for training models that have to keep two touching sheets apart. The long text is [README.md](README.md), the origin of every part stands in [ANCESTRY.md](ANCESTRY.md).
+Numbered sheets of 40 Herculaneum papyri: 58,228 crops of 192 voxels, 17,901 cm2 of sheet, an experiment, to train surface models. It is a first pass and there are errors in it. The long text is [README.md](README.md), the origin of every part stands in [ANCESTRY.md](ANCESTRY.md).
 
 | | |
 |---|---|
@@ -26,22 +26,24 @@ Numbered sheets of 40 Herculaneum papyri: 58,228 crops of 192 voxels, 17,901 cm2
 | voxel size | 8.14 to 9.60 um |
 | download | 6.1 GB in 42 archives of at most 1 GB, a sample of 32 MB to try. archives.csv lists size and hash |
 | scans | not in here, read from the public bucket by the loader |
-| made by | a computer, from the scans and winding surface model v3. No sheet was traced by hand, nobody checked the labels by hand |
+| made by | a computer, from the scans and winding surface model v3. On 39 of the 40 papyri the labels were held against surfaces that other people published, the README has the numbers |
 
 ## Good for
 
 - training and testing surface and winding models on scans of 8 to 10 um
 - a loss on pairs of points: together on one sheet, apart on two that touch
-- asking any surface model how often it joins two sheets (exam.py)
+- asking a surface model how often it joins two touching sheets (exam.py, my own test, [EXAM.md](EXAM.md) says what it cannot see)
 
 ## Not good for
 
+- ground truth: the labels are computed, no sheet was traced. Pretrain on them or mix them with cleaner labels
 - judging winding surface model v3, the labels come from it
 - counting the turns of a scroll across crops: a number holds inside one crop (in PHercParis4 it is the turn)
 - the highest third of the 13 scrolls of the 3D ink prize, it is not in here
 
 ## Known faults
 
+- Numbers jump onto the next sheet where layers are pressed or fan out, in some places with code 1 too. Three of three crops drawn by lot have such a place, see the first picture of the README. How many there are in the whole set is not known yet.
 - Two points on one sheet of somebody else's surfaces get two numbers here in 0.00 to 3.19 of 100 pairs, by part. PHercParis4 is the weakest. The table by papyrus is in ANCESTRY.md.
 - Where two sheets are pressed into one and v3 sees one, the label sees one too.
 

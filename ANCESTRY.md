@@ -30,11 +30,11 @@ The next version can pick its blocks by the share of papyrus in the scan. Then n
 | blocks.csv | the places, picked where ATLAS-30K has many patches | MIT | [page of ATLAS-30K](https://huggingface.co/datasets/Qualzz20/ATLAS-30K) |
 | volumes.csv, reserved.csv | addresses of the scans, their number of planes, the rule for the reserved third | facts | open data bucket, [prize page](https://scrollprize.org/prizes) |
 | exam/PHerc0139.npz, exam/PHerc0172.npz | points on 37 and 44 wraps that the organisers published | CC BY-NC 4.0 | LICENSE.txt of the open data bucket |
-| exam/PHerc1756p.npz | node numbers, file names and hashes of surfaces that Qual published. No coordinate | none stated | [README of his upload](https://dl.ash2txt.org/community-uploads/qual/PHerc1756p/sandwich-v5/README.md) |
+| exam/PHerc1756p.npz | node numbers, file names and hashes of surfaces that Qual published. No coordinate | none stated | [README of that upload](https://dl.ash2txt.org/community-uploads/qual/PHerc1756p/sandwich-v5/README.md) |
 | windows.py | follows targets() of atlas-mini-h | MIT | [atlas-mini-h](https://github.com/Qualzz/atlas-mini-h) |
 | small_net.safetensors, small_net.py, train.py | a decoder in the form of atlas-mini-h, trained here with its loss and its augmentation | MIT | [atlas-mini-h](https://github.com/Qualzz/atlas-mini-h) |
 | exam_reference.json | results of atlas-mini-h, AtlasTopoNet and winding surface model v3 in the exam, numbers only | MIT, MIT, none stated | [atlas-mini-h](https://github.com/Qualzz/atlas-mini-h), [AtlasTopoNet](https://huggingface.co/LeeXiangNO1/atlas-topo-net), [model v3](https://huggingface.co/scrollprize/winding_surface_model_v3) |
-| images/hero.jpg, images/wall.jpg, images/nets.jpg | scan data, in the first also labels of ATLAS-30K, in the last also what atlas-mini-h sees | CC BY-NC 4.0, MIT | as above |
+| images/hero.jpg, images/wall.jpg | scan data with the labels of this set | CC BY-NC 4.0 | as above |
 | sheets.py, pairs.py, exam.py, prove_reserved.py | nothing | | |
 
 Read by the programs or used on the way, and not in this release:
@@ -42,8 +42,8 @@ Read by the programs or used on the way, and not in this release:
 | what | for what | licence | where it is written |
 |---|---|---|---|
 | [backbone of the small net](https://huggingface.co/scrollprize/g256_compassrope_qknorm_step_781000), DINOvol g256 step 781,000 | read from Hugging Face by small_net.py and checked by its hash | none stated | its page has no licence and no README |
-| [surfaces of PHerc1756p](https://dl.ash2txt.org/community-uploads/qual/PHerc1756p/sandwich-v5/) by Qual | read from his address by exam.py and checked by their hashes. He fitted them on the predictions of his own net | none stated | README of his upload |
-| surfaces of PHerc1756p, PHerc1585p and cass94snumero by Forrest | the small net that votes in five flat blocks learned from them | none stated | [his uploads](https://dl.ash2txt.org/community-uploads/forrest/) hold no README and no licence |
+| [surfaces of PHerc1756p](https://dl.ash2txt.org/community-uploads/qual/PHerc1756p/sandwich-v5/) by Qual | read from the public address by exam.py and checked by their hashes. They were fitted on the predictions of Qual's own net | none stated | README of that upload |
+| surfaces of PHerc1756p, PHerc1585p and cass94snumero by Forrest | the small net that votes in five flat blocks learned from them | none stated | [the uploads](https://dl.ash2txt.org/community-uploads/forrest/) hold no README and no licence |
 | ATLAS-30K, surfaces of six flat blocks by Forrest, of cass94snumero by Qual | measuring | MIT, none stated, none stated | as above, [README of cass94snumero](https://dl.ash2txt.org/community-uploads/qual/cass94snumero/sandwich-cass94/README.md) |
 | published wraps and hand annotations of PHercParis4 | measuring, and a few settings of that part | CC BY-NC 4.0 | LICENSE.txt of the open data bucket |
 

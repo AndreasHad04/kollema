@@ -1,4 +1,74 @@
 {
+ "atlas-mini-h as published": {
+  "PHerc1756p": {
+   "auc": 0.8899,
+   "apart90": 0.5822,
+   "together50": 0.8939,
+   "apart50": 0.6053,
+   "reached": 0.9998,
+   "all_pairs": 0.5394,
+   "runs": [
+    0.5822
+   ]
+  },
+  "PHerc0139": {
+   "auc": 0.866,
+   "apart90": 0.5178,
+   "together50": 0.79,
+   "apart50": 0.7758,
+   "reached": 0.9963,
+   "all_pairs": 0.3721,
+   "runs": [
+    0.5178
+   ]
+  },
+  "PHerc0172": {
+   "auc": 0.8018,
+   "apart90": 0.3645,
+   "together50": 0.6719,
+   "apart50": 0.7852,
+   "reached": 0.998,
+   "all_pairs": 0.1763,
+   "runs": [
+    0.3645
+   ]
+  }
+ },
+ "AtlasTopoNet as published": {
+  "PHerc1756p": {
+   "auc": 0.9029,
+   "apart90": 0.6085,
+   "together50": 0.8843,
+   "apart50": 0.6461,
+   "reached": 0.9996,
+   "all_pairs": 0.571,
+   "runs": [
+    0.6085
+   ]
+  },
+  "PHerc0139": {
+   "auc": 0.8698,
+   "apart90": 0.4901,
+   "together50": 0.7833,
+   "apart50": 0.8157,
+   "reached": 0.9909,
+   "all_pairs": 0.3233,
+   "runs": [
+    0.4901
+   ]
+  },
+  "PHerc0172": {
+   "auc": 0.8094,
+   "apart90": 0.3514,
+   "together50": 0.7021,
+   "apart50": 0.7849,
+   "reached": 0.9955,
+   "all_pairs": 0.1711,
+   "runs": [
+    0.3514
+   ]
+  }
+ },
  "small net trained on ATLAS-30K": {
   "PHerc1756p": {
    "auc": 0.8898,
@@ -81,6 +151,41 @@
    ]
   }
  },
+ "the grey of the scan itself, no model": {
+  "PHerc1756p": {
+   "auc": 0.5017,
+   "apart90": 0.1053,
+   "together50": 0.3892,
+   "apart50": 0.6095,
+   "reached": 1.0,
+   "all_pairs": 0.0999,
+   "runs": [
+    0.1053
+   ]
+  },
+  "PHerc0139": {
+   "auc": 0.5344,
+   "apart90": 0.1284,
+   "together50": 0.5248,
+   "apart50": 0.5179,
+   "reached": 1.0,
+   "all_pairs": 0.1112,
+   "runs": [
+    0.1284
+   ]
+  },
+  "PHerc0172": {
+   "auc": 0.5034,
+   "apart90": 0.1026,
+   "together50": 1.0,
+   "apart50": 0.0,
+   "reached": 1.0,
+   "all_pairs": 0.092,
+   "runs": [
+    0.1026
+   ]
+  }
+ },
  "the net of this release, 12,000 steps": {
   "PHerc1756p": {
    "auc": 0.9524,
@@ -116,76 +221,6 @@
    ]
   }
  },
- "atlas-mini-h as published": {
-  "PHerc1756p": {
-   "auc": 0.8899,
-   "apart90": 0.5822,
-   "together50": 0.8939,
-   "apart50": 0.6053,
-   "reached": 0.9998,
-   "all_pairs": 0.5394,
-   "runs": [
-    0.5822
-   ]
-  },
-  "PHerc0139": {
-   "auc": 0.866,
-   "apart90": 0.5178,
-   "together50": 0.79,
-   "apart50": 0.7758,
-   "reached": 0.9963,
-   "all_pairs": 0.3721,
-   "runs": [
-    0.5178
-   ]
-  },
-  "PHerc0172": {
-   "auc": 0.8018,
-   "apart90": 0.3645,
-   "together50": 0.6719,
-   "apart50": 0.7852,
-   "reached": 0.998,
-   "all_pairs": 0.1763,
-   "runs": [
-    0.3645
-   ]
-  }
- },
- "AtlasTopoNet as published": {
-  "PHerc1756p": {
-   "auc": 0.9029,
-   "apart90": 0.6085,
-   "together50": 0.8843,
-   "apart50": 0.6461,
-   "reached": 0.9996,
-   "all_pairs": 0.571,
-   "runs": [
-    0.6085
-   ]
-  },
-  "PHerc0139": {
-   "auc": 0.8698,
-   "apart90": 0.4901,
-   "together50": 0.7833,
-   "apart50": 0.8157,
-   "reached": 0.9909,
-   "all_pairs": 0.3233,
-   "runs": [
-    0.4901
-   ]
-  },
-  "PHerc0172": {
-   "auc": 0.8094,
-   "apart90": 0.3514,
-   "together50": 0.7021,
-   "apart50": 0.7849,
-   "reached": 0.9955,
-   "all_pairs": 0.1711,
-   "runs": [
-    0.3514
-   ]
-  }
- },
  "winding surface model v3, source of the labels": {
   "PHerc1756p": {
    "auc": 0.9574,
@@ -218,41 +253,6 @@
    "all_pairs": 0.5536,
    "runs": [
     0.7595
-   ]
-  }
- },
- "the grey of the scan itself, no model": {
-  "PHerc1756p": {
-   "auc": 0.5017,
-   "apart90": 0.1053,
-   "together50": 0.3892,
-   "apart50": 0.6095,
-   "reached": 1.0,
-   "all_pairs": 0.0999,
-   "runs": [
-    0.1053
-   ]
-  },
-  "PHerc0139": {
-   "auc": 0.5344,
-   "apart90": 0.1284,
-   "together50": 0.5248,
-   "apart50": 0.5179,
-   "reached": 1.0,
-   "all_pairs": 0.1112,
-   "runs": [
-    0.1284
-   ]
-  },
-  "PHerc0172": {
-   "auc": 0.5034,
-   "apart90": 0.1026,
-   "together50": 1.0,
-   "apart50": 0.0,
-   "reached": 1.0,
-   "all_pairs": 0.092,
-   "runs": [
-    0.1026
    ]
   }
  }
