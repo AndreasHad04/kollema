@@ -1,205 +1,258 @@
 {
  "small net trained on ATLAS-30K": {
   "PHerc1756p": {
-   "auc": 0.8791,
-   "apart90": 0.5421,
-   "together50": 0.8463,
-   "apart50": 0.7235,
-   "reached": 0.9955,
+   "auc": 0.8898,
+   "apart90": 0.5904,
+   "together50": 0.8603,
+   "apart50": 0.7185,
+   "reached": 0.9979,
+   "all_pairs": 0.5421,
    "runs": [
-    0.5523,
-    0.5309,
-    0.5432
+    0.5984,
+    0.5794,
+    0.5935
    ]
   },
   "PHerc0139": {
-   "auc": 0.8159,
-   "apart90": 0.3002,
-   "together50": 0.6971,
-   "apart50": 0.8414,
-   "reached": 0.9819,
+   "auc": 0.8606,
+   "apart90": 0.4833,
+   "together50": 0.7656,
+   "apart50": 0.8301,
+   "reached": 0.9948,
+   "all_pairs": 0.3002,
    "runs": [
-    0.2886,
-    0.3016,
-    0.3103
+    0.4734,
+    0.4781,
+    0.4985
    ]
   },
   "PHerc0172": {
-   "auc": 0.7146,
-   "apart90": 0.0988,
-   "together50": 0.5048,
-   "apart50": 0.8859,
-   "reached": 0.9651,
+   "auc": 0.7996,
+   "apart90": 0.281,
+   "together50": 0.6367,
+   "apart50": 0.8624,
+   "reached": 0.9918,
+   "all_pairs": 0.0988,
    "runs": [
-    0.0969,
-    0.0985,
-    0.1009
+    0.2912,
+    0.2756,
+    0.2762
    ]
   }
  },
  "small net trained on KOLLEMA": {
   "PHerc1756p": {
-   "auc": 0.9403,
-   "apart90": 0.7935,
-   "together50": 0.7637,
+   "auc": 0.9438,
+   "apart90": 0.812,
+   "together50": 0.7738,
    "apart50": 0.9817,
    "reached": 1.0,
+   "all_pairs": 0.7935,
    "runs": [
-    0.7946,
-    0.7956,
-    0.7903
+    0.813,
+    0.8137,
+    0.8094
    ]
   },
   "PHerc0139": {
-   "auc": 0.883,
-   "apart90": 0.5542,
-   "together50": 0.6965,
-   "apart50": 0.9545,
+   "auc": 0.9106,
+   "apart90": 0.6885,
+   "together50": 0.7515,
+   "apart50": 0.9534,
    "reached": 1.0,
+   "all_pairs": 0.5542,
    "runs": [
-    0.5698,
-    0.5324,
-    0.5604
+    0.6963,
+    0.6814,
+    0.6877
    ]
   },
   "PHerc0172": {
-   "auc": 0.8154,
-   "apart90": 0.3135,
-   "together50": 0.5019,
-   "apart50": 0.9732,
+   "auc": 0.8693,
+   "apart90": 0.5029,
+   "together50": 0.6076,
+   "apart50": 0.9683,
    "reached": 1.0,
+   "all_pairs": 0.3135,
    "runs": [
-    0.3318,
-    0.3071,
-    0.3015
+    0.5038,
+    0.5078,
+    0.4972
    ]
   }
  },
  "the net of this release, 12,000 steps": {
   "PHerc1756p": {
-   "auc": 0.9493,
-   "apart90": 0.833,
-   "together50": 0.781,
-   "apart50": 0.9836,
+   "auc": 0.9524,
+   "apart90": 0.8529,
+   "together50": 0.7906,
+   "apart50": 0.9837,
    "reached": 1.0,
+   "all_pairs": 0.833,
    "runs": [
-    0.833
+    0.8529
    ]
   },
   "PHerc0139": {
-   "auc": 0.8819,
-   "apart90": 0.5489,
-   "together50": 0.7033,
-   "apart50": 0.956,
-   "reached": 0.9999,
+   "auc": 0.911,
+   "apart90": 0.6767,
+   "together50": 0.7569,
+   "apart50": 0.955,
+   "reached": 1.0,
+   "all_pairs": 0.5489,
    "runs": [
-    0.5489
+    0.6767
    ]
   },
   "PHerc0172": {
-   "auc": 0.8254,
-   "apart90": 0.348,
-   "together50": 0.5023,
-   "apart50": 0.9735,
-   "reached": 0.9998,
+   "auc": 0.871,
+   "apart90": 0.496,
+   "together50": 0.6041,
+   "apart50": 0.9703,
+   "reached": 0.9999,
+   "all_pairs": 0.348,
    "runs": [
-    0.348
+    0.496
    ]
   }
  },
  "atlas-mini-h as published": {
   "PHerc1756p": {
-   "auc": 0.8801,
-   "apart90": 0.5394,
-   "together50": 0.8799,
-   "apart50": 0.6121,
-   "reached": 0.9993,
+   "auc": 0.8899,
+   "apart90": 0.5822,
+   "together50": 0.8939,
+   "apart50": 0.6053,
+   "reached": 0.9998,
+   "all_pairs": 0.5394,
    "runs": [
-    0.5394
+    0.5822
    ]
   },
   "PHerc0139": {
-   "auc": 0.8222,
-   "apart90": 0.3721,
-   "together50": 0.7207,
-   "apart50": 0.7934,
-   "reached": 0.9811,
+   "auc": 0.866,
+   "apart90": 0.5178,
+   "together50": 0.79,
+   "apart50": 0.7758,
+   "reached": 0.9963,
+   "all_pairs": 0.3721,
    "runs": [
-    0.3721
+    0.5178
    ]
   },
   "PHerc0172": {
-   "auc": 0.7225,
-   "apart90": 0.1763,
-   "together50": 0.5299,
-   "apart50": 0.8232,
-   "reached": 0.982,
+   "auc": 0.8018,
+   "apart90": 0.3645,
+   "together50": 0.6719,
+   "apart50": 0.7852,
+   "reached": 0.998,
+   "all_pairs": 0.1763,
    "runs": [
-    0.1763
+    0.3645
    ]
   }
  },
  "AtlasTopoNet as published": {
   "PHerc1756p": {
-   "auc": 0.8911,
-   "apart90": 0.571,
-   "together50": 0.8693,
-   "apart50": 0.6524,
-   "reached": 0.9959,
+   "auc": 0.9029,
+   "apart90": 0.6085,
+   "together50": 0.8843,
+   "apart50": 0.6461,
+   "reached": 0.9996,
+   "all_pairs": 0.571,
    "runs": [
-    0.571
+    0.6085
    ]
   },
   "PHerc0139": {
-   "auc": 0.8197,
-   "apart90": 0.3233,
-   "together50": 0.7104,
-   "apart50": 0.8331,
-   "reached": 0.9575,
+   "auc": 0.8698,
+   "apart90": 0.4901,
+   "together50": 0.7833,
+   "apart50": 0.8157,
+   "reached": 0.9909,
+   "all_pairs": 0.3233,
    "runs": [
-    0.3233
+    0.4901
    ]
   },
   "PHerc0172": {
-   "auc": 0.7227,
-   "apart90": 0.1711,
-   "together50": 0.557,
-   "apart50": 0.8227,
-   "reached": 0.9734,
+   "auc": 0.8094,
+   "apart90": 0.3514,
+   "together50": 0.7021,
+   "apart50": 0.7849,
+   "reached": 0.9955,
+   "all_pairs": 0.1711,
    "runs": [
-    0.1711
+    0.3514
    ]
   }
  },
  "winding surface model v3, source of the labels": {
   "PHerc1756p": {
-   "auc": 0.9546,
-   "apart90": 0.9583,
-   "together50": 0.9225,
-   "apart50": 0.9323,
+   "auc": 0.9574,
+   "apart90": 0.9649,
+   "together50": 0.9267,
+   "apart50": 0.9339,
    "reached": 0.9999,
+   "all_pairs": 0.9583,
    "runs": [
-    0.9583
+    0.9649
    ]
   },
   "PHerc0139": {
-   "auc": 0.9086,
-   "apart90": 0.7546,
-   "together50": 0.8612,
-   "apart50": 0.8751,
-   "reached": 0.9999,
+   "auc": 0.9275,
+   "apart90": 0.8439,
+   "together50": 0.8823,
+   "apart50": 0.8898,
+   "reached": 1.0,
+   "all_pairs": 0.7546,
    "runs": [
-    0.7546
+    0.8439
    ]
   },
   "PHerc0172": {
-   "auc": 0.8734,
-   "apart90": 0.5536,
-   "together50": 0.7972,
-   "apart50": 0.882,
-   "reached": 0.9962,
+   "auc": 0.9136,
+   "apart90": 0.7595,
+   "together50": 0.8482,
+   "apart50": 0.8904,
+   "reached": 0.9999,
+   "all_pairs": 0.5536,
    "runs": [
-    0.5536
+    0.7595
+   ]
+  }
+ },
+ "the grey of the scan itself, no model": {
+  "PHerc1756p": {
+   "auc": 0.5017,
+   "apart90": 0.1053,
+   "together50": 0.3892,
+   "apart50": 0.6095,
+   "reached": 1.0,
+   "all_pairs": 0.0999,
+   "runs": [
+    0.1053
+   ]
+  },
+  "PHerc0139": {
+   "auc": 0.5344,
+   "apart90": 0.1284,
+   "together50": 0.5248,
+   "apart50": 0.5179,
+   "reached": 1.0,
+   "all_pairs": 0.1112,
+   "runs": [
+    0.1284
+   ]
+  },
+  "PHerc0172": {
+   "auc": 0.5034,
+   "apart90": 0.1026,
+   "together50": 1.0,
+   "apart50": 0.0,
+   "reached": 1.0,
+   "all_pairs": 0.092,
+   "runs": [
+    0.1026
    ]
   }
  }

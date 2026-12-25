@@ -41,7 +41,7 @@ python train.py my_windows my_net.safetensors --steps 400
 NET=my_net.safetensors python exam.py small_net.py --windows 16 --name my_net
 ```
 
-These are the exam for our net, a short training on those 78 windows, and the exam for the net that comes out of it. 400 steps take 98 seconds on an RTX PRO 6000. After them the net keeps 59, 20 and 20 of 100 touching pairs apart (PHerc1756p, PHerc0139, PHerc0172). 16 windows are few, so these numbers scatter: small_net.safetensors reads 77, 42 and 39 on them and 83.3, 54.9 and 34.8 on all 160.
+These are the exam for our net, a short training on those 78 windows, and the exam for the net that comes out of it. 400 steps take 98 seconds on an RTX PRO 6000. After them the net keeps 53, 23 and 29 of 100 touching pairs apart (PHerc1756p, PHerc0139, PHerc0172). 16 windows are few, so these numbers scatter: small_net.safetensors reads 79, 46 and 51 on them and 85.3, 67.7 and 49.6 on all 160.
 
 ## Why
 
@@ -49,7 +49,19 @@ A surface model rarely misses a sheet that lies alone. It fails where two sheets
 
 The same small network (atlas-mini-h by Qualzz, same steps, same loss) was trained on ATLAS-30K and on KOLLEMA. Then every net was asked for pairs of points on surfaces that other people made: on PHerc1756p [surfaces that Qual published](https://dl.ash2txt.org/community-uploads/qual/PHerc1756p/sandwich-v5/), fitted on the predictions of his own net, on PHerc0139 and PHerc0172 the published wraps of the organisers. Of 100 pairs on two touching sheets, this many are kept apart while 90 of 100 pairs on one sheet still hang together:
 
-| touching pairs kept apart, of 100 | PHerc1756p | PHerc0139 | PHerc0172 |
+| touching pairs kept apart, of 100, both points on papyrus | PHerc1756p | PHerc0139 | PHerc0172 |
+|---|---:|---:|---:|
+| small net trained on ATLAS-30K | 59.0 | 48.3 | 28.1 |
+| small net trained on KOLLEMA | 81.2 | 68.8 | 50.3 |
+| the net of this release, 12,000 steps | 85.3 | 67.7 | 49.6 |
+| atlas-mini-h as published | 58.2 | 51.8 | 36.4 |
+| AtlasTopoNet as published | 60.9 | 49.0 | 35.1 |
+| winding surface model v3, source of the labels | 96.5 | 84.4 | 75.9 |
+| the grey of the scan itself, no model | 10.5 | 12.8 | 10.3 |
+
+These surfaces run through the air in places, and we found that in our own exam: on PHerc1756p, PHerc0139 and PHerc0172 the scan shows no papyrus at one point or both in 4, 13 and 29 of 100 one-sheet pairs. Such pairs do not count any more, by one rule for all three papyri and from the scan alone. With all pairs, the exam as it was before, every net reads lower:
+
+| touching pairs kept apart, of 100, all pairs | PHerc1756p | PHerc0139 | PHerc0172 |
 |---|---:|---:|---:|
 | small net trained on ATLAS-30K | 54.2 | 30.0 | 9.9 |
 | small net trained on KOLLEMA | 79.3 | 55.4 | 31.4 |
@@ -57,16 +69,24 @@ The same small network (atlas-mini-h by Qualzz, same steps, same loss) was train
 | atlas-mini-h as published | 53.9 | 37.2 | 17.6 |
 | AtlasTopoNet as published | 57.1 | 32.3 | 17.1 |
 | winding surface model v3, source of the labels | 95.8 | 75.5 | 55.4 |
+| the grey of the scan itself, no model | 10.0 | 11.1 | 9.2 |
 
-The first two lines are the fair comparison: one net, 3,000 steps, about as many windows, the mean of three runs, and two runs of one line differ by 3.7 points at most. Both sets got the targets of the trainer of atlas-mini-h, where only what lies near a labelled sheet, or is dark, has an answer. PHerc0139 and PHerc0172 have no labels here and were taken out of ATLAS-30K for this test, PHerc1756p was left out of both. The windows of the second line are the best of five ways that we tried, and this exam chose among them. [All five](#what-we-tried) keep more sheets apart than the first line, on every papyrus.
+The rule: the scan is smoothed, its level between air and papyrus is Otsu's threshold over the 160 windows of a papyrus, and within 2.5 voxels of both points something has to be brighter than that. No model has a say. 9,189, 8,316 and 6,858 of 9,600 one-sheet pairs are left on the three papyri, and 9,214, 8,231 and 7,047 touching pairs. `python exam.py --check-pairs` finds the pairs again from the scan, `--all-pairs` gives the second table. The first two lines with another level between air and papyrus (PHerc1756p, PHerc0139 and PHerc0172):
+
+| level | trained on ATLAS-30K | trained on KOLLEMA |
+|---|---|---|
+| 4 grey levels lower | 58.8, 47.6 and 26.4 | 81.1, 68.3 and 49.3 |
+| 4 grey levels higher | 59.2, 49.1 and 30.3 | 81.3, 69.3 and 51.5 |
+
+The first two lines of the big tables are the fair comparison: one net, 3,000 steps, about as many windows, the mean of three runs, and two runs of one line differ by 2.5 points at most. Both sets got the targets of the trainer of atlas-mini-h, where only what lies near a labelled sheet, or is dark, has an answer. PHerc0139 and PHerc0172 have no labels here and were taken out of ATLAS-30K for this test, PHerc1756p was left out of both. The windows of the second line are the best of five ways that we tried, and this exam chose among them, when all pairs still counted. Both readings choose the same. [All five](#what-we-tried) keep more sheets apart than the first line, on every papyrus.
 
 ![What the nets see](images/nets.jpg)
 
-*One window of 128 voxels from every exam papyrus. A colour is a piece of the net's surface that hangs together at the level where 90 of 100 pairs on one sheet hold, so two sheets in one colour are joined. Nobody picked the windows: all 160 of a papyrus were put in order by how many more touching pairs the second net keeps apart than the first, and the one in the middle is shown.*
+*One window of 128 voxels from every exam papyrus. A colour is a piece of the net's surface that hangs together at the level where 90 of 100 pairs on one sheet hold, so two sheets in one colour are joined. Nobody picked the windows: all windows of a papyrus were put in order by how many more touching pairs the second net keeps apart than the first, and the one in the middle is shown. Counted are pairs with both points on papyrus.*
 
 The net of this release learned for 12,000 steps from 6,000 windows in proportion to the crops. Its length was fixed before it started. It stands beside atlas-mini-h as published (20,000 steps) and answers one question only: which net to download. The two published nets learned from ATLAS-15K, the smaller set before ATLAS-30K. It holds 1,178 patches of PHerc0139, so they had seen that papyrus and ours had not.
 
-PHerc1756p leans towards us: six of the papyri our net learned from were scanned in the same way. On PHerc1756p the places where v3 sees a surface of Qual change to the next sheet are left out, because a net would be marked wrong there for being right. Without this filter both lines read lower and the order stays: 35.2 for the net trained on ATLAS-30K, 59.0 for the one trained on KOLLEMA. Winding surface model v3 is the much larger model that the labels come from, its line shows how far there still is to go for a small one.
+PHerc1756p leans towards us: six of the papyri our net learned from were scanned in the same way. On PHerc1756p the places where v3 sees a surface of Qual change to the next sheet are left out, because a net would be marked wrong there for being right. Without this filter both lines read lower and the order stays: 40.6 for the net trained on ATLAS-30K, 62.2 for the one trained on KOLLEMA. Winding surface model v3 is the much larger model that the labels come from, its line shows how far there still is to go for a small one.
 
 |  | ATLAS-30K | KOLLEMA |
 |---|---:|---:|
@@ -156,16 +176,16 @@ The 32 papyri one by one stand in [ANCESTRY.md](ANCESTRY.md), from 0.00 (PHerc04
 
 ## What we tried
 
-Five ways to make training windows from our labels, each with the same net and 3,000 steps, read in the same exam. Each of its three papyri alone would have chosen the first way, so the other two test that choice. The last line is a control: the patches of ATLAS-30K at our places. It shows that the places alone do not help.
+Five ways to make training windows from our labels, each with the same net and 3,000 steps, read in the same exam. Each of its three papyri alone would have chosen the first way, in both readings, so the other two test that choice. The table counts pairs with both points on papyrus. The last line is a control: the patches of ATLAS-30K at our places. It shows that the places alone do not help.
 
 | training windows | PHerc1756p | PHerc0139 | PHerc0172 | runs |
 |---|---:|---:|---:|---:|
-| as for ATLAS-30K, the second line above | 79.3 | 55.4 | 31.4 | 3 |
-| the same places, only as many labelled sheets as a window of ATLAS-30K has | 74.6 | 48.6 | 21.5 | 1 |
-| the same places, the space between two sheets as background | 74.5 | 47.1 | 21.6 | 3 |
-| the space between two sheets as background, as many windows from every papyrus | 71.4 | 44.8 | 18.4 | 3 |
-| the same, only the 32 papyri with blocks at the places of ATLAS-30K, labels of the first count | 69.2 | 44.4 | 15.1 | 3 |
-| control: the patches of ATLAS-30K themselves, at the places of the line above | 45.9 | 24.6 | 9.5 | 3 |
+| as for ATLAS-30K, the second line above | 81.2 | 68.8 | 50.3 | 3 |
+| the same places, only as many labelled sheets as a window of ATLAS-30K has | 77.3 | 64.1 | 47.3 | 1 |
+| the same places, the space between two sheets as background | 77.1 | 63.1 | 44.9 | 3 |
+| the space between two sheets as background, as many windows from every papyrus | 74.4 | 61.2 | 45.3 | 3 |
+| the same, only the 32 papyri with blocks at the places of ATLAS-30K, labels of the first count | 72.0 | 61.7 | 44.7 | 3 |
+| control: the patches of ATLAS-30K themselves, at the places of the line above | 52.6 | 44.1 | 19.6 | 3 |
 
 ## Where it comes from
 

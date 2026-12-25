@@ -3,8 +3,13 @@
     python exam.py my_model.py              my_model.py has predict(scan) with scan uint8 (128, 128, 128), axes z y x. It gives back an array of the same shape, 0 to 1, high on the sheet
     python exam.py my_model.py --pad 32     predict gets 192 voxels a side and gives back 192, the middle 128 count
     python exam.py                          no model: the grey of the scan itself, has to land at chance
+    python exam.py my_model.py --all-pairs  counts the pairs with a point in the air too, see below
+    python exam.py --check-pairs            finds out again from the scan which pairs have both points on papyrus, and compares with the files
 
 A pair hangs together at a level when both points lie in one connected piece of the band at that level (26 neighbours). apart90 is the share of two-sheet pairs that are apart where 90 of 100 one-sheet pairs still hang together.
+The surfaces of others run through the air in places, so a pair counts only when the scan shows papyrus at both of its points. One rule for every object, from the scan alone, no model has a say: the scan is smoothed (gauss of 1 voxel),
+its level between air and papyrus is Otsu's threshold over all windows of the object (masked voxels, value 0, left out), and within 2.5 voxels of both points something has to be brighter than that level.
+The files in exam/ hold the level (middle) and which pairs count (one_on, two_on), the same ones for every model.
 The scan crops are read from the public bucket once and kept in --cache. For PHerc1756p the exam holds no coordinates, only node numbers (sheet, row, column) in the surfaces that Qual published. They are read once
 from his public address (119 MB) and checked by their hashes. If the address does not answer or a file has changed, that third is left out and the script says so. Needs numpy, scipy, tifffile and what sheets.py needs for the scan"""
 import argparse
@@ -47,6 +52,26 @@ def strength(job):
         a, b = m[tuple(v[:, 0].T)], m[tuple(v[:, 1].T)]
         s[(a == b) & (a > 0)] = t
     return s
+
+
+def smooth(ct):
+    return nd.gaussian_filter(ct.astype(np.float32), 1)
+
+
+def middle(windows):
+    """the grey level between air and papyrus: Otsu's threshold over all windows of an object, smoothed, masked voxels left out"""
+    h = np.zeros(256)
+    for ct in windows:
+        h += np.bincount(np.rint(smooth(ct)[ct > 0]).astype(int).clip(0, 255), minlength=256)
+    w, u = np.cumsum(h / h.sum()), np.cumsum(h / h.sum() * np.arange(256))
+    with np.errstate(divide='ignore', invalid='ignore'):
+        return int(np.nanargmax((u[-1] * w - u) ** 2 / (w * (1 - w))))
+
+
+def on_papyrus(ct, pairs, level):
+    """does the scan show papyrus within 2.5 voxels of both points"""
+    v = np.clip(np.rint(pairs).astype(int), 2, N - 3)[:, :, None] + BALL
+    return (smooth(ct)[v[..., 0], v[..., 1], v[..., 2]].max(-1) > level).all(1)
 
 
 def numbers(one, two):
@@ -103,7 +128,7 @@ def places(q, cache):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('model', nargs='?'), ap.add_argument('--pad', type=int, default=0), ap.add_argument('--cache', type=Path, default=HERE / 'cache'), ap.add_argument('--procs', type=int, default=8)
-    ap.add_argument('--objects', nargs='+', default=['PHerc0139', 'PHerc0172', 'PHerc1756p']), ap.add_argument('--windows', type=int, default=160), ap.add_argument('--name', default='your model')
+    ap.add_argument('--objects', nargs='+', default=['PHerc0139', 'PHerc0172', 'PHerc1756p']), ap.add_argument('--windows', type=int, default=160), ap.add_argument('--all-pairs', action='store_true'), ap.add_argument('--check-pairs', action='store_true'), ap.add_argument('--name', default='your model')
     a = ap.parse_args()
     if a.model:
         s = importlib.util.spec_from_file_location('model', a.model)
@@ -139,20 +164,32 @@ def main():
         W = range(min(a.windows, len(q['low'])))
         with ThreadPoolExecutor(4) as t:
             list(t.map(crop, W))
-        J = []
+        if a.check_pairs:
+            assert not a.pad and len(W) == len(q['low']), 'the level needs all windows, without --pad'
+            level = middle(crop(w) for w in W)
+            on = [np.concatenate([on_papyrus(crop(w), p[k == w], level) for w in W]) for p, k in ((one, q['one_window']), (two, q['two_window']))]
+            was = [np.concatenate([m[k == w] for w in W]) for m, k in ((q['one_on'], q['one_window']), (q['two_on'], q['two_window']))]
+            print(f"{o}: level {level}, in the file {q['middle']}. Pairs that count: on one sheet {on[0].sum()} of {len(one)}, on two that touch {on[1].sum()} of {len(two)}, otherwise than in the file {sum((a != b).sum() for a, b in zip(on, was))}", flush=True)
+            continue
+        J, on, part = [], [], slice(a.pad, a.pad + N)
         for w in W:
             band = np.asarray(predict(crop(w)), np.float32)
             assert band.shape == (side,) * 3, f'predict gave {band.shape}, not {(side,) * 3}'
-            band = band[a.pad:a.pad + N, a.pad:a.pad + N, a.pad:a.pad + N].astype(np.float16)
-            J += [(band, one[q['one_window'] == w]), (band, two[q['two_window'] == w])]
+            band = band[part, part, part].astype(np.float16)
+            for pairs, k, counts in ((one, q['one_window'], q['one_on']), (two, q['two_window'], q['two_on'])):
+                J.append((band, pairs[k == w])), on.append(counts[k == w])
         with Pool(a.procs) as p:
             R = p.map(strength, J, chunksize=1)
-        mine[o] = numbers(np.concatenate(R[::2]), np.concatenate(R[1::2]))
-    table[a.name if a.model else 'the scan itself, no model'] = mine
-    wide = max(map(len, [*table, 'touching sheets kept apart, of 100'])) + 1
+        every = numbers(np.concatenate(R[::2]), np.concatenate(R[1::2]))
+        R = [s[k] for s, k in zip(R, on)]
+        mine[o] = numbers(np.concatenate(R[::2]), np.concatenate(R[1::2])) | {'all_pairs': every['apart90']}
+    if a.check_pairs:
+        return
+    table[a.name if a.model else 'the grey of the scan itself, no model'] = mine
+    wide, key = max(map(len, [*table, 'touching sheets kept apart, of 100'])) + 1, 'all_pairs' if a.all_pairs else 'apart90'
     print(f"{'touching sheets kept apart, of 100':{wide}s}" + ''.join(f'{o:>12s}' for o in a.objects) + '   together and apart at 0.5')
     for k, r in table.items():
-        print(f'{k:{wide}s}' + ''.join(f"{100 * r[o]['apart90']:12.1f}" if o in r else f"{'':12s}" for o in a.objects) + '   ' + ', '.join(f"{100 * r[o]['together50']:.0f} {100 * r[o]['apart50']:.0f}" for o in a.objects if o in r))
+        print(f'{k:{wide}s}' + ''.join(f"{100 * r[o][key]:12.1f}" if o in r else f"{'':12s}" for o in a.objects) + '   ' + ', '.join(f"{100 * r[o]['together50']:.0f} {100 * r[o]['apart50']:.0f}" for o in a.objects if o in r))
     (HERE / 'exam_last.json').write_text(json.dumps(mine, indent=1))
 
 
