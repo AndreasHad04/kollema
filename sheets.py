@@ -29,6 +29,12 @@ def labels(file):
     return {k: np.moveaxis(v, 2, int(q['axis'])) for k, v in (('phase', phase), ('number', number), ('code', code))}
 
 
+def meshes(file, **how):
+    """every sheet of a label file as a mesh: vertices, faces, normals, flat coordinates, trust. See meshes.py"""
+    import meshes
+    return meshes.meshes(file, **how)
+
+
 @lru_cache(8)
 def volume_of(name):
     import zarr

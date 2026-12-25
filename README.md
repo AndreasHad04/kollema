@@ -13,8 +13,9 @@ A kollema was one sheet of papyrus, glued to the next one to make a roll.
 - **58,228 crops** of 192 voxels (8.14 to 9.60 um a voxel) from **40 papyri** (parts A and B of one papyrus counted apart, as ATLAS-30K does), **17,901 cm2** of sheet.
 - In a crop every sheet that could be followed is drawn and has a number, 18 sheets pass through a crop on average. The number tells which sheet comes next.
 - Between two neighbours the label is a phase that rises from 0 on one sheet to 1 on the next. 666,677 of these spaces are thinner than 20 voxels.
+- Every sheet is a mesh too, 1,045,152 of them with normals and flat coordinates. One command makes them from the labels on your machine, so there is nothing more to download.
 - Where there is no answer the label says so, and why.
-- A table of 12,904,096 pairs of points, 2,329,120 of them on two sheets that touch.
+- A table of 12,904,096 pairs of points: 2,329,120 on two sheets that touch, 10,574,976 on one sheet with the way along it.
 - An exam on three papyri that are not in the training part, for any model, with one command.
 
 ![One crop of every papyrus](images/wall.jpg)
@@ -23,7 +24,7 @@ A kollema was one sheet of papyrus, glued to the next one to make a roll.
 
 ## Try it
 
-160 crops, 4 of every papyrus, with every program, the exam and the net, in 29 MB. Python 3.12 or newer:
+160 crops, 4 of every papyrus, with every program, the exam and the net, in 32 MB. Python 3.12 or newer:
 
 ```
 curl -LO https://github.com/AndreasHad04/kollema/releases/latest/download/kollema_sample.zip
@@ -98,6 +99,12 @@ PHerc1756p leans towards us: six of the papyri our net learned from were scanned
 | voxels of such a window with an answer, percent | 36 | 70 |
 | sheets with a number | none | all |
 | pairs of points on two touching sheets | none | 2,329,120 |
+| pairs of places on one sheet with the way along it | 587,529 | 10,574,976 |
+| that way in mm, median and longest | 50 and 353 | 24 and 216 |
+| meshes with normals and flat coordinates | 29,359 | 1,045,152 |
+| mean size of a mesh, cm2 | 0.11 | 0.020, a sheet ends where the crop ends |
+| change of a length on the flat piece, percent, median and 99 of 100 triangles | 2.3 and 43.0 | 0.3 and 2.6 |
+| traced fibres | 101,264 | none |
 
 ATLAS-30K is the work of Qual (MIT) and was the reason to make this. 34 of the papyri here are in ATLAS-30K too, and in 32 of them the blocks were put where it has many patches. Its surfaces measure these labels and are not in them.
 
@@ -107,12 +114,29 @@ ATLAS-30K is the work of Qual (MIT) and was the reason to make this. 34 of the p
 
 ```python
 import sheets
-q = sheets.labels("labels/PHerc0125/PHerc0125_z10944_y04800_x04800.npz")
+q = sheets.labels("labels/PHerc0125/PHerc0125_z10752_y04800_x05184.npz")
 q["phase"], q["number"], q["code"]                          # three arrays of 192 x 192 x 192, axes z y x
-ct = sheets.scan("PHerc0125", (10944, 4800, 4800))          # the same crop of the public scan
+ct = sheets.scan("PHerc0125", (10752, 4800, 5184))          # the same crop of the public scan
 ```
 
 `code` is 1 where the label is trusted, 2 where two numbers contradict each other, 3 where the papyrus between two sheets does not weigh one sheet, 4 where the surface may change from one sheet to the next, 5 where the surface is as smooth as a sample holder, 0 where there is no answer.
+
+Every sheet of a crop as a mesh:
+
+```python
+for m in sheets.meshes("labels/PHerc0125/PHerc0125_z10752_y04800_x05184.npz"):
+    m["number"], m["xyz"], m["faces"], m["normals"], m["flat"], m["code"]
+```
+
+`xyz` are the vertices in voxels of the scan (x y z), one every 2 voxels, where the phase is whole. `normals` point to the sheet with the next higher number, `flat` is the place on the unrolled piece in voxels, `code` says for every vertex how far the space on its two sides is trusted. Where the label has a hole the mesh has one. It takes about a second a crop and needs scipy.
+
+```
+python meshes.py labels my_meshes --part PHerc0125
+python meshes.py labels my_atlas --part PHerc0125 --atlas
+python meshes.py labels my_segments --part PHerc0125 --tifxyz
+```
+
+The first writes the meshes of a part as npz files. The second writes its trusted sheets as the two tables of ATLAS-30K, with the same columns, types and meanings, so that programs written for that set read them (needs `pip install pyarrow`). The third writes a folder a sheet that VC3D opens.
 
 ```
 python windows.py labels my_windows --n 2000
@@ -122,17 +146,20 @@ python exam.py my_model.py
 
 The first line makes windows of 128 voxels for train.py and for the trainer of atlas-mini-h, the second draws the table of pairs again from the labels, the third is the exam for your model. For the whole set clone this repository and unpack the archives beside the programs, each one brings its part of `labels/`. The folder of the sample has a crops.csv of its own with its 160 crops, so the archives do not belong there.
 
+In pairs.csv.gz `apart` is 0 for two points on one sheet and 1 for two sheets that touch. `straight_voxels` is the straight line between them, `along_voxels` and `along_mm` the way along the sheet. For two points in one crop that is the shortest way over the mesh, round its holes. For two crops (seven flat blocks and PHercParis4) it is the length of the line on the large flat sheet that both lie on, across its holes (pieces.npz holds the measure of these sheets).
+
 `my_model.py` needs one function `predict(scan)`. The scan crops come from the public bucket. For PHerc1756p the exam holds no coordinates, only the numbers of the nodes, and reads the 156 files of Qual from his public address, once (119 MB). If that address does not answer, the exam says so and goes on with the other two papyri.
 
 | file | what it holds |
 |---|---|
-| kollema_sample.zip (29 MB) | 160 crops, 4 of every papyrus, with every program, the exam and the net |
+| kollema_sample.zip (32 MB) | 160 crops, 4 of every papyrus, with every program, the exam and the net |
 | labels_*.zip (6.1 GB in 42 files) | one papyrus a file, PHercParis4 in 3, at most 1 GB each. To unpack beside the programs |
 | pairs.csv.gz | 12,904,096 pairs of points |
 | archives.csv, SHA256SUMS | content, size and hash of every download, the most useful first |
 | crops.csv, volumes.csv | the crops, and the address of every scan |
-| sheets.py, requirements.txt | the loader, 46 lines, and what it needs |
+| sheets.py, requirements.txt | the loader, 52 lines, and what it needs |
 | windows.py, pairs.py | training windows and pairs from the labels |
+| meshes.py | every sheet as a mesh, tables for programs of ATLAS-30K, folders for VC3D |
 | exam.py, exam/ | the exam and its points |
 | train.py | the training of the small net |
 | CARD.md | the set on one page |
@@ -176,6 +203,14 @@ The 32 papyri one by one stand in [ANCESTRY.md](ANCESTRY.md), from 0.00 (PHerc04
 - A number holds inside a crop. In the next crop the same sheet can have another number. In PHercParis4 the numbers are the turns of the scroll.
 - PHercParis4 is the weakest part. Of the 43,826 crops that surfaces of others cross, 2,065 have more than 5 of 100 pairs numbered otherwise, and 1,425 of those lie in PHercParis4.
 - The highest third of the 13 scrolls that the 3D ink prize keeps back is not touched, not by a label, not by what v3 read for the count, not by the net. `python prove_reserved.py labels` shows it from the files.
+
+Meshes and ways, checked on crops drawn by lot, 1,587 of them for the meshes:
+
+- The vertices lie where number plus phase is whole, to 0.01 voxels in 99 of 100. The normals differ from the gradient of number plus phase by 1.4 and 3.3 degrees (median and 90 of 100).
+- None of 304,734,378 triangles is turned over on the flat piece, and no face lies over one of 61,016 holes. A length changes by 0.3 and 2.6 percent on the flat piece (median and 99 of 100 triangles), by the same rule 2.3 and 43.0 on 2,958 patches of ATLAS-30K.
+- Where both sets have the same sheet on the same scan the normals differ by 2.5 and 5.3 degrees (median and 90 of 100, 1,042,012 vertices of ATLAS-30K).
+- The shortest ways in one crop agree with an exact method (Mitchell, Mount and Papadimitriou, pygeodesic) within 0.2 percent on 98 of 100 pairs (2,364 pairs). The ways between two crops agree with it within 0.6 percent on 90 of 100 pairs in the seven flat blocks and within 5.5 in PHercParis4, counted where the line crosses no hole.
+- 693 pairs of ATLAS-30K have both centres on one of our large pieces of PHercParis4. Our way is 0.996 times theirs (median, and 90 of 100 lie in 0.96 to 1.01).
 
 ## What we tried
 
