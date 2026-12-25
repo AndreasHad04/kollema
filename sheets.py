@@ -1,5 +1,6 @@
 """One crop of the set as arrays, axes z y x. Labels need numpy, the scan needs: pip install "vc-delta3d[zarr]" fsspec aiohttp (Python 3.12 or newer)"""
 import csv
+import time
 from functools import lru_cache
 from pathlib import Path
 
@@ -35,5 +36,11 @@ def volume_of(name):
 
 
 def scan(volume, low, side=N):
-    """the same crop of the public scan, low is z y x"""
-    return np.asarray(volume_of(volume)[tuple(slice(int(v), int(v) + side) for v in low)])
+    """the same crop of the public scan, low is z y x. On a slow line a read can run out of time, then it is asked again"""
+    for wait in (2, 10, 30, 90, 0):
+        try:
+            return np.asarray(volume_of(volume)[tuple(slice(int(v), int(v) + side) for v in low)])
+        except Exception as e:
+            if not wait or isinstance(e, KeyError):
+                raise
+            time.sleep(wait)

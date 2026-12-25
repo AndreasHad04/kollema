@@ -19,7 +19,7 @@ Numbered sheets of 40 Herculaneum papyri: 58,228 crops of 192 voxels, 17,901 cm2
 
 | | |
 |---|---|
-| one example | a cube of 192 voxels, 20 numbered sheets on average, the space between two neighbours as a phase from 0 to 1, a code that says where the label is trusted and why not elsewhere |
+| one example | a cube of 192 voxels, 18 numbered sheets on average, the space between two neighbours as a phase from 0 to 1, a code that says where the label is trusted and why not elsewhere |
 | training, validation, test | 50,904, 6,488 and 836 crops. PHerc1756p is the test part, of the others one block of 1,024 voxels in ten is validation |
 | pairs of points | 12,904,096, of them 2,329,120 on two sheets that touch |
 | voxel size | 8.14 to 9.60 um |

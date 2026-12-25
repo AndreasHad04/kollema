@@ -9,8 +9,8 @@ Numbered sheets of 40 Herculaneum papyri, for training models that have to keep 
 A kollema was one sheet of papyrus, glued to the next one to make a roll.
 
 - **58,228 crops** of 192 voxels (8.14 to 9.60 um a voxel) from **40 papyri** (parts A and B of one papyrus counted apart, as ATLAS-30K does), **17,901 cm2** of sheet.
-- In a crop every sheet that could be followed is drawn and has a number, 20 sheets a crop on average. The number tells which sheet comes next.
-- Between two neighbours the label is a phase that rises from 0 on one sheet to 1 on the next. 819,809 of these spaces are thinner than 20 voxels.
+- In a crop every sheet that could be followed is drawn and has a number, 18 sheets pass through a crop on average. The number tells which sheet comes next.
+- Between two neighbours the label is a phase that rises from 0 on one sheet to 1 on the next. 666,677 of these spaces are thinner than 20 voxels.
 - Where there is no answer the label says so, and why.
 - A table of 12,904,096 pairs of points, 2,329,120 of them on two sheets that touch.
 - An exam on three papyri that are not in the training part, for any model, with one command.
@@ -30,11 +30,12 @@ python windows.py labels my_windows --each 2
 python exam.py --windows 16
 ```
 
-The third line makes 78 training windows and reads the scan for them from the public bucket. The fourth is the exam without a model, that is chance.
+The third line makes 78 training windows and reads the scan for them from the public bucket. That takes some minutes, and when it is started again it goes on where it stopped. The fourth is the exam without a model, that is chance.
 
-With a CUDA card and [atlas-mini-h](https://github.com/Qualzz/atlas-mini-h) set up as its README says (the head of small_net.py names the two folders that have to be on PYTHONPATH):
+With a CUDA card: set up [atlas-mini-h](https://github.com/Qualzz/atlas-mini-h) beside this folder as its README says, in the same Python, and come back.
 
 ```
+export PYTHONPATH=$PWD/../atlas-mini-h:$PWD/../atlas-mini-h/villa/dinovol
 python exam.py small_net.py --windows 16
 python train.py my_windows my_net.safetensors --steps 400
 NET=my_net.safetensors python exam.py small_net.py --windows 16 --name my_net
@@ -108,7 +109,7 @@ The first line makes windows of 128 voxels for train.py and for the trainer of a
 | pairs.csv.gz | 12,904,096 pairs of points |
 | archives.csv, SHA256SUMS | content, size and hash of every download, the most useful first |
 | crops.csv, volumes.csv | the crops, and the address of every scan |
-| sheets.py, requirements.txt | the loader, 39 lines, and what it needs |
+| sheets.py, requirements.txt | the loader, 46 lines, and what it needs |
 | windows.py, pairs.py | training windows and pairs from the labels |
 | exam.py, exam/ | the exam and its points |
 | train.py | the training of the small net |
@@ -116,7 +117,7 @@ The first line makes windows of 128 voxels for train.py and for the trainer of a
 | ANCESTRY.md, prove_reserved.py, blocks.csv, reserved.csv, small_net_windows.csv | where every label comes from, and the proof for the reserved thirds |
 | small_net.safetensors, small_net.py | atlas-mini-h trained on this set |
 
-`crops.csv` names every crop with its scan, its place, its split (train, val, test) and how much of it is trusted. PHerc1756p is the test part, one block of 1,024 voxels in ten is val.
+`crops.csv` names every crop with its scan, its place, its split (train, val, test) and how much of it is trusted. PHerc1756p is the test part, one block of 1,024 voxels in ten is val. Its columns `sheets` and `touching` count what passes through the crop. A label file holds a few sheets more, up to 32 voxels outside, because the phase at the border needs them.
 
 ## How the labels were made
 
