@@ -6,6 +6,8 @@ Numbered sheets of 40 Herculaneum papyri, for training models that have to keep 
 
 *Left the scan, in the middle what ATLAS-30K labels there, on the right what KOLLEMA labels there. A colour is a sheet number, the space between two sheets is tinted where the label is trusted. The places were drawn by lot.*
 
+https://github.com/user-attachments/assets/6e75b5a1-03a0-4382-940f-10eeb2763aa1
+
 A kollema was one sheet of papyrus, glued to the next one to make a roll.
 
 - **58,228 crops** of 192 voxels (8.14 to 9.60 um a voxel) from **40 papyri** (parts A and B of one papyrus counted apart, as ATLAS-30K does), **17,901 cm2** of sheet.
