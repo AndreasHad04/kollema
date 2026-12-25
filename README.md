@@ -180,7 +180,7 @@ No sheet was traced and no point was marked by hand. [ANCESTRY.md](ANCESTRY.md) 
 
 ## How good they are
 
-Nobody checked these labels by hand. This is a first pass.
+The labels are computed, this is a first pass. On 39 of the 40 papyri they were held against surfaces that other people published, and the table shows how often the two disagree.
 
 How often do the surfaces of other people disagree? Two points on one of their sheets should carry one number here, two points on two of their sheets that touch should carry two. Trusted places only:
 
