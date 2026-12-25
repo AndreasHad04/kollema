@@ -43,7 +43,7 @@ python train.py my_windows my_net.safetensors --steps 400
 NET=my_net.safetensors python exam.py small_net.py --windows 16 --name my_net
 ```
 
-These are the exam for our net, a short training on those 78 windows, and the exam for the net that comes out of it. 400 steps take 98 seconds on an RTX PRO 6000. After them the net keeps 53, 23 and 29 of 100 touching pairs apart (PHerc1756p, PHerc0139, PHerc0172). 16 windows are few, so these numbers scatter: small_net.safetensors reads 79, 46 and 51 on them and 85.3, 67.7 and 49.6 on all 160. A second machine with a newer torch gave 85.3, 67.7 and 49.3.
+These are the exam for our net, a short training on those 78 windows, and the exam for the net that comes out of it. 400 steps take 98 seconds on an RTX PRO 6000. After them the net keeps 53, 23 and 29 of 100 touching pairs apart (PHerc1756p, PHerc0139, PHerc0172), in a fresh install with a newer torch 61, 31 and 23. 16 windows are few, so these numbers scatter: small_net.safetensors reads 79, 46 and 51 on them and 85.3, 67.7 and 49.6 on all 160. A second machine with a newer torch gave 85.3, 67.7 and 49.3.
 
 ## Why
 
