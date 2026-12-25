@@ -44,7 +44,7 @@ Numbered sheets of 40 Herculaneum papyri: 58,228 crops of 192 voxels, 17,901 cm2
 ## Known faults
 
 - Numbers jump onto the next sheet where layers are pressed or fan out, in some places with code 1 too. Of 30 crops drawn by lot and gone through one by one 19 have a clear jump, 15 of them in a place with code 1. The first picture of the README shows three.
-- Pairs of two crops (`far` in pairs.csv.gz) often do not lie on one sheet, because the large sheet they follow can change its layer. Held against surfaces that Forrest published it is 16 to 31 of 100 in three flat blocks. Pairs inside one crop (`near`) are not touched by this, about 2 of 100.
+- Pairs of two crops (`far` in pairs.csv.gz) often do not lie on one sheet, because the large sheet they follow can change its layer. Held against surfaces that Forrest published it is at least 7 to 11 of 100 in three flat blocks, and for another 10 to 30 those surfaces do not say. Pairs inside one crop (`near`) are not touched by this, about 1 of 100.
 - Two points on one sheet of somebody else's surfaces get two numbers here in 0.00 to 3.19 of 100 pairs, by part. PHercParis4 is the weakest. The table by papyrus is in ANCESTRY.md.
 - Where two sheets are pressed into one and v3 sees one, the label sees one too.
 
