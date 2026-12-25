@@ -28,7 +28,7 @@ For the most part the lines follow the sheets. But numbers still jump onto the n
 - Between two neighbours the label is a phase that rises from 0 on one sheet to 1 on the next. 666,677 of these spaces are thinner than 20 voxels.
 - Every sheet is a mesh too, 1,045,152 of them with normals and flat coordinates. One command makes them from the labels on your machine, so there is nothing more to download.
 - Where there is no answer the label says so, and why.
-- A table of 12,904,096 pairs of points: 2,329,120 on two sheets that touch, 10,574,976 on one sheet with the way along it.
+- A table of 12,904,096 pairs of points: 2,329,120 on two sheets that touch, 10,574,976 on one sheet with the way along it. Those of two crops are not to be used yet, see [below](#where-it-fails).
 - A small exam for surface models that asks how often two touching sheets are joined. It is my own test, [EXAM.md](EXAM.md) says how it works and what it cannot see.
 
 ![One crop of every papyrus](images/wall.jpg)
@@ -39,7 +39,8 @@ For the most part the lines follow the sheets. But numbers still jump onto the n
 
 - Numbers jump onto the next sheet where the layers are pressed or fan out. In PHerc1218 the short pink end lies on another sheet, and the yellow piece near the bottom lies on the sheet that is blue next to it. In PHerc0814 a yellow piece lies one sheet too high. In PHerc0306B the yellow line steps over at the kink.
 - The code for trusted places does not catch all of them. Three of the circled places count as trusted: the pink end, the piece that lies too high and the kink.
-- How many crops have such a place is not known yet. All three in the picture have one. A sheet cannot move by the thickness of a whole sheet within a few voxels, so a number that does will be marked as not sure (code 4). Before and after that I go through 30 crops drawn by lot by eye, and the count will stand here.
+- I went through 30 crops one by one, drawn by lot and enlarged. 19 of them have a clear jump, and in 15 it lies in a place that counts as trusted. A sheet cannot move by the thickness of a whole sheet within a few voxels, so the next version marks a number that does as not sure (code 4). Then I go through 30 other crops, and that count will stand here, good or bad.
+- **Please do not use the pairs of two crops yet** (`far` in pairs.csv.gz, 8,246,503 of the 10,574,976 pairs on one sheet). They follow one large sheet over several crops, and that sheet can change its layer on the way. Held against surfaces that Forrest published, 16 of 100 such pairs lie on two layers in PHerc1756p, 26 in cass94snumero and 31 in PHerc1585p. By Qual's surfaces it is 18 in PHerc1756p and 2 in cass94snumero, and I do not know yet why the two differ there. Of the pairs inside one crop (`near`) it is about 2 of 100 by Forrest's surfaces, and 6 and 0.4 by Qual's. I had checked how long these ways are, but not whether both ends lie on one sheet.
 - The labels come through one model. Where v3 sees one sheet instead of two everywhere, the label does too.
 - PHercParis4 is the weakest part.
 
@@ -73,7 +74,7 @@ Meshes and ways, checked on crops drawn by lot, 1,587 of them for the meshes:
 - The vertices lie where number plus phase is whole, to 0.01 voxels in 99 of 100. The normals differ from the gradient of number plus phase by 1.4 and 3.3 degrees (median and 90 of 100).
 - None of 304,734,378 triangles is turned over on the flat piece, and no face lies over one of 61,016 holes. A length changes by 0.3 and 2.6 percent on the flat piece (median and 99 of 100 triangles).
 - Where both sets have the same sheet on the same scan the normals differ by 2.5 and 5.3 degrees (median and 90 of 100, 1,042,012 vertices of ATLAS-30K).
-- The shortest ways in one crop agree with an exact method (Mitchell, Mount and Papadimitriou, pygeodesic) within 0.2 percent on 98 of 100 pairs (2,364 pairs). The ways between two crops agree with it within 0.6 percent on 90 of 100 pairs in the seven flat blocks and within 5.5 in PHercParis4, counted where the line crosses no hole.
+- The shortest ways in one crop agree with an exact method (Mitchell, Mount and Papadimitriou, pygeodesic) within 0.2 percent on 98 of 100 pairs (2,364 pairs). The ways between two crops agree with it within 0.6 percent on 90 of 100 pairs in the seven flat blocks and within 5.5 in PHercParis4, counted where the line crosses no hole. This is about the length and does not say that both ends lie on one sheet, [which often fails](#where-it-fails).
 - 693 pairs of ATLAS-30K have both centres on one of the large pieces of PHercParis4. The way here is 0.996 times theirs (median, and 90 of 100 lie in 0.96 to 1.01).
 
 ## What did not work
@@ -149,7 +150,7 @@ python exam.py my_model.py
 
 The first line makes windows of 128 voxels for train.py and for the trainer of atlas-mini-h, the second draws the table of pairs again from the labels, the third is the exam for your model. For the whole set clone this repository and unpack the archives beside the programs, each one brings its part of `labels/`. The folder of the sample has a crops.csv of its own with its 160 crops, so the archives do not belong there.
 
-In pairs.csv.gz `apart` is 0 for two points on one sheet and 1 for two sheets that touch. `straight_voxels` is the straight line between them, `along_voxels` and `along_mm` the way along the sheet. For two points in one crop that is the shortest way over the mesh, round its holes. For two crops (seven flat blocks and PHercParis4) it is the length of the line on the large flat sheet that both lie on, across its holes (pieces.npz holds the measure of these sheets).
+In pairs.csv.gz `kind` is `near` for two points in one crop and `far` for two crops (do not use the far ones yet, see [above](#where-it-fails)). `apart` is 0 for two points on one sheet and 1 for two sheets that touch. `straight_voxels` is the straight line between them, `along_voxels` and `along_mm` the way along the sheet. For two points in one crop that is the shortest way over the mesh, round its holes. For two crops (seven flat blocks and PHercParis4) it is the length of the line on the large flat sheet that both lie on, across its holes (pieces.npz holds the measure of these sheets).
 
 `my_model.py` needs one function `predict(scan)`, [EXAM.md](EXAM.md) has the rest.
 
