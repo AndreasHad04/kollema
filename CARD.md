@@ -1,0 +1,49 @@
+---
+license: mit
+pretty_name: KOLLEMA
+task_categories:
+- image-segmentation
+tags:
+- herculaneum
+- vesuvius-challenge
+- papyrus
+- ct
+- 3d
+size_categories:
+- 10K<n<100K
+---
+
+# KOLLEMA in one page
+
+Numbered sheets of 40 Herculaneum papyri: 58,228 crops of 192 voxels, 17,901 cm2 of sheet, for training models that have to keep two touching sheets apart. The long text is [README.md](README.md), the origin of every part stands in [ANCESTRY.md](ANCESTRY.md).
+
+| | |
+|---|---|
+| one example | a cube of 192 voxels, 20 numbered sheets on average, the space between two neighbours as a phase from 0 to 1, a code that says where the label is trusted and why not elsewhere |
+| training, validation, test | 50,904, 6,488 and 836 crops. PHerc1756p is the test part, of the others one block of 1,024 voxels in ten is validation |
+| pairs of points | 12,904,096, of them 2,329,120 on two sheets that touch |
+| voxel size | 8.14 to 9.60 um |
+| download | 6.1 GB in 42 archives of at most 1 GB, a sample of 29 MB to try. archives.csv lists size and hash |
+| scans | not in here, read from the public bucket by the loader |
+| made by | a computer, from the scans and winding surface model v3. No sheet was traced by hand, nobody checked the labels by hand |
+
+## Good for
+
+- training and testing surface and winding models on scans of 8 to 10 um
+- a loss on pairs of points: together on one sheet, apart on two that touch
+- asking any surface model how often it joins two sheets (exam.py)
+
+## Not good for
+
+- judging winding surface model v3, the labels come from it
+- counting the turns of a scroll across crops: a number holds inside one crop (in PHercParis4 it is the turn)
+- the highest third of the 13 scrolls of the 3D ink prize, it is not in here
+
+## Known faults
+
+- Two points on one sheet of somebody else's surfaces get two numbers here in 0.00 to 3.19 of 100 pairs, by part. PHercParis4 is the weakest. The table by papyrus is in ANCESTRY.md.
+- Where two sheets are pressed into one and v3 sees one, the label sees one too.
+
+## Licence
+
+Labels, tables, programs and the net: MIT, copyright Andreas Hadjinicolaou. The scans keep CC BY-NC 4.0 (Vesuvius Challenge and EduceLab). LICENSE names every file that stands under another licence.

@@ -1,0 +1,206 @@
+{
+ "small net trained on ATLAS-30K": {
+  "PHerc1756p": {
+   "auc": 0.8791,
+   "apart90": 0.5421,
+   "together50": 0.8463,
+   "apart50": 0.7235,
+   "reached": 0.9955,
+   "runs": [
+    0.5523,
+    0.5309,
+    0.5432
+   ]
+  },
+  "PHerc0139": {
+   "auc": 0.8159,
+   "apart90": 0.3002,
+   "together50": 0.6971,
+   "apart50": 0.8414,
+   "reached": 0.9819,
+   "runs": [
+    0.2886,
+    0.3016,
+    0.3103
+   ]
+  },
+  "PHerc0172": {
+   "auc": 0.7146,
+   "apart90": 0.0988,
+   "together50": 0.5048,
+   "apart50": 0.8859,
+   "reached": 0.9651,
+   "runs": [
+    0.0969,
+    0.0985,
+    0.1009
+   ]
+  }
+ },
+ "small net trained on KOLLEMA": {
+  "PHerc1756p": {
+   "auc": 0.9403,
+   "apart90": 0.7935,
+   "together50": 0.7637,
+   "apart50": 0.9817,
+   "reached": 1.0,
+   "runs": [
+    0.7946,
+    0.7956,
+    0.7903
+   ]
+  },
+  "PHerc0139": {
+   "auc": 0.883,
+   "apart90": 0.5542,
+   "together50": 0.6965,
+   "apart50": 0.9545,
+   "reached": 1.0,
+   "runs": [
+    0.5698,
+    0.5324,
+    0.5604
+   ]
+  },
+  "PHerc0172": {
+   "auc": 0.8154,
+   "apart90": 0.3135,
+   "together50": 0.5019,
+   "apart50": 0.9732,
+   "reached": 1.0,
+   "runs": [
+    0.3318,
+    0.3071,
+    0.3015
+   ]
+  }
+ },
+ "the net of this release, 12,000 steps": {
+  "PHerc1756p": {
+   "auc": 0.9493,
+   "apart90": 0.833,
+   "together50": 0.781,
+   "apart50": 0.9836,
+   "reached": 1.0,
+   "runs": [
+    0.833
+   ]
+  },
+  "PHerc0139": {
+   "auc": 0.8819,
+   "apart90": 0.5489,
+   "together50": 0.7033,
+   "apart50": 0.956,
+   "reached": 0.9999,
+   "runs": [
+    0.5489
+   ]
+  },
+  "PHerc0172": {
+   "auc": 0.8254,
+   "apart90": 0.348,
+   "together50": 0.5023,
+   "apart50": 0.9735,
+   "reached": 0.9998,
+   "runs": [
+    0.348
+   ]
+  }
+ },
+ "atlas-mini-h as published": {
+  "PHerc1756p": {
+   "auc": 0.8801,
+   "apart90": 0.5394,
+   "together50": 0.8799,
+   "apart50": 0.6121,
+   "reached": 0.9993,
+   "runs": [
+    0.5394
+   ]
+  },
+  "PHerc0139": {
+   "auc": 0.8222,
+   "apart90": 0.3721,
+   "together50": 0.7207,
+   "apart50": 0.7934,
+   "reached": 0.9811,
+   "runs": [
+    0.3721
+   ]
+  },
+  "PHerc0172": {
+   "auc": 0.7225,
+   "apart90": 0.1763,
+   "together50": 0.5299,
+   "apart50": 0.8232,
+   "reached": 0.982,
+   "runs": [
+    0.1763
+   ]
+  }
+ },
+ "AtlasTopoNet as published": {
+  "PHerc1756p": {
+   "auc": 0.8911,
+   "apart90": 0.571,
+   "together50": 0.8693,
+   "apart50": 0.6524,
+   "reached": 0.9959,
+   "runs": [
+    0.571
+   ]
+  },
+  "PHerc0139": {
+   "auc": 0.8197,
+   "apart90": 0.3233,
+   "together50": 0.7104,
+   "apart50": 0.8331,
+   "reached": 0.9575,
+   "runs": [
+    0.3233
+   ]
+  },
+  "PHerc0172": {
+   "auc": 0.7227,
+   "apart90": 0.1711,
+   "together50": 0.557,
+   "apart50": 0.8227,
+   "reached": 0.9734,
+   "runs": [
+    0.1711
+   ]
+  }
+ },
+ "winding surface model v3, source of the labels": {
+  "PHerc1756p": {
+   "auc": 0.9546,
+   "apart90": 0.9583,
+   "together50": 0.9225,
+   "apart50": 0.9323,
+   "reached": 0.9999,
+   "runs": [
+    0.9583
+   ]
+  },
+  "PHerc0139": {
+   "auc": 0.9086,
+   "apart90": 0.7546,
+   "together50": 0.8612,
+   "apart50": 0.8751,
+   "reached": 0.9999,
+   "runs": [
+    0.7546
+   ]
+  },
+  "PHerc0172": {
+   "auc": 0.8734,
+   "apart90": 0.5536,
+   "together50": 0.7972,
+   "apart50": 0.882,
+   "reached": 0.9962,
+   "runs": [
+    0.5536
+   ]
+  }
+ }
+}

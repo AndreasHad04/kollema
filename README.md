@@ -1,0 +1,177 @@
+# KOLLEMA
+
+Numbered sheets of 40 Herculaneum papyri, for training models that have to keep two touching sheets apart.
+
+![The same places in the scan, in ATLAS-30K and in KOLLEMA](images/hero.jpg)
+
+*Left the scan, in the middle what ATLAS-30K labels there, on the right what KOLLEMA labels there. A colour is a sheet number, the space between two sheets is tinted where the label is trusted. The places were drawn by lot.*
+
+A kollema was one sheet of papyrus, glued to the next one to make a roll.
+
+- **58,228 crops** of 192 voxels (8.14 to 9.60 um a voxel) from **40 papyri** (parts A and B of one papyrus counted apart, as ATLAS-30K does), **17,901 cm2** of sheet.
+- In a crop every sheet that could be followed is drawn and has a number, 20 sheets a crop on average. The number tells which sheet comes next.
+- Between two neighbours the label is a phase that rises from 0 on one sheet to 1 on the next. 819,809 of these spaces are thinner than 20 voxels.
+- Where there is no answer the label says so, and why.
+- A table of 12,904,096 pairs of points, 2,329,120 of them on two sheets that touch.
+- An exam on three papyri that are not in the training part, for any model, with one command.
+
+![One crop of every papyrus](images/wall.jpg)
+
+*One crop of every papyrus, drawn by lot from the better half of its crops. The figure behind the name is the number of sheets in the slice.*
+
+## Try it
+
+160 crops, 4 of every papyrus, with every program, the exam and the net, in 29 MB. Python 3.12 or newer:
+
+```
+curl -LO https://github.com/AndreasHad04/kollema/releases/latest/download/kollema_sample.zip
+unzip kollema_sample.zip && cd kollema_sample && pip install -r requirements.txt
+python windows.py labels my_windows --each 2
+python exam.py --windows 16
+```
+
+The third line makes 78 training windows and reads the scan for them from the public bucket. The fourth is the exam without a model, that is chance.
+
+With a CUDA card and [atlas-mini-h](https://github.com/Qualzz/atlas-mini-h) set up as its README says (the head of small_net.py names the two folders that have to be on PYTHONPATH):
+
+```
+python exam.py small_net.py --windows 16
+python train.py my_windows my_net.safetensors --steps 400
+NET=my_net.safetensors python exam.py small_net.py --windows 16 --name my_net
+```
+
+These are the exam for our net, a short training on those 78 windows, and the exam for the net that comes out of it. 400 steps take 98 seconds on an RTX PRO 6000. After them the net keeps 59, 20 and 20 of 100 touching pairs apart (PHerc1756p, PHerc0139, PHerc0172). 16 windows are few, so these numbers scatter: small_net.safetensors reads 77, 42 and 39 on them and 83.3, 54.9 and 34.8 on all 160.
+
+## Why
+
+A surface model rarely misses a sheet that lies alone. It fails where two sheets touch, it draws them as one. This set is made of such places: a crop is only in it when at least three spaces between neighbouring sheets are sure, and the label says which sheet is which.
+
+The same small network (atlas-mini-h by Qualzz, same steps, same loss) was trained on ATLAS-30K and on KOLLEMA. Then every net was asked for pairs of points on surfaces that other people made: on PHerc1756p [surfaces that Qual published](https://dl.ash2txt.org/community-uploads/qual/PHerc1756p/sandwich-v5/), fitted on the predictions of his own net, on PHerc0139 and PHerc0172 the published wraps of the organisers. Of 100 pairs on two touching sheets, this many are kept apart while 90 of 100 pairs on one sheet still hang together:
+
+| touching pairs kept apart, of 100 | PHerc1756p | PHerc0139 | PHerc0172 |
+|---|---:|---:|---:|
+| small net trained on ATLAS-30K | 54.2 | 30.0 | 9.9 |
+| small net trained on KOLLEMA | 79.3 | 55.4 | 31.4 |
+| the net of this release, 12,000 steps | 83.3 | 54.9 | 34.8 |
+| atlas-mini-h as published | 53.9 | 37.2 | 17.6 |
+| AtlasTopoNet as published | 57.1 | 32.3 | 17.1 |
+| winding surface model v3, source of the labels | 95.8 | 75.5 | 55.4 |
+
+The first two lines are the fair comparison: one net, 3,000 steps, about as many windows, the mean of three runs, and two runs of one line differ by 3.7 points at most. Both sets got the targets of the trainer of atlas-mini-h, where only what lies near a labelled sheet, or is dark, has an answer. PHerc0139 and PHerc0172 have no labels here and were taken out of ATLAS-30K for this test, PHerc1756p was left out of both. The windows of the second line are the best of five ways that we tried, and this exam chose among them. [All five](#what-we-tried) keep more sheets apart than the first line, on every papyrus.
+
+![What the nets see](images/nets.jpg)
+
+*One window of 128 voxels from every exam papyrus. A colour is a piece of the net's surface that hangs together at the level where 90 of 100 pairs on one sheet hold, so two sheets in one colour are joined. Nobody picked the windows: all 160 of a papyrus were put in order by how many more touching pairs the second net keeps apart than the first, and the one in the middle is shown.*
+
+The net of this release learned for 12,000 steps from 6,000 windows in proportion to the crops. Its length was fixed before it started. It stands beside atlas-mini-h as published (20,000 steps) and answers one question only: which net to download. The two published nets learned from ATLAS-15K, the smaller set before ATLAS-30K. It holds 1,178 patches of PHerc0139, so they had seen that papyrus and ours had not.
+
+PHerc1756p leans towards us: six of the papyri our net learned from were scanned in the same way. On PHerc1756p the places where v3 sees a surface of Qual change to the next sheet are left out, because a net would be marked wrong there for being right. Without this filter both lines read lower and the order stays: 35.2 for the net trained on ATLAS-30K, 59.0 for the one trained on KOLLEMA. Winding surface model v3 is the much larger model that the labels come from, its line shows how far there still is to go for a small one.
+
+|  | ATLAS-30K | KOLLEMA |
+|---|---:|---:|
+| papyri | 36 | 40 |
+| sheet surface, cm2 | 3,223 (with overlap) | 17,901 |
+| labelled pieces of sheet in a window of 128 voxels | 4.2 | 9.8 |
+| voxels of such a window with an answer, percent | 36 | 70 |
+| sheets with a number | none | all |
+| pairs of points on two touching sheets | none | 2,329,120 |
+
+ATLAS-30K is the work of Qual (MIT) and was the reason to make this. 34 of the papyri here are in ATLAS-30K too, and in 32 of them the blocks were put where it has many patches. Its surfaces measure these labels and are not in them.
+
+## Use
+
+`pip install -r requirements.txt` with Python 3.12 or newer. The labels alone need only numpy.
+
+```python
+import sheets
+q = sheets.labels("labels/PHerc0125/PHerc0125_z10944_y04800_x04800.npz")
+q["phase"], q["number"], q["code"]                          # three arrays of 192 x 192 x 192, axes z y x
+ct = sheets.scan("PHerc0125", (10944, 4800, 4800))          # the same crop of the public scan
+```
+
+`code` is 1 where the label is trusted, 2 where two numbers contradict each other, 3 where the papyrus between two sheets does not weigh one sheet, 4 where the surface may change from one sheet to the next, 5 where the surface is as smooth as a sample holder, 0 where there is no answer.
+
+```
+python windows.py labels my_windows --n 2000
+python pairs.py labels pairs.csv.gz
+python exam.py my_model.py
+```
+
+The first line makes windows of 128 voxels for train.py and for the trainer of atlas-mini-h, the second draws the table of pairs again from the labels, the third is the exam for your model. For the whole set clone this repository and unpack the archives beside the programs, each one brings its part of `labels/`. The folder of the sample has a crops.csv of its own with its 160 crops, so the archives do not belong there.
+
+`my_model.py` needs one function `predict(scan)`. The scan crops come from the public bucket. For PHerc1756p the exam holds no coordinates, only the numbers of the nodes, and reads the 156 files of Qual from his public address, once (119 MB). If that address does not answer, the exam says so and goes on with the other two papyri.
+
+| file | what it holds |
+|---|---|
+| kollema_sample.zip (29 MB) | 160 crops, 4 of every papyrus, with every program, the exam and the net |
+| labels_*.zip (6.1 GB in 42 files) | one papyrus a file, PHercParis4 in 3, at most 1 GB each. To unpack beside the programs |
+| pairs.csv.gz | 12,904,096 pairs of points |
+| archives.csv, SHA256SUMS | content, size and hash of every download, the most useful first |
+| crops.csv, volumes.csv | the crops, and the address of every scan |
+| sheets.py, requirements.txt | the loader, 39 lines, and what it needs |
+| windows.py, pairs.py | training windows and pairs from the labels |
+| exam.py, exam/ | the exam and its points |
+| train.py | the training of the small net |
+| CARD.md | the set on one page |
+| ANCESTRY.md, prove_reserved.py, blocks.csv, reserved.csv, small_net_windows.csv | where every label comes from, and the proof for the reserved thirds |
+| small_net.safetensors, small_net.py | atlas-mini-h trained on this set |
+
+`crops.csv` names every crop with its scan, its place, its split (train, val, test) and how much of it is trusted. PHerc1756p is the test part, one block of 1,024 voxels in ten is val.
+
+## How the labels were made
+
+1. Winding surface model v3 of the Vesuvius Challenge reads the scan in overlapping crops. Inside one crop it says how many sheets lie between two places.
+2. Every crop votes. Votes along a sheet say "one sheet", votes across say "the next one or a later one". One number a place is found for a whole block at once, so that as few votes as possible are broken. In five of the seven flat blocks a small net of ours votes too, on pairs of points across a hole. It learned from surfaces that Forrest published of three of them and never voted in a block it had learned from.
+3. Surfaces are drawn where the number is whole. Where a surface steps from one sheet to the next it is cut, and pieces that go on at the same height are put together. Then the sheets of a crop are numbered in their order.
+4. The papyrus between two neighbours is weighed in the scan. If it does not weigh one sheet, there may be a sheet that nobody saw, and the space gets code 3.
+
+No sheet was traced and no point was marked by hand. [ANCESTRY.md](ANCESTRY.md) says for every part which scan and which model it comes from and what is left of other people's work. The program that finds the numbers is not part of this release.
+
+## How good they are
+
+Nobody checked these labels by hand. This is a first pass.
+
+How often do the surfaces of other people disagree? Two points on one of their sheets should carry one number here, two points on two of their sheets that touch should carry two. Trusted places only:
+
+| part | checked with | one sheet of theirs, two numbers here, of 100 pairs | two sheets of theirs, one number here, of 100 pairs |
+|---|---|---:|---:|
+| 32 papyri | ATLAS-30K (Qual) | 0.26 | 0.05 |
+| PHerc0525 | Forrest | 0.90 | 0.52 |
+| PHerc0608p | no surfaces of others known to us. v3, asked along the sheets, sees a change of sheet within 24 voxels on 5.1 percent of the surface (code 4) | | |
+| PHerc1482p | Forrest | 1.21 | 0.87 |
+| PHerc1585p | Forrest | 1.12 | 1.07 |
+| PHerc1592p | Forrest | 0.79 | 0.76 |
+| PHerc1756p | Forrest, Qual | 1.32 | 0.70 |
+| cass94snumero | Forrest, Qual | 0.90 | 0.47 |
+| PHercParis4 | published wraps | 3.19 | 0.67 |
+
+The 32 papyri one by one stand in [ANCESTRY.md](ANCESTRY.md), from 0.00 (PHerc0490B) to 0.81 (PHerc0826) of 100 pairs on one sheet. Every block of these papyri was counted twice, and a crop is only in the set when both counts give it the same label: 341 of 12,132 crops were taken out. Before that the two counts contradicted each other on 0.01 of 100 pairs.
+
+- These surfaces have mistakes of their own, so the shares are the faults of both sides together.
+- The labels come through one model. Where v3 sees one sheet instead of two everywhere, the label does too. The weight of the papyrus (code 3) catches a part of that.
+- A number holds inside a crop. In the next crop the same sheet can have another number. In PHercParis4 the numbers are the turns of the scroll.
+- PHercParis4 is the weakest part. Of the 43,826 crops that surfaces of others cross, 2,065 have more than 5 of 100 pairs numbered otherwise, and 1,425 of those lie in PHercParis4.
+- The highest third of the 13 scrolls that the 3D ink prize keeps back is not touched, not by a label, not by what v3 read for the count, not by the net. `python prove_reserved.py labels` shows it from the files.
+
+## What we tried
+
+Five ways to make training windows from our labels, each with the same net and 3,000 steps, read in the same exam. Each of its three papyri alone would have chosen the first way, so the other two test that choice. The last line is a control: the patches of ATLAS-30K at our places. It shows that the places alone do not help.
+
+| training windows | PHerc1756p | PHerc0139 | PHerc0172 | runs |
+|---|---:|---:|---:|---:|
+| as for ATLAS-30K, the second line above | 79.3 | 55.4 | 31.4 | 3 |
+| the same places, only as many labelled sheets as a window of ATLAS-30K has | 74.6 | 48.6 | 21.5 | 1 |
+| the same places, the space between two sheets as background | 74.5 | 47.1 | 21.6 | 3 |
+| the space between two sheets as background, as many windows from every papyrus | 71.4 | 44.8 | 18.4 | 3 |
+| the same, only the 32 papyri with blocks at the places of ATLAS-30K, labels of the first count | 69.2 | 44.4 | 15.1 | 3 |
+| control: the patches of ATLAS-30K themselves, at the places of the line above | 45.9 | 24.6 | 9.5 | 3 |
+
+## Where it comes from
+
+- Labels, tables, code and the net: MIT, copyright Andreas Hadjinicolaou. LICENSE names the files that stand under another licence.
+- The scans are not in here. The loader reads them from the public bucket. They keep their own licence (CC BY-NC 4.0, Vesuvius Challenge and EduceLab), and so do the pictures above, because they show scan data.
+- The first labels come from winding surface model v3 (scrollprize, Hugging Face). Its page states no licence.
+- The small net is [atlas-mini-h](https://github.com/Qualzz/atlas-mini-h) (Qualzz, MIT) with a decoder trained on this set, and the file here holds that decoder alone. Its backbone is DINOvol of the Vesuvius Challenge, read from [Hugging Face](https://huggingface.co/scrollprize/g256_compassrope_qknorm_step_781000) and checked by its hash. That page states no licence.
+- The points of the exam on PHerc1756p lie on surfaces that Qual published ([sandwich-v5](https://dl.ash2txt.org/community-uploads/qual/PHerc1756p/sandwich-v5/), no licence stated), fitted on the predictions of his own net. This repository holds none of his coordinates. Where winding surface model v3 sees one of his surfaces change to the next sheet, 24 voxels on both sides are left out. 76 of 100 points also lie within 2.5 voxels of the surfaces that Forrest published there, which are not in this release.
+- The points on PHerc0139 and PHerc0172 lie on the published wraps of the organisers and stand under the licence of that data, CC BY-NC 4.0.
+- The labels were measured with ATLAS-30K, with surfaces of PHerc1756p and cass94snumero by Qual, of six flat blocks by Forrest, and with the published wraps of PHercParis4. [ANCESTRY.md](ANCESTRY.md) lists every source with its licence and where that licence is written.
