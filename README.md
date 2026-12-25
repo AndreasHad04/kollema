@@ -41,7 +41,7 @@ python train.py my_windows my_net.safetensors --steps 400
 NET=my_net.safetensors python exam.py small_net.py --windows 16 --name my_net
 ```
 
-These are the exam for our net, a short training on those 78 windows, and the exam for the net that comes out of it. 400 steps take 98 seconds on an RTX PRO 6000. After them the net keeps 53, 23 and 29 of 100 touching pairs apart (PHerc1756p, PHerc0139, PHerc0172). 16 windows are few, so these numbers scatter: small_net.safetensors reads 79, 46 and 51 on them and 85.3, 67.7 and 49.6 on all 160.
+These are the exam for our net, a short training on those 78 windows, and the exam for the net that comes out of it. 400 steps take 98 seconds on an RTX PRO 6000. After them the net keeps 53, 23 and 29 of 100 touching pairs apart (PHerc1756p, PHerc0139, PHerc0172). 16 windows are few, so these numbers scatter: small_net.safetensors reads 79, 46 and 51 on them and 85.3, 67.7 and 49.6 on all 160. A second machine with a newer torch gave 85.3, 67.7 and 49.3.
 
 ## Why
 
@@ -136,6 +136,7 @@ The first line makes windows of 128 voxels for train.py and for the trainer of a
 | CARD.md | the set on one page |
 | ANCESTRY.md, prove_reserved.py, blocks.csv, reserved.csv, small_net_windows.csv | where every label comes from, and the proof for the reserved thirds |
 | small_net.safetensors, small_net.py | atlas-mini-h trained on this set |
+| kollema_film_4k.mp4 (81 MB) | the film in 4K |
 
 `crops.csv` names every crop with its scan, its place, its split (train, val, test) and how much of it is trusted. PHerc1756p is the test part, one block of 1,024 voxels in ten is val. Its columns `sheets` and `touching` count what passes through the crop. A label file holds a few sheets more, up to 32 voxels outside, because the phase at the border needs them.
 
