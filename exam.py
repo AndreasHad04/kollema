@@ -187,9 +187,9 @@ def main():
         return
     table[a.name if a.model else 'the grey of the scan itself, no model'] = mine
     wide, key = max(map(len, [*table, 'touching sheets kept apart, of 100'])) + 1, 'all_pairs' if a.all_pairs else 'apart90'
-    print(f"{'touching sheets kept apart, of 100':{wide}s}" + ''.join(f'{o:>12s}' for o in a.objects) + '   together and apart at 0.5')
+    print(f"{'touching sheets kept apart, of 100':{wide}s}" + ''.join(f'{o:>12s}' for o in a.objects) + ('' if a.all_pairs else '   together and apart at 0.5'))
     for k, r in table.items():
-        print(f'{k:{wide}s}' + ''.join(f"{100 * r[o][key]:12.1f}" if o in r else f"{'':12s}" for o in a.objects) + '   ' + ', '.join(f"{100 * r[o]['together50']:.0f} {100 * r[o]['apart50']:.0f}" for o in a.objects if o in r))
+        print(f'{k:{wide}s}' + ''.join(f"{100 * r[o][key]:12.1f}" if o in r else f"{'':12s}" for o in a.objects) + ('' if a.all_pairs else '   ' + ', '.join(f"{100 * r[o]['together50']:.0f} {100 * r[o]['apart50']:.0f}" for o in a.objects if o in r)))
     (HERE / 'exam_last.json').write_text(json.dumps(mine, indent=1))
 
 
