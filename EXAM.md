@@ -25,23 +25,19 @@ The surfaces run through the air in places. A pair counts only when the scan sho
 - The surfaces have faults of their own, and a model that is right there loses points. On PHerc1756p the places where winding surface model v3 sees a surface change to the next sheet are left out.
 - It does not see a sheet that is missing, a sheet that is not there, a surface beside the middle of its sheet, or a number that jumps outside one window.
 - It leans towards nets that learned from this set. Six of the papyri the net of this release learned from were scanned in the same way as PHerc1756p, and the way the training windows are made was picked with this exam.
-- Other nets had other examples. The two published nets below learned from ATLAS-15K, which holds patches of PHerc0139.
 
 ## What should come out
 
-The numbers of the nets I ran, in the order of the alphabet, to check an installation and to know the range. They are no ranking. The nets were made for different tasks, with different sizes and different data. Of 100 pairs on two touching sheets so many are apart:
+Numbers to check an installation with, from the grey of the scan to the model that the labels come from. Of 100 pairs on two touching sheets so many are apart:
 
 | of 100 touching pairs, apart | PHerc1756p | PHerc0139 | PHerc0172 | all pairs: PHerc1756p | PHerc0139 | PHerc0172 |
 |---|---:|---:|---:|---:|---:|---:|
-| atlas-mini-h as published | 58.2 | 51.8 | 36.4 | 53.9 | 37.2 | 17.6 |
-| AtlasTopoNet as published | 60.9 | 49.0 | 35.1 | 57.1 | 32.3 | 17.1 |
-| small net trained on ATLAS-30K | 59.0 | 48.3 | 28.1 | 54.2 | 30.0 | 9.9 |
-| small net trained on KOLLEMA | 81.2 | 68.8 | 50.3 | 79.3 | 55.4 | 31.4 |
+| small net trained on KOLLEMA, 3,000 steps | 81.2 | 68.8 | 50.3 | 79.3 | 55.4 | 31.4 |
 | the grey of the scan itself, no model | 10.5 | 12.8 | 10.3 | 10.0 | 11.1 | 9.2 |
 | the net of this release, 12,000 steps | 85.3 | 67.7 | 49.6 | 83.3 | 54.9 | 34.8 |
 | winding surface model v3, source of the labels | 96.5 | 84.4 | 75.9 | 95.8 | 75.5 | 55.4 |
 
-`python exam.py my_model.py --others` prints them below yours. The two small nets learned for 3,000 steps with the same settings, the numbers are the mean of three runs, and two runs of one line differ by 2.5 points at most.
+`python exam.py my_model.py --others` prints them below yours. The small net with 3,000 steps is the mean of three runs, which differ by 2.5 points at most. It learned from labels that a far bigger model made, so these numbers say what the small net took over from that model and nothing about the data of other people.
 
 The example in the [README](README.md#try-it) uses 16 windows. 400 steps take 98 seconds on an RTX PRO 6000. After them the net keeps 53, 23 and 29 of 100 touching pairs apart (PHerc1756p, PHerc0139, PHerc0172), in a fresh install with a newer torch 61, 31 and 23. 16 windows are few, so these numbers scatter: small_net.safetensors reads 79, 46 and 51 on them and 85.3, 67.7 and 49.6 on all 160. A second machine with a newer torch gave 85.3, 67.7 and 49.3.
 

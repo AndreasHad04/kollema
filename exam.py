@@ -4,7 +4,7 @@
     python exam.py my_model.py --pad 32     predict gets 192 voxels a side and gives back 192, the middle 128 count
     python exam.py                          no model: the grey of the scan itself, has to land at chance
     python exam.py my_model.py --all-pairs  counts the pairs with a point in the air too, see below
-    python exam.py my_model.py --others     prints the nets of EXAM.md below yours, to check an installation. They are no ranking
+    python exam.py my_model.py --others     prints the numbers of EXAM.md below yours, to check an installation
     python exam.py --check-pairs            finds out again from the scan which pairs have both points on papyrus, and compares with the files
 
 A pair hangs together at a level when both points lie in one connected piece of the band at that level (26 neighbours). apart90 is the share of two-sheet pairs that are apart where 90 of 100 one-sheet pairs still hang together.
@@ -12,7 +12,7 @@ The surfaces of others run through the air in places, so a pair counts only when
 its level between air and papyrus is Otsu's threshold over all windows of the object (masked voxels, value 0, left out), and within 2.5 voxels of both points something has to be brighter than that level.
 The files in exam/ hold the level (middle) and which pairs count (one_on, two_on), the same ones for every model.
 The scan crops are read from the public bucket once and kept in --cache. For PHerc1756p the exam holds no coordinates, only node numbers (sheet, row, column) in the surfaces that Qual published. They are read once
-from his public address (119 MB) and checked by their hashes. If the address does not answer or a file has changed, that third is left out and the script says so. Needs numpy, scipy, tifffile and what sheets.py needs for the scan"""
+from their public address (119 MB) and checked by their hashes. If the address does not answer or a file has changed, that third is left out and the script says so. Needs numpy, scipy, tifffile and what sheets.py needs for the scan"""
 import argparse
 import asyncio
 import hashlib

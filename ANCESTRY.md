@@ -33,7 +33,7 @@ The next version can pick its blocks by the share of papyrus in the scan. Then n
 | exam/PHerc1756p.npz | node numbers, file names and hashes of surfaces that Qual published. No coordinate | none stated | [README of that upload](https://dl.ash2txt.org/community-uploads/qual/PHerc1756p/sandwich-v5/README.md) |
 | windows.py | follows targets() of atlas-mini-h | MIT | [atlas-mini-h](https://github.com/Qualzz/atlas-mini-h) |
 | small_net.safetensors, small_net.py, train.py | a decoder in the form of atlas-mini-h, trained here with its loss and its augmentation | MIT | [atlas-mini-h](https://github.com/Qualzz/atlas-mini-h) |
-| exam_reference.json | results of atlas-mini-h, AtlasTopoNet and winding surface model v3 in the exam, numbers only | MIT, MIT, none stated | [atlas-mini-h](https://github.com/Qualzz/atlas-mini-h), [AtlasTopoNet](https://huggingface.co/LeeXiangNO1/atlas-topo-net), [model v3](https://huggingface.co/scrollprize/winding_surface_model_v3) |
+| exam_reference.json | the result of winding surface model v3 in the exam, numbers only | none stated | [model v3](https://huggingface.co/scrollprize/winding_surface_model_v3) |
 | images/hero.jpg, images/wall.jpg | scan data with the labels of this set | CC BY-NC 4.0 | as above |
 | sheets.py, pairs.py, exam.py, prove_reserved.py | nothing | | |
 

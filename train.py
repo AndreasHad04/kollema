@@ -1,4 +1,4 @@
-"""train.py WINDOWS OUT.safetensors [--steps 3000]: trains the decoder of atlas-mini-h (Qualzz, MIT) on a folder of windows from windows.py, with his loss and his augmentation. The backbone stays as it is published.
+"""train.py WINDOWS OUT.safetensors [--steps 3000]: trains the decoder of atlas-mini-h (Qualzz, MIT) on a folder of windows from windows.py, with its loss and its augmentation. The backbone stays as it is published.
 
     python windows.py labels my_windows --each 2                       windows, 2 of every papyrus
     python train.py my_windows my_net.safetensors --steps 400          a short training
@@ -21,9 +21,9 @@ from torch.nn import functional as F
 
 import model as M                                                         # model.py of atlas-mini-h
 
-his = importlib.util.spec_from_file_location('his_train', Path(M.__file__).with_name('train.py'))   # his train.py has the name of this file
-R = importlib.util.module_from_spec(his)
-his.loader.exec_module(R)
+atlas = importlib.util.spec_from_file_location('atlas_train', Path(M.__file__).with_name('train.py'))   # the train.py of atlas-mini-h has the name of this file
+R = importlib.util.module_from_spec(atlas)
+atlas.loader.exec_module(R)
 
 
 def batches(files, size, seed, threads):

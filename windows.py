@@ -4,7 +4,7 @@
     python windows.py LABELS OUT --each 200 [--volumes PHerc0125 PHerc0800]      as many from every volume
 
 OUT/windows/train/*.npz hold ct, target (the 3 voxel band of every sheet, kept apart between neighbours), code (0 no answer, 1 near a sheet, 2 between two close sheets, 3 dark) and normal (x y z).
-The band and its codes follow his targets(). With --fill the trusted space between two sheets gets an answer too (code 1, background). That made the small net worse, see the README"""
+The band and its codes follow targets() of atlas-mini-h. With --fill the trusted space between two sheets gets an answer too (code 1, background). That made the small net worse, see the README"""
 import argparse
 import csv
 import zlib
@@ -38,7 +38,7 @@ def points(h, ax):
 
 
 def band(ct, P):
-    """his target, code and normal from the points of every sheet, in voxels of the window with its margin"""
+    """target, code and normal as atlas-mini-h wants them from the points of every sheet, in voxels of the window with its margin"""
     size, core = W + 2 * M, (slice(M, -M),) * 3
     mask, owner, seed, vox = np.zeros((size,) * 3, bool), np.full((size,) * 3, -1, np.int32), np.zeros((3, size, size, size), np.float32), {}
     for i, (p, n) in enumerate(P):

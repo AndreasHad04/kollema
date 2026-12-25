@@ -1,5 +1,5 @@
 order,file,holds,crops,bytes,sha256
-1,kollema_sample.zip,40 papyri,160,32162076,dc7f276aec26cf427c30cb403fb171efc3ab1dff072cdc16cbd03a017aca1ec1
+1,kollema_sample.zip,40 papyri,160,32161557,dc5cac6641889b3272e150bc1d4572fbaa788a737f74a1c49e45b37c6210cbf7
 2,small_net.safetensors,the net,,8259296,b6c4da1805a41d81c84215473e62a948d3e58038cb94fd24465fb698723f6497
 3,pairs.csv.gz,the table of pairs,,256496513,3af292b3988a75eef9cb164bca5b0108eada9cf1e551b931aaf626221bf38907
 4,labels_PHerc1756p.zip,PHerc1756p,836,86945752,bb7bdecc6e5c3e4d9733d495c71bff3c5e5e35d8c11552e28fbcfc5d654be124
