@@ -32,18 +32,22 @@ Numbers to check an installation with, from the grey of the scan to the model th
 
 | of 100 touching pairs, apart | PHerc1756p | PHerc0139 | PHerc0172 | all pairs: PHerc1756p | PHerc0139 | PHerc0172 |
 |---|---:|---:|---:|---:|---:|---:|
-| small net trained on KOLLEMA, 3,000 steps | 81.2 | 68.8 | 50.3 | 79.3 | 55.4 | 31.4 |
+| small net trained on version 1.2, 3,000 steps | 80.8 | 67.5 | 48.9 | 78.8 | 51.9 | 26.1 |
+| the net of this release, the first of these three | 81.7 | 68.7 | 47.7 | 79.4 | 52.6 | 25.9 |
 | the grey of the scan itself, no model | 10.5 | 12.8 | 10.3 | 10.0 | 11.1 | 9.2 |
-| the net of this release, 12,000 steps | 85.3 | 67.7 | 49.6 | 83.3 | 54.9 | 34.8 |
+| version 1.1, small net, 3,000 steps | 81.2 | 68.8 | 50.3 | 79.3 | 55.4 | 31.4 |
+| version 1.1, the net of that release, 12,000 steps | 85.3 | 67.7 | 49.6 | 83.3 | 54.9 | 34.8 |
 | winding surface model v3, source of the labels | 96.5 | 84.4 | 75.9 | 95.8 | 75.5 | 55.4 |
 
-`python exam.py my_model.py --others` prints them below yours. The small net with 3,000 steps is the mean of three runs, which differ by 2.5 points at most. It learned from labels that a far bigger model made, so these numbers say what the small net took over from that model and nothing about the data of other people.
+`python exam.py my_model.py --others` prints them below yours. The first line is the mean of three runs, which differ by 3.0 points at most. The small net learned from labels that a far bigger model made, so these numbers say what the small net took over from that model and nothing about the data of other people.
 
-The example in the [README](README.md#try-it) uses 16 windows. 400 steps take 98 seconds on an RTX PRO 6000. After them the net keeps 53, 23 and 29 of 100 touching pairs apart (PHerc1756p, PHerc0139, PHerc0172), in a fresh install with a newer torch 61, 31 and 23. 16 windows are few, so these numbers scatter: small_net.safetensors reads 79, 46 and 51 on them and 85.3, 67.7 and 49.6 on all 160. A second machine with a newer torch gave 85.3, 67.7 and 49.3.
+In version 1.1 windows.py gave an answer at every sheet and did not look at code 4, now it does. On the same places, with the same trainer and the same seed, the old answers give 80.9, 68.5 and 49.2, the new ones 81.7, 68.7 and 47.7. The exam lies where somebody could already follow the sheets, so this says what it costs to leave places out, and not whether the net makes fewer jumps.
+
+The example in the [README](README.md#try-it) uses 16 windows. 400 steps take 118 seconds on an RTX PRO 6000. After them the net keeps 61, 36 and 39 of 100 touching pairs apart (PHerc1756p, PHerc0139, PHerc0172). 16 windows are few, so these numbers scatter: small_net.safetensors reads 80, 47 and 47 on them and 81.7, 68.7 and 47.7 on all 160.
 
 ## Ways to make training windows
 
-Five ways to make windows from these labels, tried with the same small net and 3,000 steps, pairs with both points on papyrus. The first one is what windows.py does.
+Five ways to make windows from these labels, tried on version 1.1 with the same small net and 3,000 steps, pairs with both points on papyrus. The first one is what windows.py did there. Since version 1.2 it also leaves out what is not trusted.
 
 | training windows | PHerc1756p | PHerc0139 | PHerc0172 | runs |
 |---|---:|---:|---:|---:|

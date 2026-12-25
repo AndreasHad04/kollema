@@ -4,7 +4,7 @@
     python train.py my_windows my_net.safetensors --steps 400          a short training
     NET=my_net.safetensors python exam.py small_net.py --windows 16 --name my_net    the exam for it
 
-The nets of the README learned for 3,000 steps, small_net.safetensors for 12,000. Needs a CUDA card and what small_net.py needs: model.py and train.py of atlas-mini-h and the dinovol folder of villa on PYTHONPATH"""
+The small nets of EXAM.md, small_net.safetensors among them, learned for 3,000 steps from the windows of small_net_windows.csv. Needs a CUDA card and what small_net.py needs: model.py and train.py of atlas-mini-h and the dinovol folder of villa on PYTHONPATH"""
 import argparse
 import importlib.util
 import math

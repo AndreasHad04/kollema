@@ -19,7 +19,6 @@ Needs numpy and scipy"""
 import argparse
 import csv
 import json
-import uuid
 from multiprocessing import Pool
 from pathlib import Path
 
@@ -224,46 +223,31 @@ def ways(h, a, b):
     return out
 
 
-def named(file, flat, least=1000):
-    """the trusted pieces of a crop, each with an id made of part and centre, and where the label has one its place on the large flat piece that runs through many crops. The centre is then the point that carries this place"""
-    q, part = np.load(file), file.parent.name
-    h, L, at = sheets.heights(file)[0], meshes(file, trusted=True, flat=flat, least=least), {}
-    for i, m in enumerate(L):
-        u, v, k, r, c = q['anchor'][m['sheet']]
-        if k >= 0:
-            p = (np.insert(np.array([u, v], float), int(q['axis']), h[m['sheet'], u, v]) + q['low'])[::-1]
-            d = np.linalg.norm(m['xyz'] - p, axis=1).min()
-            if d < 2.5 and d < at.get(m['sheet'], (9.,))[0]:              # the point lies on this piece of the sheet
-                at[m['sheet']] = d, i, p, int(k), (int(r), int(c))
-    names = set()
-    for i, m in enumerate(L):
+def named(file, least=1000):
+    """the trusted pieces of a crop, each with an id made of part and centre"""
+    part, names = file.parent.name, set()
+    for m in meshes(file, trusted=True, least=least):
         V = m['xyz']
-        d, j, centre, k, place = at.get(m['sheet'], (9., -1, None, -1, None))
-        if j != i:
-            centre, k, place = V[((V - V.mean(0)) ** 2).sum(1).argmin()], -1, None
+        centre = V[((V - V.mean(0)) ** 2).sum(1).argmin()]
         x, y, z = np.rint(centre).astype(int)
         name = f'{part}-x{x:05d}-y{y:05d}-z{z:05d}'
         if name in names:                                                 # two sheets that touch in this very point
             name += f"-n{m['number']}"
         names.add(name)
-        yield m | dict(large=k, id=name, group=str(uuid.uuid5(uuid.NAMESPACE_URL, f'KOLLEMA {part} {k}')) if k >= 0 else None, place=place, centre=centre)
-
-
-def places(file):
-    return [(m['id'], m['group'], m['place'], (file.parent.name, m['large']), SCAN[file.stem.split('_z')[0]][0], m['centre']) for m in named(file, False)]
+        yield m | dict(id=name, centre=centre)
 
 
 def rows(file):
     """the trusted sheets of a crop as rows in the columns of ATLAS-30K"""
     um, url = SCAN[file.stem.split('_z')[0]]
     out, level = [], url.rstrip('/').split('/')[-1]
-    for m in named(file, True):
+    for m in named(file):
         G, V, U = m['grid'], m['xyz'], m['flat']
         use, size = np.isfinite(G[..., 0]), np.ceil(U.max(0)).astype(int) + 1
         n, uv = np.zeros((*use.shape, 3), np.float32), np.full((*use.shape, 2), -1, np.float32)
         n[use], uv[use] = m['normals'], U / size
         x, y, z = np.moveaxis(np.where(use[..., None], G, -1).astype(np.float32), -1, 0)
-        out.append(dict(id=m['id'], group_uuid=m['group'], scroll=file.parent.name, scan=url, scan_level=int(level) if level.isdigit() else 0, ct_source='volcomp' if 'volcomp' in url else 'original', voxel_um=um, size_vx=[2 * G.shape[1], 2 * G.shape[0]],
+        out.append(dict(id=m['id'], group_uuid=None, dist_emb_ready=False, n_partners=0, scroll=file.parent.name, scan=url, scan_level=int(level) if level.isdigit() else 0, ct_source='volcomp' if 'volcomp' in url else 'original', voxel_um=um, size_vx=[2 * G.shape[1], 2 * G.shape[0]],
                         centre_xyz=np.rint(m['centre']).astype(int).tolist(), box_min_xyz=V.min(0).tolist(), box_max_xyz=V.max(0).tolist(), area_cm2=m['area'], flatten_size_px=size.tolist(), n_fibers=0, fibers=[],
                         x=x, y=y, z=z, nx=n[..., 0], ny=n[..., 1], nz=n[..., 2], u=uv[..., 0], v=uv[..., 1], triangles=m['bits'], number=m['number'], crop=file.stem))
     return out
@@ -277,45 +261,25 @@ def nested(L, kind):
     return pa.ListArray.from_arrays(r, pa.ListArray.from_arrays(c, pa.array(np.concatenate([a.ravel() for a in L]).astype(kind))))
 
 
-def write_atlas(files, out, procs, partners, shard=500):
-    """surfaces/train-*.parquet and pairs/train-*.parquet with the names, types and meanings of ATLAS-30K, and two columns more: number of the sheet, crop"""
+def write_atlas(files, out, procs, shard=500):
+    """surfaces/train-*.parquet with the names, types and meanings of ATLAS-30K, and two columns more: number of the sheet, crop. No groups and no pairs of patches: a sheet is followed inside one crop only"""
     import pyarrow as pa
     import pyarrow.parquet as pq
 
-    import pairs
     f, i = pa.float32(), pa.int32()
     path = pa.list_(pa.struct([('score', f), ('points', pa.list_(pa.list_(f)))]))
     plain = dict(id=pa.string(), group_uuid=pa.string(), dist_emb_ready=pa.bool_(), n_partners=i, scroll=pa.string(), scan=pa.string(), scan_level=i, ct_source=pa.string(), voxel_um=f, size_vx=pa.list_(i), centre_xyz=pa.list_(i), box_min_xyz=pa.list_(f), box_max_xyz=pa.list_(f), area_cm2=f,
                  flatten_size_px=pa.list_(i), n_fibers=i, fibers=pa.list_(pa.struct([('id', i), ('score', f), ('spans', path), ('links', path)])))
     grids, more = dict.fromkeys(('x', 'y', 'z', 'nx', 'ny', 'nz', 'u', 'v'), np.float32) | dict(triangles=np.uint8), dict(number=i, crop=pa.string())
-    for k in ('surfaces', 'pairs'):
-        (out / k).mkdir(parents=True, exist_ok=True)
-        assert not any((out / k).iterdir()), f'{out / k} is not empty'
+    (out / 'surfaces').mkdir(parents=True, exist_ok=True)
+    assert not any((out / 'surfaces').iterdir()), f"{out / 'surfaces'} is not empty"
     with Pool(procs) as p:
-        groups, count, A, B, D, rng = {}, {}, [], [], [], np.random.default_rng(0)
-        for L in p.imap(places, files, chunksize=4):
-            for name, g, place, piece, um, centre in L:
-                assert name not in count, ('two pieces with one name', name)
-                count[name] = 0
-                if g:
-                    groups.setdefault(g, []).append((place, name, um, piece, centre))
-        for L in groups.values():                                         # two patches of one large flat piece: the way between their centres on it
-            if len(L) < 2:
-                continue
-            P, X, names = np.array([v[0] for v in L], float), np.array([v[4] for v in L]), np.array([v[1] for v in L])
-            a, b = np.triu_indices(len(L), 1) if len(L) <= 2 * partners else np.sort(rng.integers(len(L), size=(2, partners * len(L) // 2)), 0)
-            a, b = np.unique(np.stack([a, b])[:, a != b], axis=1)
-            A, B, D = A + names[a].tolist(), B + names[b].tolist(), D + (np.maximum(pairs.measured(*L[0][3], P[a], P[b]), np.linalg.norm(X[a] - X[b], axis=1)) * L[0][2] / 1000).tolist()
-        for name in A + B:
-            count[name] += 1
-        if D:                                                             # only the seven flat blocks and PHercParis4 have large sheets
-            pq.write_table(pa.table(dict(surface_a=pa.array(A, pa.string()), surface_b=pa.array(B, pa.string()), distance_mm=pa.array(D, f))), out / 'pairs/train-00000-of-00001.parquet', compression='zstd')
-        parts, w, n, m, area = [], None, 0, 0, 0.
+        parts, w, n, m, area, seen = [], None, 0, 0, 0., set()
         for R in p.imap(rows, files, chunksize=2):
             if not R:
                 continue
-            for r in R:
-                r |= dict(n_partners=count[r['id']], dist_emb_ready=count[r['id']] > 0)
+            assert len(seen | {r['id'] for r in R}) == len(seen) + len(R), 'two pieces with one name'
+            seen |= {r['id'] for r in R}
             t = pa.table({**{k: pa.array([r[k] for r in R], v) for k, v in plain.items()}, **{k: nested([r[k] for r in R], v) for k, v in grids.items()}, **{k: pa.array([r[k] for r in R], v) for k, v in more.items()}})
             if w is None:
                 parts.append(out / 'surfaces' / f'part-{len(parts):05d}')
@@ -328,7 +292,7 @@ def write_atlas(files, out, procs, partners, shard=500):
             w.close()
     for k, q in enumerate(parts):
         q.rename(q.with_name(f'train-{k:05d}-of-{len(parts):05d}.parquet'))
-    print(n, 'surfaces', round(area, 1), 'cm2,', len(D), 'pairs in', out)
+    print(n, 'surfaces', round(area, 1), 'cm2 in', out)
 
 
 def save(job):
@@ -355,12 +319,12 @@ def save(job):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('labels', type=Path), ap.add_argument('out', type=Path), ap.add_argument('--part', nargs='*', default=[]), ap.add_argument('--atlas', action='store_true'), ap.add_argument('--tifxyz', action='store_true')
-    ap.add_argument('--partners', type=int, default=40, help='with --atlas: about so many pairs a patch on a large piece'), ap.add_argument('--procs', type=int, default=8)
+    ap.add_argument('--procs', type=int, default=8)
     a = ap.parse_args()
     F = sorted(p for d in a.labels.iterdir() if d.is_dir() and (not a.part or d.name in a.part) for p in d.glob('*_z*_y*_x*.npz'))
     assert F, f'no label files in {a.labels} for {a.part or "any part"}, one folder a part is expected'
     if a.atlas:
-        return write_atlas(F, a.out, a.procs, a.partners)
+        return write_atlas(F, a.out, a.procs)
     with Pool(a.procs) as p:
         R = list(p.imap(save, [(f, a.out, a.tifxyz) for f in F], chunksize=2))
     print(sum(r[0] for r in R), 'sheets of', len(F), 'crops', round(sum(r[1] for r in R), 1), 'cm2 in', a.out)

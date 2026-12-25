@@ -1,14 +1,15 @@
 # Where these labels come from
 
-Every label was computed from the public scans. The model behind all of them is winding surface model v3 of the Vesuvius Challenge (scrollprize, Hugging Face). In five of the seven flat blocks a small net of ours had votes too, and that net learned from surfaces that Forrest published. No sheet was traced by hand, no point was marked by hand.
+Every label was computed from the public scans. The model behind all of them is winding surface model v3 of the Vesuvius Challenge (scrollprize, Hugging Face). In five of the seven flat blocks a small net of ours had votes too, and that net learned from surfaces that Forrest published. No sheet was traced by hand.
 
 ## The chain
 
 1. **Scan.** The volumes in the table below, read from the public bucket.
 2. **Winding surface model v3** reads them in crops of 192 voxels, one crop every 96. In a crop its phase says how many sheets lie between two places.
-3. **The count.** All crops of a block vote, one cut through the whole graph gives every place its number. This is our own program. It has no training data.
+3. **The count.** All crops of a block vote, one cut through the whole graph gives every place its number. This is our own program. It has no training data. Which way the numbers rise is set before the count. In PHercParis4 they rise outward from the centre line that the team of the Vesuvius Challenge published for this scan. The seven flat blocks and the 32 papyri counted in blocks have no centre line. In a flat block the numbers rise from one face of the stack to the other, the direction comes from the shape of the papyrus in the scan. In a block of the 32 papyri it comes from the way the sheets face in the scan and points away from the middle of the scan.
 4. **Surfaces** are drawn where the number is whole. Where one steps from one sheet to the next it is cut, pieces that go on at the same height are put together, and the sheets of a crop are numbered in their order.
 5. **Doubt.** The papyrus between two neighbours is weighed in the scan (code 3), surface without fibres is taken for the sample holder (code 5). In the flat blocks v3 is asked once more along every sheet, and where it sees a change to the next sheet, 24 voxels on both sides get code 4. In PHercParis4 code 4 stands where the count contradicts itself or the surface leaves its layer in the scan. These are rules, none of them was trained.
+In version 1.2 a check that does not know the winding model marks more places with code 4, by the heights of the sheets and by the layers in the scan, see the [README](README.md#the-check). It took nothing from anybody else's surfaces.
 6. **Two counts.** Every block of the 32 papyri was counted twice. The labels come from the second count. A crop stays only when the first count gives it the same label on 99 of 100 places, 341 of 12,132 crops did not. `blocks.csv` says for every block how far its counts agree.
 7. **A crop stays** when at least three spaces between neighbouring sheets are sure and 35 of 100 of its volume lie in such spaces.
 
@@ -18,6 +19,7 @@ Every label was computed from the public scans. The model behind all of them is 
 |---|---|---|
 | the 32 papyri counted in blocks, all of them also in ATLAS-30K (Qual) | the places. The blocks lie where ATLAS-30K has the most patches | no surface, number or direction of ATLAS-30K is in a label. The way the sheets of a block face is taken from the scan. An earlier count of the same blocks took it from ATLAS-30K, and that count has one say left: a crop on which its label is another one is not in the set |
 | PHerc1756p, PHerc1585p, cass94snumero, PHerc0525, PHerc1592p | votes. A small net of ours says for a pair of points across a hole whether they lie on one sheet or on two. It learned from the surfaces that Forrest published for the first three | it never voted in a block it had learned from. PHerc0608p and PHerc1482p have no such votes |
+| PHercParis4 | the centre line, 146 points from the open data bucket (PHercParis4/representations/umbilicus/20260411134726-umbilicus-20260524235033.json). It says which side of a sheet is outward, and on which half plane a turn gets the next number. The file calls itself an annotation and does not say how the points were set | no sheet and no distance between two sheets comes from it |
 | all parts | the measuring. How often surfaces of others and these labels disagree was counted with ATLAS-30K, with the surfaces of Forrest and Qual and with the published wraps. A few settings were picked by such counts: the prices of the count in the flat blocks (each on other blocks), for PHercParis4 about ten settings of the count and the limits of its code 4 on its hand annotations, and in the wide part how many crops of v3 have to agree on a place and how far pieces may lie apart when they are put together | no crop was taken out or changed because a surface of somebody else disagreed |
 
 The next version can pick its blocks by the share of papyrus in the scan. Then nothing of ATLAS-30K is left in the labels.
@@ -34,7 +36,7 @@ The next version can pick its blocks by the share of papyrus in the scan. Then n
 | windows.py | follows targets() of atlas-mini-h | MIT | [atlas-mini-h](https://github.com/Qualzz/atlas-mini-h) |
 | small_net.safetensors, small_net.py, train.py | a decoder in the form of atlas-mini-h, trained here with its loss and its augmentation | MIT | [atlas-mini-h](https://github.com/Qualzz/atlas-mini-h) |
 | exam_reference.json | the result of winding surface model v3 in the exam, numbers only | none stated | [model v3](https://huggingface.co/scrollprize/winding_surface_model_v3) |
-| images/hero.jpg, images/wall.jpg | scan data with the labels of this set | CC BY-NC 4.0 | as above |
+| images/hero.jpg, images/check.jpg, images/wall.jpg | scan data with the labels of this set | CC BY-NC 4.0 | as above |
 | sheets.py, pairs.py, exam.py, prove_reserved.py | nothing | | |
 
 Read by the programs or used on the way, and not in this release:
@@ -46,51 +48,54 @@ Read by the programs or used on the way, and not in this release:
 | surfaces of PHerc1756p, PHerc1585p and cass94snumero by Forrest | the small net that votes in five flat blocks learned from them | none stated | [the uploads](https://dl.ash2txt.org/community-uploads/forrest/) hold no README and no licence |
 | ATLAS-30K, surfaces of six flat blocks by Forrest, of cass94snumero by Qual | measuring | MIT, none stated, none stated | as above, [README of cass94snumero](https://dl.ash2txt.org/community-uploads/qual/cass94snumero/sandwich-cass94/README.md) |
 | published wraps and hand annotations of PHercParis4 | measuring, and a few settings of that part | CC BY-NC 4.0 | LICENSE.txt of the open data bucket |
+| centre line of PHercParis4 | which way its numbers rise, and where a turn gets the next one | CC BY-NC 4.0 | LICENSE.txt of the open data bucket |
 
 ## Errors, papyrus by papyrus
 
+The first number is version 1.2, the one in brackets the codes of version 1.1, both counted in the same way on the same places.
+
 | part | measured with | one sheet of theirs, two numbers here, percent of pairs | two sheets of theirs, one number here, percent of pairs | two counts contradict, percent of pairs | crops taken out because the counts differ |
 |---|---|---:|---:|---:|---:|
-| PHerc0125 | ATLAS-30K | 0.37 of 404,157 | 0.18 of 1,162,166 | 0.00 of 85,360 | 8 of 439 |
-| PHerc0175A | ATLAS-30K | 0.04 of 692,378 | 0.01 of 2,240,116 | 0.00 of 159,070 | 5 of 823 |
-| PHerc0175B | ATLAS-30K | 0.05 of 188,134 | 0.01 of 389,360 | 0.00 of 35,197 | 0 of 183 |
-| PHerc0191 | ATLAS-30K | 0.55 of 138,620 | 0.43 of 574,961 | 0.01 of 31,690 | 3 of 169 |
-| PHerc0211 | ATLAS-30K | 0.46 of 440,143 | 0.12 of 4,230,033 | 0.04 of 155,417 | 69 of 814 |
-| PHerc0257 | ATLAS-30K | 0.51 of 178,421 | 0.15 of 505,161 | 0.02 of 39,592 | 13 of 207 |
-| PHerc0268 | ATLAS-30K | 0.22 of 169,896 | 0.02 of 574,546 | 0.00 of 29,667 | 1 of 151 |
-| PHerc0306B | ATLAS-30K | 0.07 of 488,538 | 0.04 of 3,486,563 | 0.01 of 169,936 | 52 of 883 |
-| PHerc0332 | ATLAS-30K | 0.15 of 146,154 | 0.11 of 243,520 | 0.00 of 26,554 | 0 of 137 |
-| PHerc0343 | ATLAS-30K | 0.46 of 401,786 | 0.05 of 1,216,934 | 0.00 of 81,598 | 0 of 418 |
-| PHerc0358 | ATLAS-30K | 0.34 of 202,305 | 0.05 of 159,312 | 0.00 of 34,524 | 0 of 180 |
-| PHerc0483A | ATLAS-30K | 0.28 of 869,891 | 0.02 of 1,649,939 | 0.01 of 196,773 | 5 of 1006 |
-| PHerc0483B | ATLAS-30K | 0.17 of 225,626 | 0.01 of 708,712 | 0.00 of 39,174 | 1 of 204 |
-| PHerc0490A | ATLAS-30K | 0.40 of 181,728 | 0.08 of 462,102 | 0.00 of 38,782 | 4 of 202 |
-| PHerc0490B | ATLAS-30K | 0.00 of 29,864 | 0.00 of 9,588 | 0.03 of 6,982 | 13 of 40 |
-| PHerc0800 | ATLAS-30K | 0.16 of 476,279 | 0.02 of 5,594,473 | 0.00 of 204,134 | 9 of 1036 |
-| PHerc0813 | ATLAS-30K | 0.23 of 209,410 | 0.02 of 200,625 | 0.00 of 35,468 | 2 of 184 |
-| PHerc0814 | ATLAS-30K | 0.45 of 226,633 | 0.05 of 1,186,168 | 0.00 of 60,098 | 27 of 314 |
-| PHerc0826 | ATLAS-30K | 0.81 of 83,542 | 0.00 of 13,100 | 0.05 of 17,764 | 15 of 94 |
-| PHerc0841 | ATLAS-30K | 0.36 of 340,888 | 0.03 of 1,518,448 | 0.01 of 69,125 | 15 of 357 |
-| PHerc0846A | ATLAS-30K | 0.08 of 167,372 | 0.25 of 95,364 | 0.00 of 29,994 | 1 of 160 |
-| PHerc0846B | ATLAS-30K | 0.06 of 130,749 | 0.10 of 508,833 | 0.00 of 29,640 | 0 of 154 |
-| PHerc1203 | ATLAS-30K | 0.38 of 221,149 | 0.07 of 1,238,539 | 0.00 of 53,173 | 18 of 281 |
-| PHerc1218 | ATLAS-30K | 0.37 of 318,247 | 0.03 of 1,064,035 | 0.01 of 68,116 | 12 of 356 |
-| PHerc1299 | ATLAS-30K | 0.29 of 131,347 | 0.67 of 127,259 | 0.05 of 27,696 | 9 of 141 |
-| PHerc1447 | ATLAS-30K | 0.08 of 507,668 | 0.02 of 8,474,730 | 0.00 of 206,582 | 8 of 1053 |
-| PHerc1451 | ATLAS-30K | 0.51 of 199,534 | 0.04 of 553,411 | 0.00 of 36,893 | 1 of 194 |
-| PHerc1545 | ATLAS-30K | 0.18 of 227,003 | 0.05 of 1,117,488 | 0.00 of 51,925 | 3 of 265 |
-| PHerc1667 | ATLAS-30K | 0.00 of 80,698 | 0.00 of 10,148 | 0.00 of 18,850 | 0 of 97 |
-| PHercMAN5 | ATLAS-30K | 0.10 of 55,334 | 0.00 of 66,579 | 0.03 of 9,778 | 8 of 52 |
-| PHercMANB | ATLAS-30K | 0.29 of 361,313 | 0.04 of 1,988,917 | 0.01 of 113,074 | 24 of 604 |
-| PHercParis3 | ATLAS-30K | 0.26 of 487,170 | 0.04 of 5,609,875 | 0.00 of 180,550 | 15 of 934 |
-| PHerc0525 | Forrest | 0.90 of 1,192,615 | 0.52 of 1,190,706 | counted once | |
-| PHerc0608p | v3 along the sheets: a change of sheet within 24 voxels on 5.1 percent of the surface | | | counted once | |
-| PHerc1482p | Forrest | 1.21 of 459,037 | 0.87 of 348,904 | counted once | |
-| PHerc1585p | Forrest | 1.12 of 1,058,718 | 1.07 of 1,049,828 | counted once | |
-| PHerc1592p | Forrest | 0.79 of 1,581,815 | 0.76 of 1,552,639 | counted once | |
-| PHerc1756p | Forrest, Qual | 1.32 of 177,206 | 0.70 of 203,987 | counted once | |
-| cass94snumero | Forrest, Qual | 0.90 of 697,087 | 0.47 of 732,688 | counted once | |
-| PHercParis4 | published wraps | 3.19 of 3,389,341 | 0.67 of 2,364,782 | counted once | |
+| PHerc0125 | ATLAS-30K | 0.09 of 347,860 (0.37 in 1.1) | 0.06 of 1,298,744 (0.19 in 1.1) | 0.00 of 85,360 | 8 of 439 |
+| PHerc0175A | ATLAS-30K | 0.02 of 635,741 (0.04 in 1.1) | 0.00 of 5,264,727 (0.01 in 1.1) | 0.00 of 159,070 | 5 of 823 |
+| PHerc0175B | ATLAS-30K | 0.02 of 167,967 (0.05 in 1.1) | 0.00 of 344,579 (0.01 in 1.1) | 0.00 of 35,197 | 0 of 183 |
+| PHerc0191 | ATLAS-30K | 0.31 of 121,544 (0.55 in 1.1) | 0.09 of 495,034 (0.43 in 1.1) | 0.01 of 31,690 | 3 of 169 |
+| PHerc0211 | ATLAS-30K | 0.33 of 388,327 (0.46 in 1.1) | 0.03 of 8,731,316 (0.10 in 1.1) | 0.04 of 155,417 | 69 of 814 |
+| PHerc0257 | ATLAS-30K | 0.36 of 148,794 (0.51 in 1.1) | 0.02 of 393,296 (0.15 in 1.1) | 0.02 of 39,592 | 13 of 207 |
+| PHerc0268 | ATLAS-30K | 0.18 of 158,401 (0.22 in 1.1) | 0.00 of 514,409 (0.02 in 1.1) | 0.00 of 29,667 | 1 of 151 |
+| PHerc0306B | ATLAS-30K | 0.04 of 418,112 (0.07 in 1.1) | 0.00 of 7,715,748 (0.04 in 1.1) | 0.01 of 169,936 | 52 of 883 |
+| PHerc0332 | ATLAS-30K | 0.13 of 136,640 (0.15 in 1.1) | 0.01 of 227,395 (0.11 in 1.1) | 0.00 of 26,554 | 0 of 137 |
+| PHerc0343 | ATLAS-30K | 0.30 of 366,039 (0.46 in 1.1) | 0.01 of 1,629,791 (0.04 in 1.1) | 0.00 of 81,598 | 0 of 418 |
+| PHerc0358 | ATLAS-30K | 0.18 of 180,077 (0.34 in 1.1) | 0.00 of 124,390 (0.05 in 1.1) | 0.00 of 34,524 | 0 of 180 |
+| PHerc0483A | ATLAS-30K | 0.24 of 737,509 (0.28 in 1.1) | 0.00 of 5,500,308 (0.01 in 1.1) | 0.01 of 196,773 | 5 of 1006 |
+| PHerc0483B | ATLAS-30K | 0.07 of 196,594 (0.17 in 1.1) | 0.00 of 591,869 (0.01 in 1.1) | 0.00 of 39,174 | 1 of 204 |
+| PHerc0490A | ATLAS-30K | 0.11 of 153,417 (0.40 in 1.1) | 0.01 of 385,761 (0.08 in 1.1) | 0.00 of 38,782 | 4 of 202 |
+| PHerc0490B | ATLAS-30K | 0.00 of 23,021 (0.00 in 1.1) | 0.00 of 6,272 (0.00 in 1.1) | 0.03 of 6,982 | 13 of 40 |
+| PHerc0800 | ATLAS-30K | 0.07 of 418,527 (0.16 in 1.1) | 0.00 of 16,634,989 (0.02 in 1.1) | 0.00 of 204,134 | 9 of 1036 |
+| PHerc0813 | ATLAS-30K | 0.18 of 189,919 (0.23 in 1.1) | 0.02 of 180,333 (0.02 in 1.1) | 0.00 of 35,468 | 2 of 184 |
+| PHerc0814 | ATLAS-30K | 0.24 of 200,654 (0.45 in 1.1) | 0.02 of 1,035,867 (0.05 in 1.1) | 0.00 of 60,098 | 27 of 314 |
+| PHerc0826 | ATLAS-30K | 0.29 of 75,448 (0.81 in 1.1) | 0.00 of 11,449 (0.00 in 1.1) | 0.05 of 17,764 | 15 of 94 |
+| PHerc0841 | ATLAS-30K | 0.18 of 311,067 (0.36 in 1.1) | 0.00 of 1,475,651 (0.03 in 1.1) | 0.01 of 69,125 | 15 of 357 |
+| PHerc0846A | ATLAS-30K | 0.04 of 152,271 (0.08 in 1.1) | 0.07 of 86,537 (0.25 in 1.1) | 0.00 of 29,994 | 1 of 160 |
+| PHerc0846B | ATLAS-30K | 0.03 of 121,069 (0.06 in 1.1) | 0.01 of 440,870 (0.10 in 1.1) | 0.00 of 29,640 | 0 of 154 |
+| PHerc1203 | ATLAS-30K | 0.20 of 197,052 (0.38 in 1.1) | 0.02 of 1,088,006 (0.07 in 1.1) | 0.00 of 53,173 | 18 of 281 |
+| PHerc1218 | ATLAS-30K | 0.21 of 283,456 (0.37 in 1.1) | 0.00 of 1,050,502 (0.03 in 1.1) | 0.01 of 68,116 | 12 of 356 |
+| PHerc1299 | ATLAS-30K | 0.16 of 117,955 (0.29 in 1.1) | 0.06 of 100,310 (0.67 in 1.1) | 0.05 of 27,696 | 9 of 141 |
+| PHerc1447 | ATLAS-30K | 0.04 of 471,428 (0.08 in 1.1) | 0.00 of 27,143,202 (0.02 in 1.1) | 0.00 of 206,582 | 8 of 1053 |
+| PHerc1451 | ATLAS-30K | 0.11 of 184,304 (0.51 in 1.1) | 0.03 of 494,939 (0.04 in 1.1) | 0.00 of 36,893 | 1 of 194 |
+| PHerc1545 | ATLAS-30K | 0.07 of 198,689 (0.18 in 1.1) | 0.02 of 959,317 (0.05 in 1.1) | 0.00 of 51,925 | 3 of 265 |
+| PHerc1667 | ATLAS-30K | 0.00 of 72,176 (0.00 in 1.1) | 0.00 of 9,343 (0.00 in 1.1) | 0.00 of 18,850 | 0 of 97 |
+| PHercMAN5 | ATLAS-30K | 0.08 of 50,721 (0.10 in 1.1) | 0.00 of 60,917 (0.00 in 1.1) | 0.03 of 9,778 | 8 of 52 |
+| PHercMANB | ATLAS-30K | 0.07 of 331,440 (0.29 in 1.1) | 0.01 of 3,444,159 (0.04 in 1.1) | 0.01 of 113,074 | 24 of 604 |
+| PHercParis3 | ATLAS-30K | 0.14 of 418,021 (0.26 in 1.1) | 0.00 of 14,441,478 (0.04 in 1.1) | 0.00 of 180,550 | 15 of 934 |
+| PHerc0525 | Forrest | 0.70 of 961,766 (0.90 in 1.1) | 0.42 of 980,382 (0.52 in 1.1) | counted once |  |
+| PHerc0608p | v3 along the sheets: a change of sheet within 24 voxels on 5.1 percent of the surface |  |  | counted once |  |
+| PHerc1482p | Forrest | 0.82 of 329,773 (1.21 in 1.1) | 0.69 of 267,093 (0.87 in 1.1) | counted once |  |
+| PHerc1585p | Forrest | 0.54 of 537,964 (1.12 in 1.1) | 0.62 of 601,365 (1.07 in 1.1) | counted once |  |
+| PHerc1592p | Forrest | 0.53 of 1,238,238 (0.79 in 1.1) | 0.56 of 1,245,990 (0.77 in 1.1) | counted once |  |
+| PHerc1756p | Forrest, Qual | 1.03 of 151,888 (1.31 in 1.1) | 0.62 of 176,445 (0.70 in 1.1) | counted once |  |
+| cass94snumero | Forrest, Qual | 0.73 of 613,400 (0.90 in 1.1) | 0.41 of 656,641 (0.47 in 1.1) | counted once |  |
+| PHercParis4 | published wraps | 2.73 of 3,076,452 (3.19 in 1.1) | 0.58 of 2,160,836 (0.67 in 1.1) | counted once |  |
 
 The first two figures count the faults of both sides, theirs and ours. The third is ours alone: how often the two counts of a block contradict each other, before the crops of the last column were taken out.
 
@@ -100,19 +105,19 @@ The 3D ink prize keeps back the highest third of 13 scrolls. 13 of the 13 are in
 
 ```
 scroll        crops  highest label  highest read by v3  highest of the net  reserved from  planes between
-PHerc0125       431         13,055              13,151              13,017         13,894             743
-PHerc0191       166         12,479              12,575              12,446         12,652              77
-PHerc0211       745         11,327              11,423              11,090         12,944           1,521
-PHerc0257       194         11,711              11,807              11,313         12,582             775
-PHerc0268       150          9,599               9,695               9,578          9,889             194
-PHerc0358       180          9,599               9,695               5,173          9,830             135
-PHerc0800      1027         13,247              13,343              13,220         16,199           2,856
-PHerc0813       182          9,215               9,311               9,192         11,329           2,018
-PHerc0826        79          9,599               9,887               9,556         11,280           1,393
-PHerc1203       263         11,160              11,231              11,111         12,652           1,421
-PHerc1218       344         14,207              14,303              13,607         15,498           1,195
-PHerc1447      1045         15,359              15,455              15,147         16,198             743
-PHerc1545       262          9,983              10,079               9,946         13,974           3,895
+PHerc0125       431         13,055              13,151              10,728         13,894             743
+PHerc0191       166         12,479              12,575              12,069         12,652              77
+PHerc0211       745         11,327              11,423              11,103         12,944           1,521
+PHerc0257       194         11,711              11,807              10,739         12,582             775
+PHerc0268       150          9,599               9,695               9,567          9,889             194
+PHerc0358       180          9,599               9,695               5,345          9,830             135
+PHerc0800      1027         13,247              13,343              13,224         16,199           2,856
+PHerc0813       182          9,215               9,311               9,184         11,329           2,018
+PHerc0826        79          9,599               9,887               9,002         11,280           1,393
+PHerc1203       263         11,160              11,231              10,903         12,652           1,421
+PHerc1218       344         14,207              14,303              14,154         15,498           1,195
+PHerc1447      1045         15,359              15,455              14,952         16,198             743
+PHerc1545       262          9,983              10,079               9,579         13,974           3,895
 No label, nothing the count read and no window of the net reaches a reserved third.
 ```
 
@@ -121,7 +126,7 @@ What v3 itself learned from is written on its own page. The organisers of the pr
 
 ## The net
 
-`small_net.safetensors` holds a decoder on top of DINOVOL (g256, step 781,000, scrollprize on Hugging Face), which the rules of the prize allow. The backbone is used as it is published. The decoder learned from 6,000 windows of 128 voxels of this set, listed one by one in `small_net_windows.csv`, and from nothing else. PHerc1756p, PHerc0139 and PHerc0172, the papyri of the exam, are not among them.
+`small_net.safetensors` holds a decoder on top of DINOVOL (g256, step 781,000, scrollprize on Hugging Face), which the rules of the prize allow. The backbone is used as it is published. The decoder learned from 1,842 windows of 128 voxels of this set, listed one by one in `small_net_windows.csv`, and from nothing else. PHerc1756p, PHerc0139 and PHerc0172, the papyri of the exam, are not among them.
 Architecture, loss and augmentation are those of [atlas-mini-h](https://github.com/Qualzz/atlas-mini-h) by Qualzz (MIT). Thank you. Its weights were not used.
 
 ## Part by part

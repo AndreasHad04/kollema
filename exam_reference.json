@@ -1,5 +1,116 @@
 {
- "small net trained on KOLLEMA, 3,000 steps": {
+ "small net trained on version 1.2, 3,000 steps": {
+  "PHerc1756p": {
+   "auc": 0.9431,
+   "apart90": 0.8085,
+   "together50": 0.7908,
+   "apart50": 0.9743,
+   "reached": 1.0,
+   "all_pairs": 0.7879,
+   "runs": [
+    0.8171,
+    0.8043,
+    0.8042
+   ]
+  },
+  "PHerc0139": {
+   "auc": 0.9072,
+   "apart90": 0.6746,
+   "together50": 0.7558,
+   "apart50": 0.9447,
+   "reached": 1.0,
+   "all_pairs": 0.5195,
+   "runs": [
+    0.6866,
+    0.6562,
+    0.6811
+   ]
+  },
+  "PHerc0172": {
+   "auc": 0.8673,
+   "apart90": 0.489,
+   "together50": 0.6153,
+   "apart50": 0.9674,
+   "reached": 0.9999,
+   "all_pairs": 0.2611,
+   "runs": [
+    0.477,
+    0.4887,
+    0.5013
+   ]
+  }
+ },
+ "the net of this release, the first of these three": {
+  "PHerc1756p": {
+   "auc": 0.9432,
+   "apart90": 0.8171,
+   "together50": 0.7928,
+   "apart50": 0.9713,
+   "reached": 0.9999,
+   "all_pairs": 0.7937,
+   "runs": [
+    0.8171
+   ]
+  },
+  "PHerc0139": {
+   "auc": 0.9082,
+   "apart90": 0.6866,
+   "together50": 0.7571,
+   "apart50": 0.9393,
+   "reached": 1.0,
+   "all_pairs": 0.5257,
+   "runs": [
+    0.6866
+   ]
+  },
+  "PHerc0172": {
+   "auc": 0.865,
+   "apart90": 0.477,
+   "together50": 0.611,
+   "apart50": 0.9688,
+   "reached": 0.9999,
+   "all_pairs": 0.2587,
+   "runs": [
+    0.477
+   ]
+  }
+ },
+ "the grey of the scan itself, no model": {
+  "PHerc1756p": {
+   "auc": 0.5017,
+   "apart90": 0.1053,
+   "together50": 0.3892,
+   "apart50": 0.6095,
+   "reached": 1.0,
+   "all_pairs": 0.0999,
+   "runs": [
+    0.1053
+   ]
+  },
+  "PHerc0139": {
+   "auc": 0.5344,
+   "apart90": 0.1284,
+   "together50": 0.5248,
+   "apart50": 0.5179,
+   "reached": 1.0,
+   "all_pairs": 0.1112,
+   "runs": [
+    0.1284
+   ]
+  },
+  "PHerc0172": {
+   "auc": 0.5034,
+   "apart90": 0.1026,
+   "together50": 1.0,
+   "apart50": 0.0,
+   "reached": 1.0,
+   "all_pairs": 0.092,
+   "runs": [
+    0.1026
+   ]
+  }
+ },
+ "version 1.1, small net, 3,000 steps": {
   "PHerc1756p": {
    "auc": 0.9438,
    "apart90": 0.812,
@@ -40,42 +151,7 @@
    ]
   }
  },
- "the grey of the scan itself, no model": {
-  "PHerc1756p": {
-   "auc": 0.5017,
-   "apart90": 0.1053,
-   "together50": 0.3892,
-   "apart50": 0.6095,
-   "reached": 1.0,
-   "all_pairs": 0.0999,
-   "runs": [
-    0.1053
-   ]
-  },
-  "PHerc0139": {
-   "auc": 0.5344,
-   "apart90": 0.1284,
-   "together50": 0.5248,
-   "apart50": 0.5179,
-   "reached": 1.0,
-   "all_pairs": 0.1112,
-   "runs": [
-    0.1284
-   ]
-  },
-  "PHerc0172": {
-   "auc": 0.5034,
-   "apart90": 0.1026,
-   "together50": 1.0,
-   "apart50": 0.0,
-   "reached": 1.0,
-   "all_pairs": 0.092,
-   "runs": [
-    0.1026
-   ]
-  }
- },
- "the net of this release, 12,000 steps": {
+ "version 1.1, the net of that release, 12,000 steps": {
   "PHerc1756p": {
    "auc": 0.9524,
    "apart90": 0.8529,

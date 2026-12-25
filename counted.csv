@@ -1,0 +1,183 @@
+round,name,slice,number,along,across,kind,found,trusted_11,trusted_12
+first,PHerc0483A_z04608_y03456_x02880,row 96,15,140,64,jump,at once,0.89,0.0
+first,PHerc0483A_z04608_y03456_x02880,row 96,15,154,51,jump,second look,0.24,0.0
+first,PHerc0483A_z04608_y03456_x02880,row 96,16,61,85,jump,at once,1.0,0.0
+first,PHerc0483A_z04608_y03456_x02880,row 96,16,102,66,jump,at once,1.0,0.0
+first,PHerc0483A_z04608_y03456_x02880,row 96,16,129,47,jump,at once,0.87,0.0
+first,PHerc0483A_z04608_y03456_x02880,row 96,17,28,98,jump,second look,0.0,0.0
+first,PHerc0483A_z04608_y03456_x02880,row 96,17,45,83,jump,second look,1.0,0.0
+first,PHerc0483A_z04608_y03456_x02880,row 96,17,64,78,jump,at once,1.0,0.0
+first,PHerc0483A_z04608_y03456_x02880,row 96,17,86,64,jump,at once,1.0,0.0
+first,PHerc0483A_z04608_y03456_x02880,row 96,17,144,18,jump,second look,1.0,0.0
+first,PHerc0483A_z04608_y03456_x02880,row 96,17,161,16,jump,at once,0.54,0.0
+first,PHerc0483A_z04608_y03456_x02880,column 96,11,104,161,cannot be told,at once,1.0,1.0
+first,PHerc0483A_z04608_y03456_x02880,column 96,17,70,54,jump,second look,0.0,0.0
+first,PHerc1592p_z04416_y02880_x03072,,,,,nothing marked,,,
+first,PHerc0483A_z02880_y03648_x02304,row 96,1,60,176,jump,at once,0.5,0.0
+first,PHerc0483A_z02880_y03648_x02304,row 96,1,156,95,jump,at once,0.56,0.0
+first,PHerc0483A_z02880_y03648_x02304,row 96,2,30,176,jump,at once,0.29,0.0
+first,PHerc0483A_z02880_y03648_x02304,row 96,3,64,139,jump,at once,1.0,0.0
+first,PHerc0483A_z02880_y03648_x02304,column 96,2,26,158,jump,at once,0.0,0.0
+first,PHerc0483A_z02880_y03648_x02304,column 96,2,41,150,cannot be told,at once,0.38,0.0
+first,PHerc0483A_z02880_y03648_x02304,column 96,2,111,126,cannot be told,at once,1.0,0.0
+first,PHercParis4_z02304_y05184_x02496,row 96,49,61,177,cannot be told,at once,0.0,0.0
+first,PHerc1592p_z04992_y02496_x01728,,,,,nothing marked,,,
+first,PHercParis4_z02880_y04224_x01536,row 96,77,95,156,jump,at once,1.0,0.0
+first,PHercParis4_z02880_y04224_x01536,column 96,77,92,150,jump,at once,1.0,0.0
+first,PHerc1592p_z10368_y03456_x04224,,,,,nothing marked,,,
+first,PHercParis4_z13248_y03264_x02112,row 96,90,45,137,cannot be told,at once,0.0,0.0
+first,PHercParis4_z13248_y03264_x02112,row 96,91,56,124,jump,at once,0.0,0.0
+first,PHerc0525_z02496_y04416_x06912,row 96,32,20,95,jump,at once,0.65,0.0
+first,PHerc0525_z02496_y04416_x06912,row 96,33,115,150,cannot be told,at once,1.0,1.0
+first,PHerc0525_z02496_y04416_x06912,row 96,37,75,40,jump,second look,0.0,0.0
+first,PHerc0525_z02496_y04416_x06912,column 96,32,135,120,cannot be told,at once,1.0,1.0
+first,PHerc0525_z02496_y04416_x06912,column 96,37,104,41,jump,second look,0.0,0.0
+first,PHercParis4_z17664_y04992_x01728,,,,,nothing marked,,,
+first,PHercParis4_z08448_y01920_x04992,row 96,102,126,56,jump,at once,0.0,0.0
+first,PHercParis4_z08448_y01920_x04992,column 96,103,20,61,cannot be told,at once,0.0,0.0
+first,PHerc0211_z08448_y03264_x03456,,,,,nothing marked,,,
+first,cass94snumero_z10368_y02880_x01920,row 96,-8,101,184,cannot be told,at once,0.1,0.0
+first,cass94snumero_z10368_y02880_x01920,row 96,0,152,101,cannot be told,at once,1.0,1.0
+first,cass94snumero_z10368_y02880_x01920,row 96,1,36,49,cannot be told,at once,0.0,0.0
+first,cass94snumero_z10368_y02880_x01920,row 96,4,115,52,jump,at once,0.0,0.0
+first,cass94snumero_z10368_y02880_x01920,row 96,5,21,4,jump,at once,1.0,0.0
+first,cass94snumero_z10368_y02880_x01920,row 96,8,112,15,jump,second look,0.65,0.0
+first,cass94snumero_z10368_y02880_x01920,column 96,-8,107,186,cannot be told,at once,0.7,0.0
+first,cass94snumero_z10368_y02880_x01920,column 96,-4,140,150,jump,second look,1.0,0.47
+first,cass94snumero_z10368_y02880_x01920,column 96,4,77,48,jump,at once,0.0,0.0
+first,PHerc0306B_z09408_y02688_x05376,row 96,4,86,52,cannot be told,at once,1.0,0.35
+first,PHercParis4_z14592_y05376_x02496,row 96,58,88,176,jump,at once,1.0,0.0
+first,PHercParis4_z14592_y05376_x02496,row 96,59,80,159,jump,at once,0.88,0.0
+first,PHercParis4_z14592_y05376_x02496,column 96,58,52,164,jump,second look,0.0,0.0
+first,PHercParis4_z14592_y05376_x02496,column 96,59,73,161,jump,at once,0.12,0.0
+first,PHercParis4_z14592_y05376_x02496,column 96,61,8,147,jump,at once,0.0,0.0
+first,PHercParis4_z14592_y05376_x02496,column 96,61,30,150,jump,second look,0.0,0.0
+first,PHercParis4_z06912_y05184_x05952,row 96,90,92,40,jump,at once,0.0,0.0
+first,PHercParis4_z06912_y05184_x05952,row 96,97,88,120,jump,at once,1.0,1.0
+first,PHercParis4_z06912_y05184_x05952,row 96,98,90,136,cannot be told,at once,1.0,1.0
+first,PHercParis4_z06912_y05184_x05952,column 96,90,36,18,jump,second look,0.0,0.0
+first,PHercParis4_z06912_y05184_x05952,column 96,90,95,42,jump,at once,0.0,0.0
+first,PHercParis4_z06912_y05184_x05952,column 96,97,80,114,cannot be told,at once,1.0,1.0
+first,PHerc0125_z12672_y04800_x05184,row 96,7,161,31,jump,second look,1.0,0.0
+first,PHerc0125_z12672_y04800_x05184,row 96,8,160,68,jump,second look,1.0,0.0
+first,PHerc0125_z12672_y04800_x05184,row 96,10,136,80,jump,second look,1.0,0.0
+first,PHerc0125_z12672_y04800_x05184,row 96,12,144,167,jump,second look,0.5,0.0
+first,PHerc0125_z12672_y04800_x05184,row 96,13,131,173,jump,second look,0.2,0.0
+first,PHerc0125_z12672_y04800_x05184,column 96,9,168,128,jump,second look,0.0,0.0
+first,PHerc0125_z12672_y04800_x05184,column 96,10,168,177,jump,second look,0.0,0.0
+first,PHerc0125_z12672_y04800_x05184,column 96,11,146,157,jump,second look,0.0,0.0
+first,PHerc0125_z12672_y04800_x05184,column 96,12,108,104,jump,second look,1.0,0.0
+first,PHerc0125_z12672_y04800_x05184,column 96,12,128,151,jump,second look,0.57,0.0
+first,PHerc0125_z12672_y04800_x05184,column 96,13,88,102,jump,second look,1.0,0.0
+first,PHerc0125_z12672_y04800_x05184,column 96,17,40,162,jump,at once,0.53,0.0
+first,PHerc0125_z12672_y04800_x05184,column 96,17,54,160,jump,second look,1.0,0.0
+first,cass94snumero_z01344_y02880_x00960,row 96,27,104,135,cannot be told,at once,0.0,0.0
+first,cass94snumero_z01344_y02880_x00960,row 96,33,65,83,cannot be told,at once,1.0,1.0
+first,cass94snumero_z01344_y02880_x00960,row 96,36,45,50,jump,at once,0.94,0.94
+first,cass94snumero_z01344_y02880_x00960,column 96,38,174,15,cannot be told,at once,1.0,0.13
+first,PHerc1592p_z04032_y03264_x02304,column 96,13,48,115,cannot be told,at once,0.0,0.0
+first,PHercParis4_z12288_y05184_x04800,row 96,48,117,36,jump,at once,0.0,0.0
+first,PHercParis4_z12288_y05184_x04800,row 96,49,48,60,jump,at once,0.18,0.0
+first,PHercParis4_z12288_y05184_x04800,row 96,50,58,87,cannot be told,at once,0.0,0.0
+first,PHercParis4_z12288_y05184_x04800,row 96,51,130,70,jump,at once,0.0,0.0
+first,PHercParis4_z12288_y05184_x04800,column 96,48,116,26,jump,second look,0.0,0.0
+first,PHercParis4_z12288_y05184_x04800,column 96,49,40,82,cannot be told,at once,0.24,0.24
+first,PHercParis4_z12288_y05184_x04800,column 96,50,84,80,jump,second look,0.0,0.0
+first,PHercParis4_z12288_y05184_x04800,column 96,51,140,69,jump,second look,0.0,0.0
+first,PHercParis4_z12288_y05184_x04800,column 96,51,162,73,jump,at once,0.0,0.0
+first,PHerc1218_z09792_y04992_x04416,row 96,6,97,16,jump,at once,1.0,0.0
+first,PHerc1218_z09792_y04992_x04416,row 96,10,22,96,cannot be told,at once,1.0,1.0
+first,PHerc1218_z09792_y04992_x04416,row 96,10,112,76,jump,at once,0.0,0.0
+first,PHerc1218_z09792_y04992_x04416,row 96,10,128,77,jump,second look,0.56,0.0
+first,PHerc1218_z09792_y04992_x04416,row 96,13,90,127,jump,at once,0.0,0.0
+first,PHerc1218_z09792_y04992_x04416,row 96,14,124,128,jump,at once,0.0,0.0
+first,PHerc1218_z09792_y04992_x04416,row 96,14,180,114,jump,at once,0.47,0.0
+first,PHerc1218_z09792_y04992_x04416,column 96,5,148,2,jump,second look,0.0,0.0
+first,PHerc1218_z09792_y04992_x04416,column 96,6,92,18,cannot be told,at once,0.0,0.0
+first,PHerc1218_z09792_y04992_x04416,column 96,10,112,78,jump,at once,0.0,0.0
+first,PHerc1218_z09792_y04992_x04416,column 96,10,128,81,jump,second look,1.0,0.0
+first,PHerc1218_z09792_y04992_x04416,column 96,10,165,65,jump,at once,1.0,0.0
+first,PHerc1218_z09792_y04992_x04416,column 96,13,65,127,cannot be told,at once,1.0,0.56
+first,PHerc1218_z09792_y04992_x04416,column 96,13,160,112,jump,at once,1.0,0.0
+first,PHerc0257_z10368_y04224_x04608,row 96,-12,115,32,jump,at once,0.0,0.0
+first,PHerc0257_z10368_y04224_x04608,row 96,-12,128,37,jump,second look,1.0,0.0
+first,PHerc0257_z10368_y04224_x04608,row 96,-12,148,17,jump,second look,0.59,0.0
+first,PHerc0257_z10368_y04224_x04608,row 96,-10,91,101,jump,at once,1.0,1.0
+first,PHerc0257_z10368_y04224_x04608,column 96,-15,38,21,cannot be told,at once,1.0,0.65
+first,PHerc0257_z10368_y04224_x04608,column 96,-12,65,77,jump,at once,1.0,0.0
+first,PHerc0257_z10368_y04224_x04608,column 96,-12,100,31,jump,second look,0.8,0.0
+first,PHerc0257_z10368_y04224_x04608,column 96,-6,85,169,jump,second look,0.29,0.0
+first,PHerc0257_z10368_y04224_x04608,column 96,-6,98,183,jump,at once,0.75,0.0
+first,PHercParis4_z06912_y03648_x03840,row 96,27,96,40,jump,at once,0.0,0.0
+first,PHercParis4_z06912_y03648_x03840,column 96,20,110,149,jump,at once,1.0,1.0
+first,PHercParis4_z06912_y03648_x03840,column 96,27,17,90,jump,at once,0.0,0.0
+first,PHercParis4_z06912_y03648_x03840,column 96,27,42,73,jump,at once,0.0,0.0
+first,PHercParis4_z06912_y03648_x03840,column 96,27,85,48,jump,at once,0.0,0.0
+first,PHercParis4_z10176_y04992_x06336,row 96,100,122,151,jump,at once,0.0,0.0
+first,PHercParis4_z10176_y04992_x06336,row 96,104,138,174,jump,at once,1.0,0.0
+first,PHercParis4_z10176_y04992_x06336,row 96,104,146,157,jump,at once,0.73,0.0
+first,PHercParis4_z10176_y04992_x06336,row 96,104,182,111,jump,second look,0.0,0.0
+first,PHercParis4_z10176_y04992_x06336,column 96,90,59,9,jump,at once,0.0,0.0
+first,PHercParis4_z10176_y04992_x06336,column 96,99,172,95,cannot be told,at once,0.0,0.0
+first,PHercParis4_z13440_y05760_x02688,row 96,101,68,126,cannot be told,at once,1.0,1.0
+first,PHerc0175A_z09024_y04608_x03264,column 96,-13,45,53,cannot be told,at once,1.0,1.0
+first,PHerc0608p_z01344_y03072_x01728,column 96,42,68,98,cannot be told,at once,1.0,0.0
+first,PHerc0608p_z01344_y03072_x01728,column 96,43,8,131,jump,second look,0.71,0.0
+first,PHerc0608p_z01344_y03072_x01728,column 96,43,24,100,jump,second look,0.0,0.0
+first,PHerc0608p_z01344_y03072_x01728,column 96,43,60,60,jump,second look,0.53,0.0
+first,PHerc0608p_z01344_y03072_x01728,column 96,47,171,32,cannot be told,at once,1.0,1.0
+first,PHerc1203_z08832_y02880_x02880,row 96,5,28,171,jump,second look,1.0,0.0
+first,PHerc1203_z08832_y02880_x02880,row 96,7,64,145,jump,at once,1.0,1.0
+first,PHerc1203_z08832_y02880_x02880,row 96,12,118,56,cannot be told,at once,1.0,1.0
+first,PHerc0525_z00576_y04416_x04800,row 96,32,130,166,cannot be told,at once,0.0,0.0
+first,PHerc0525_z00576_y04416_x04800,row 96,32,146,152,jump,second look,0.0,0.0
+first,PHerc0525_z00576_y04416_x04800,row 96,32,160,155,jump,at once,0.0,0.0
+first,PHerc0525_z00576_y04416_x04800,column 96,35,113,120,cannot be told,at once,1.0,1.0
+first,PHerc1592p_z06528_y02880_x05376,,,,,nothing marked,,,
+second,PHerc1592p_z10944_y03648_x02112,,,,,nothing marked,,,
+second,PHerc0191_z10752_y04416_x03456,row 96,-17,133,126,jump,at once,1.0,1.0
+second,PHercParis4_z14400_y04800_x03840,row 96,5,25,74,cannot be told,at once,0.94,0.94
+second,PHercParis4_z14400_y04800_x03840,column 96,1,155,182,jump,at once,1.0,1.0
+second,PHercParis4_z14400_y04800_x03840,column 96,2,20,164,jump,at once,1.0,1.0
+second,PHercParis4_z14400_y04800_x03840,column 96,3,140,123,cannot be told,at once,1.0,1.0
+second,PHercParis4_z14400_y04800_x03840,column 96,7,65,69,fold cut off,at once,1.0,1.0
+second,PHercParis4_z09024_y03456_x03840,row 96,24,95,48,jump,at once,0.0,0.0
+second,PHercParis4_z09024_y03456_x03840,column 96,24,170,98,jump,at once,0.0,0.0
+second,PHercParis4_z14592_y02304_x03840,,,,,nothing marked,,,
+second,PHercParis4_z11712_y01536_x04032,,,,,nothing marked,,,
+second,PHercParis4_z07296_y04224_x05376,row 96,21,150,34,jump,at once,0.82,0.47
+second,PHercParis4_z12864_y05760_x05376,row 96,100,85,14,cannot be told,at once,0.0,0.0
+second,PHercParis4_z12864_y05760_x05376,row 96,106,69,153,fold cut off,at once,0.76,0.76
+second,PHercParis4_z12864_y05760_x05376,column 96,100,70,8,jump,at once,0.0,0.0
+second,PHercParis4_z16320_y04608_x04224,row 96,-3,22,59,jump,at once,1.0,0.0
+second,PHercParis4_z16320_y04608_x04224,column 96,-10,131,168,cannot be told,at once,0.0,0.0
+second,PHercParis4_z16320_y04608_x04224,column 96,-8,30,94,cannot be told,at once,1.0,1.0
+second,PHercParis4_z16320_y04608_x04224,column 96,-8,169,120,cannot be told,at once,0.88,0.88
+second,PHercParis4_z16320_y04608_x04224,column 96,-7,107,73,fold cut off,at once,1.0,1.0
+second,PHercParis4_z16320_y04608_x04224,column 96,-5,109,31,fold cut off,at once,1.0,1.0
+second,PHercParis4_z13824_y02304_x04224,row 96,99,150,44,jump,at once,0.41,0.0
+second,PHercParis4_z13056_y06720_x04608,,,,,nothing marked,,,
+second,PHercParis4_z16704_y06912_x02688,,,,,nothing marked,,,
+second,PHercParis4_z10944_y04032_x02688,,,,,nothing marked,,,
+second,PHercParis4_z07296_y02880_x03648,column 96,13,150,34,jump,at once,1.0,0.0
+second,PHercParis4_z13056_y05568_x05952,,,,,nothing marked,,,
+second,PHercParis4_z17856_y04800_x04032,column 96,7,103,95,fold cut off,at once,1.0,0.24
+second,PHercParis4_z17856_y04800_x04032,column 96,12,105,24,fold cut off,at once,0.94,0.35
+second,PHercParis4_z11712_y05952_x04224,,,,,nothing marked,,,
+second,PHercParis4_z11904_y01536_x03840,,,,,nothing marked,,,
+second,PHerc0211_z09024_y03264_x03456,column 96,-19,112,138,jump,at once,1.0,1.0
+second,PHercParis4_z09216_y05184_x04992,,,,,nothing marked,,,
+second,PHercParis4_z17664_y05952_x02880,,,,,nothing marked,,,
+second,PHercParis4_z02496_y02496_x02880,column 96,80,155,126,jump,at once,0.88,0.0
+second,PHercParis4_z14976_y04032_x05376,column 96,22,99,38,fold cut off,at once,1.0,1.0
+second,PHercParis4_z14976_y04032_x05376,column 96,22,157,61,fold cut off,at once,1.0,1.0
+second,PHercParis4_z09216_y01536_x03264,row 96,94,49,135,jump,at once,0.0,0.0
+second,PHercParis4_z09216_y01536_x03264,row 96,100,126,38,cannot be told,at once,1.0,1.0
+second,PHercParis4_z15744_y04416_x04992,column 96,3,109,30,fold cut off,at once,1.0,1.0
+second,PHercParis4_z15744_y04416_x04992,column 96,6,37,129,fold cut off,at once,1.0,1.0
+second,PHercParis4_z15744_y04416_x04992,column 96,8,45,176,fold cut off,at once,1.0,1.0
+second,PHercParis4_z11904_y01536_x03648,,,,,nothing marked,,,
+second,PHercParis4_z15936_y04032_x04224,,,,,nothing marked,,,
+second,PHercParis4_z16896_y03072_x02688,,,,,nothing marked,,,
+second,PHercParis4_z10944_y05184_x03072,,,,,nothing marked,,,
+second,PHercParis4_z17280_y04416_x04608,column 96,12,147,178,cannot be told,at once,1.0,1.0
