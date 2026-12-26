@@ -43,7 +43,7 @@ Numbers to check an installation with, from the grey of the scan to the model th
 
 In version 1.1 windows.py gave an answer at every sheet and did not look at code 4, now it does. On the same places, with the same trainer and the same seed, the old answers give 80.9, 68.5 and 49.2, the new ones 81.7, 68.7 and 47.7. The exam lies where somebody could already follow the sheets, so this says what it costs to leave places out, and not whether the net makes fewer jumps.
 
-The example in the [README](README.md#try-it) uses 16 windows. 400 steps take 118 seconds on an RTX PRO 6000. After them the net keeps 61, 36 and 39 of 100 touching pairs apart (PHerc1756p, PHerc0139, PHerc0172). 16 windows are few, so these numbers scatter: small_net.safetensors reads 80, 47 and 47 on them and 81.7, 68.7 and 47.7 on all 160.
+The example in the [README](README.md#try-it) uses 16 windows. 400 steps take 118 seconds on an RTX PRO 6000. After them the net keeps 61, 36 and 39 of 100 touching pairs apart (PHerc1756p, PHerc0139, PHerc0172). A second run, installed fresh from the public files, took 119 seconds and gave 58, 33 and 31, so a few points more or less do not mean that something is wrong. 16 windows are few as well: small_net.safetensors reads 80, 47 and 47 on them and 81.7, 68.7 and 47.7 on all 160.
 
 ## Ways to make training windows
 
