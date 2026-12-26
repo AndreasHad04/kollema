@@ -1,5 +1,7 @@
 # KOLLEMA
 
+**New: [KOLLEMA 2](kollema2/README.md)**, 100 cubes of 512 voxels from 29 papyri, sheets numbered, with marks where the count is not sure. [Scroll through all of them in the browser](https://andreashad04.github.io/kollema/). This page is about the first KOLLEMA, 58,228 crops of 192 voxels.
+
 An experiment in numbering every sheet of 40 Herculaneum papyri, to train surface models. It is a first pass and there are errors in it.
 
 **How many errors?** I drew 30 crops by lot and went through them one by one. In version 1.1 at least 19 of them have a line that jumps onto the next sheet, and in 15 it lies in a place that the label called trusted. Version 1.2 has a [check](#the-check) that marks such places as not sure. After it 6 of the same 30 crops still have a jump in a trusted place. Of 30 new crops, from the part where the check marks least, 4 have one. In 6 of the 30 new ones a label also cuts straight across the foot of a fold, and the check does not look for that.
