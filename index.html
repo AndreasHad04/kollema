@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en" data-start="PHerc0841_z09216_y03072_x03072/z264">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KOLLEMA 2, 100 cubes of papyrus, sheets numbered, with marks where the count is not sure</title>
+<meta name="description" content="100 cubes of 512 voxels out of 29 Herculaneum papyri. The sheets of papyrus are numbered, with marks where the count is not sure. A first pass, there are faults in it. Look through any cube in the browser.">
+<meta property="og:title" content="KOLLEMA 2, 100 cubes of papyrus, sheets numbered, with marks where the count is not sure">
+<meta property="og:description" content="Look through 100 cubes out of 29 Herculaneum papyri. One colour and one number belong to one sheet.">
+<meta property="og:image" content="https://andreashad04.github.io/kollema/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://andreashad04.github.io/kollema/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 28 10 16 17 4 10z' fill='%23f9ef2f'/%3E%3Cpath d='M4 10 16 17v13L4 23z' fill='%23eba100'/%3E%3Cpath d='M28 10 16 17v13l12-7z' fill='%237058fd'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=a68718ce">
+<link id="data" rel="preload" href="cubes.json?v=c16fb658" as="fetch" crossorigin>
+</head>
+<body>
+<header>
+  <h1>KOLLEMA 2</h1>
+  <p>100 cubes out of 29 Herculaneum papyri, sheets numbered, doubtful places marked. A first pass, there are faults in it.</p>
+  <nav><a href="#all">All cubes</a><a href="https://github.com/AndreasHad04/kollema/releases/tag/v2.0">Download</a><a href="https://github.com/AndreasHad04/kollema/tree/main/kollema2">README</a></nav>
+</header>
+<main>
+  <p id="caption">A slice through one cube of 512 voxels, <span id="mm">4.8 mm</span> wide. One colour and one number belong to one sheet of papyrus, all through the cube. Hatched papyrus is left out.</p>
+  <div>
+    <div id="stage">
+      <canvas id="view" aria-label="Slice of the scan with its sheets coloured and numbered"></canvas>
+      <div id="tip" hidden></div>
+      <div id="wait" role="status">loading</div>
+    </div>
+    <div id="where"></div>
+    <div id="slider">
+      <button type="button" id="play" title="Run through the cube (space)" aria-label="Run through the cube">&#9654;&#xFE0E;</button>
+      <input id="at" type="range" min="0" max="31" value="0" aria-label="Slice of the cube">
+      <output id="which"></output>
+      <button type="button" id="wider" title="Wider (-)" aria-label="Wider">&minus;</button><button type="button" id="closer" title="Closer (+)" aria-label="Closer">+</button>
+    </div>
+  </div>
+  <div id="side">
+    <div id="cube">
+      <canvas id="mini" aria-hidden="true"></canvas>
+      <div>
+        <h2 id="name">PHerc0841</h2>
+        <code id="file"></code>
+        <div class="set"><button type="button" id="before" aria-label="Cube before" title="Cube before">&larr;</button><button type="button" id="after" aria-label="Next cube" title="Next cube">&rarr;</button><span id="rank"></span></div>
+        <ul id="facts"></ul>
+      </div>
+    </div>
+    <div class="row">
+      <div class="set" role="group" aria-label="Direction of the slices"><span>Cut across</span>
+        <button type="button" data-axis="z">z</button><button type="button" data-axis="y">y</button><button type="button" data-axis="x">x</button></div>
+      <label>Colour <input id="strength" type="range" min="0" max="100" value="55"></label>
+    </div>
+    <div class="row">
+      <label title="A dot on the middle of each sheet, where its number is whole"><input type="checkbox" id="middles" checked> Middle of a sheet</label>
+      <label title="A thin line where one number ends and the next begins"><input type="checkbox" id="edges" checked> Edges</label>
+      <label title="Papyrus without a number, point at it for the reason"><input type="checkbox" id="left" checked> Left out</label>
+      <label title="Where the sheets hang together, a number is certain only against its own pack"><input type="checkbox" id="packs" checked> Borders of packs</label>
+    </div>
+    <div id="spots" hidden></div>
+  </div>
+</main>
+<section class="wide" id="all">
+  <h2>All 100 cubes</h2>
+  <div class="row" id="pick">
+    <label>Scroll <select id="scroll"><option value="">all 29</option></select></label>
+    <label>Sort by <select id="sort">
+      <option value="name">scroll</option>
+      <option value="share-">share with a number, most first</option>
+      <option value="share">share with a number, least first</option>
+      <option value="sheets-">sheets, most first</option>
+      <option value="sheets">sheets, fewest first</option>
+      <option value="packs-">packs, most first</option>
+      <option value="packs">packs, fewest first</option>
+      <option value="um">voxel size</option>
+    </select></label>
+    <label><input type="checkbox" id="hard"> Only cubes drawn from hard places</label>
+    <span id="many" role="status"></span>
+  </div>
+  <ol id="grid"></ol>
+</section>
+<section class="wide" id="text">
+  <div>
+    <h2>What the numbers mean</h2>
+    <p>Each cube is a piece of the public scan, 512 voxels a side. A voxel of papyrus that has a number says to which sheet it belongs. The number is whole on the middle of a sheet, and 7.4 is four tenths of the way from sheet 7 to sheet 8. This page shows the nearest sheet. The numbers count inside one cube, sheet 0 is nothing special.</p>
+    <p>A pack is a group of sheets that hang together. Inside a pack every sheet has its own number. From one pack to the next the count may be one off. <code>borders.csv</code> has the place and the price of every such step.</p>
+    <p>The layer with the round strips is the one the letters stand on. Click a sheet, and the line under the picture says to which side that layer looks, where it is clear.</p>
+    <p>Papyrus that cannot be told is left out, and the mask says why. 77.74 of 100 of the papyrus have a number that I would train on.</p>
+    <h2>How it was counted</h2>
+    <p>At places drawn by lot, on parts of the cubes that nobody had looked at before.</p>
+    <table><tr><td>lines that leave their sheet, on 923.0 cm of line in 20 cubes</td><td>10 (0.22 on 20 cm)</td></tr><tr><td>papyrus that lies on a sheet without a number of its own, 320 places</td><td>0.32 of 100</td></tr><tr><td>papyrus where the number runs from one sheet to the next across a layer, marked, and only 29.3 of 100 can be asked</td><td>1.4 of 100</td></tr><tr><td>cubes that share a half: windings with the same number on both sides</td><td>99.7 of 100</td></tr><tr><td>changes of number along fibres that the team has traced, 72.5 cm in PHerc. 139</td><td>4</td></tr></table>
+    <h2>Where it fails</h2>
+    <ul><li><b>Pressed packs.</b> In 42 cubes papyrus fills more than three quarters of the room. There both rims of a sheet can be seen on 62.5 of 100 of the area only, in the worst cube on 41.6. Where the rims cannot be seen, a look cannot tell a right line from a wrong one.</li><li><b>The count from one sheet to the next.</b> 29.9 of 100 steps are not certain. One sheet more or one less may lie there, and then every number behind it is one off. These steps are the borders of the packs, <code>borders.csv</code> has the place and the price of each of the 1179.</li><li><b>Sheets without a number of their own.</b> At 320 places drawn by lot on papyrus far from every line, 5 were a whole sheet that the count had passed over.</li><li><b>Lines that leave their sheet.</b> 10 on 923.0 cm. The second look found 9 of 15 jumps that had been put in on purpose, so the true number is nearer 0.36 on 20 cm.</li><li><b>Which way is out.</b> The numbers grow away from the core. In 8 cubes I could not tell the way, their cards say so.</li><li>Every fault that was seen and every place that stayed open stands in the card of its cube with its voxel.</li></ul>
+  </div>
+  <div>
+    <h2>Take a cube</h2>
+    <p>The cubes, the sheets as tifxyz for VC3D, and the reader <code>cubes.py</code> are <a href="https://github.com/AndreasHad04/kollema/releases/tag/v2.0">here</a>. The <a href="https://github.com/AndreasHad04/kollema/tree/main/kollema2">README</a> says how they were made and where they fail.</p>
+    <pre>import cubes  # cubes.py lies beside the cubes
+c = cubes.load('cubes/PHerc0841_z09216_y03072_x03072.zarr',
+               (128, 128, 128), 192)  # a piece of 192 voxels
+scan, winding, mask = c['scan'], c['winding'], c['mask']  # z y x
+sheet = (winding + .5) // 1  # the nearest sheet, nan where none is
+print(scan.shape, c['card']['scroll'], c['card']['voxel_um'], 'um')</pre>
+    <p>The scan comes from the public bucket, 262 MB for a whole cube. That took 15 to 33 seconds when I measured it over two lines, and 9 to 10 minutes at a bad hour. A piece of 192 voxels took 3 to 14 seconds. <code>python cubes.py fetch FOLDER CUBE.zarr</code> keeps the scan on your disk.</p>
+    <h2>Using this page</h2>
+    <p>Slider or arrow keys go through the cube, space runs through it. Click a sheet to follow it, click again to let it go. A click on a white border goes to the weakest spot of that step, on a phone the button under the picture does. Plus and minus, a pinch or ctrl and the wheel go closer, then drag to move. Every view has its own address, so a link opens the same cube at the same place.</p>
+    <p>Places are voxels of the public scan, z y x. The pictures here are packed slices of it, the numbers under the pointer are those of the files.</p>
+    <h2>Thanks</h2>
+    <p>The scans, winding surface model v3 and the traced fibres are the work of the Vesuvius Challenge and its team.</p>
+  </div>
+</section>
+<noscript><p class="wide">The viewer needs JavaScript. The cubes themselves are under Download.</p></noscript>
+<script type="module" src="viewer.js?v=b13d86d0"></script>
+</body>
+</html>
