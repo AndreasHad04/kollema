@@ -151,7 +151,7 @@ Meshes and ways, checked on crops drawn by lot, 1,587 of them for the meshes:
 160 crops, 4 of every papyrus, with every program, the exam and the net, in 29 MB. Python 3.12 or newer:
 
 ```
-curl -LO https://github.com/AndreasHad04/kollema/releases/latest/download/kollema_sample.zip
+curl -LO https://github.com/AndreasHad04/kollema/releases/download/v1.2/kollema_sample.zip
 unzip kollema_sample.zip && cd kollema_sample && pip install -r requirements.txt
 python windows.py labels my_windows --each 2
 python exam.py --windows 16
