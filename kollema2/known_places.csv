@@ -1,0 +1,38 @@
+cube,kind,z,y,x,what
+PHerc0257_z10368_y03072_x04416,cannot be told,100,160,280,"line -4 runs along a lens, which of its two rims it belongs to cannot be told"
+PHerc0257_z10944_y03456_x04608,cannot be told,72,445,239,"line -2 lies on the lower of two thin sheets for .3 mm before the upper one, mostly masked"
+PHerc0268_z08256_y04800_x10176,cannot be told,168,352,448,"a thin sheet lies in the open between lines 2 and 3, masked, its number is not sure"
+PHerc0306B_z04032_y01920_x04992,cannot be told,128,212,160,"line 3 runs through a small lens for about .4 mm, on which side of the lens it belongs is not sure"
+PHerc0306B_z04800_y01536_x04032,cannot be told,395,36,160,"line 15 runs along the border of a layer of grains, .5 mm of it not masked"
+PHerc0306B_z08064_y02304_x03648,cannot be told,188,125,160,line 8 runs in the open beside its sheet for about .5 mm
+PHerc0306B_z13248_y01920_x04032,cannot be told,109,443,352,line -12 goes from under a lens to its lower rim over .7 mm
+PHerc0358_z04032_y03264_x04608,cannot be told,160,256,256,line 3 passes a dark stretch of about .5 mm
+PHerc0483A_z02112_y05376_x01344,cannot be told,297,193,205,"line -3 changes its height where a gap closes, half masked"
+PHerc0483A_z02688_y05376_x01728,cannot be told,425,451,160,"a thin sheet leaves the underside of a thick band and goes up, lines 19 and 20 part there"
+PHerc0483A_z03648_y04992_x02304,cannot be told,352,150,60,line 7 runs in the gap under its sheet for .7 mm
+PHerc0483A_z04800_y03648_x03264,cannot be told,160,298,453,"line -1 beside a crumpled place, most of it masked"
+PHerc0490B_z02880_y04416_x04032,cannot be told,126,412,160,"lines 3 and 4 cross a torn bend, masked on one side"
+PHerc0490B_z03072_y04992_x03840,cannot be told,352,60,40,"lines break off at a fold, the numbers on both sides of the masked band do not fit each other"
+PHerc0490B_z07872_y04416_x03264,cannot be told,256,120,256,"both sides of a wide crack carry number -8, the pack is folded there, the turn itself is not in the cube"
+PHerc0490B_z07872_y04608_x04416,cannot be told,360,494,274,"line -6 in a pressed pack, no single sheet to be seen there"
+PHerc0800_z11904_y04224_x04032,cannot be told,160,73,42,"line -6 goes round a small hole along its lower rim, .3 mm"
+PHerc0813_z06912_y05376_x04416,cannot be told,506,111,160,lines -8 to -10 run close together where two thin sheets end
+PHerc0814_z14400_y02304_x02688,cannot be told,160,480,60,"steep pack beside a torn place, sheets counted closer than the lines"
+PHerc0814_z14400_y02304_x02688,cannot be told,160,440,120,the same pack lower down
+PHerc0826_z08448_y03456_x04416,cannot be told,160,165,430,"line 11 runs on the outer half of a split sheet, the other half has none"
+PHerc0841_z08064_y03264_x03264,cannot be told,503,160,61,"lines 4 and 5 turn a sharp corner of torn sheets, mostly masked"
+PHerc0841_z08064_y04224_x03456,cannot be told,160,507,415,line -6 crosses crumbs between thin sheets
+PHerc0841_z08640_y03456_x03072,cannot be told,86,352,436,"line -9 cuts short over a dip of its sheet, about .9 mm, partly masked"
+PHerc1203_z09984_y03072_x02496,cannot be told,352,246,378,"line -3 climbs a step of the pressed pack, the step is masked"
+PHerc1203_z10368_y02880_x03456,cannot be told,509,401,352,"line -10 in the open between two sheets, masked beside"
+PHerc1299_z08064_y03456_x03456,cannot be told,160,94,340,"lines -2 and -3 part round a lens, the thin sheet of the lens may belong to either"
+PHerc1447_z04224_y03456_x02496,cannot be told,160,150,120,line 7 runs at the lower rim of its sheet for 1 mm
+PHercMAN5_z02304_y01536_x01728,fault,80,95,160,one sheet lies on line 1 in a fold and further up the scroll between line 1 and line 2
+PHercMAN5_z02304_y01536_x01728,cannot be told,372,394,160,line -4 leaves the lower face of a bright sheet where the sheet bends away
+PHercMANB_z03840_y03264_x02880,fault,396,402,168,"line -1 lies under a lens on the left and over it on the right, the change itself is masked"
+PHercMANB_z09408_y03072_x03648,cannot be told,160,37,3,"between lines 6 and 7 lies a thin sheet more over about 1 mm, masked for the most part"
+PHercMANB_z09792_y02880_x03072,cannot be told,251,92,160,line 4 goes from a thin sheet onto the top of the pack below the open
+PHercMANB_z11904_y03072_x02688,cannot be told,352,65,356,"lines -7 to -11 break off at a fold in one corner, masked there"
+PHercMANB_z12864_y02880_x02112,cannot be told,160,483,188,"three thin sheets between lines 7 and 9, only one line there, masked for the most part"
+PHercMANB_z13248_y03072_x03648,cannot be told,340,330,352,"line -1 passes the end of a bent band, which layer it goes on cannot be told"
+PHercMANB_z15552_y03456_x03456,cannot be told,10,309,165,line 0 lies in the gap between two sheets

@@ -30,6 +30,8 @@ https://github.com/user-attachments/assets/ab17ba92-b4b6-4943-a089-5c467935bd77
 
 ## How to get it
 
+**This version stays as it is.** The files of release v2.0 are not changed and not replaced, `archives.csv` has the sha256 of each, so what you train today you can train again next month. A fault that somebody finds later goes into `known_places.csv` with its cube and voxel, and new cubes come as files of their own.
+
 1. All of it or a part: `python get.py --all`, `python get.py --papyrus PHerc0841`, `python get.py --hard`, or one cube by its name. It checks every file against its sha256. `cubes.csv` lists the cubes, the column `hard` says which were drawn from the hardest third.
 2. One cube without a program: https://github.com/AndreasHad04/kollema/releases/download/v2.0/PHerc0841_z09216_y03072_x03072.zip
 3. Every zip holds the cube, its sheets and its picture. Opened in one folder they give the layout below. The scan is not in them, `cubes.py` reads it from the public bucket.
@@ -161,6 +163,7 @@ The first answers come from winding surface model v3 of the Vesuvius Challenge, 
 | `sheets/NAME/w+012_0/` | every sheet as tifxyz for VC3D |
 | `pictures/NAME.jpg` | one section: the scan, the lines, the numbers as colour |
 | `borders.csv` | the steps from one sheet to the next that cost less than 0.62: the two numbers, the price, the voxel where it is weakest, the packs on both sides, which way the count may slip. 1179 of its 2079 rows are borders, there the packs on both sides differ. The other 900 lie inside a pack, `cubes.packs` needs them when you ask for another price |
+| `known_places.csv` | faults that are known and places that nobody can tell, with cube and voxel. Look here before you train |
 | `cubes.csv` | every cube: papyrus, drawn from the hardest third or from all places, share of papyrus with a number, sheets, packs, borders |
 | `sheets.csv` | every sheet: pack, area, the side of the round strips |
 | `reserved.csv`, `reserved_cubes.csv` | the kept back thirds and the cubes below them |
