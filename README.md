@@ -245,5 +245,3 @@ In pairs.csv.gz `kind` is `near` for two points in one crop and `far` for two cr
 - The small net is [atlas-mini-h](https://github.com/Qualzz/atlas-mini-h) (Qualzz, MIT) with a decoder trained on this set, and the file here holds that decoder alone. Its backbone is DINOvol of the Vesuvius Challenge, read from [Hugging Face](https://huggingface.co/scrollprize/g256_compassrope_qknorm_step_781000) and checked by its hash. That page states no licence.
 - The exam stands on surfaces that Qual and the organisers published, [EXAM.md](EXAM.md#where-the-points-come-from) names them.
 - The labels were tested with ATLAS-30K, with surfaces of PHerc1756p and cass94snumero by Qual, of six flat blocks by Forrest, and with the published wraps of PHercParis4. [ANCESTRY.md](ANCESTRY.md) lists every source with its licence and where that licence is written.
-
-This work was supported by computing time awarded on the Aphroditi infrastructure of the High Performance Computing and AI Facility of The Cyprus Institute under project ID p423.
