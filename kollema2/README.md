@@ -1,6 +1,6 @@
 # KOLLEMA 2: 100 cubes of 512 voxels, sheets numbered, with marks where the count is not sure
 
-An experiment: can a computer give every sheet in a cube of 512 voxels its number, one number over the whole cube, also where the papyrus is pressed? Here are 100 such cubes from 29 Herculaneum papyri. It is a first pass and there are faults in it.
+An experiment: can a computer give every sheet in a cube of 512 voxels its number, one number over the whole cube, also where the papyrus is pressed? Here are 100 such cubes from 29 Herculaneum papyri. It is a first pass and there are faults in it. It is not tested yet whether the cubes help a model, that test is running.
 
 **How many faults?** The looks and the second counts were made in cubes and at places drawn by lot, the shares are over all cubes.
 
@@ -44,6 +44,8 @@ There are many single surfaces and small crops to train on by now, and few cubes
 
 A cube is one zarr on the voxels of the public scan, 512 x 512 x 512, axes z y x.
 
+**A cube starts 32 voxels after the place in its name, on all three axes.** Cut the scan at `origin_zyx` of its card or with `origins.csv`, `cubes.py` does it for you.
+
 | array | what it holds |
 |---|---|
 | `winding` | the number of the sheet at every voxel of papyrus: whole on the line of a sheet, 7.4 is four tenths of the way from sheet 7 to sheet 8. The line runs 7 micrometres from the middle of the papyrus in the middle cube and at most 14 in any, the card has the value and the side. Two neighbouring voxels with a number never lie more than a quarter apart. Empty in air and where it is left out |
@@ -83,6 +85,7 @@ The settings were chosen on 36 cubes of PHerc. 139 with hand traced fibres and f
 - **Sheets without a number of their own.** At 320 places drawn by lot on papyrus far from every line, 5 were a whole sheet that the count had passed over.
 - **Lines that leave their sheet.** 10 on 923.0 cm. The second look found 9 of 15 jumps that had been put in on purpose, so the true number is nearer 0.36 on 20 cm.
 - **Which way is out.** The numbers grow away from the core. In 8 cubes I could not tell the way, their cards say so.
+- **Three scans with an outer ring that does not line up.** In the scans of PHerc0841, PHerc0358 and PHerc0846B the outer pass sits beside its place ([villa #3165](https://github.com/ScrollPrize/villa/issues/3165)). Seven cubes come from these scans (5, 1 and 1). All seven lie inside the ring: no corner is more than 1,394 voxels from the turning axis, and the outer pass begins at about 1,680. That start was measured in PHerc0358 and taken over for the other two, which were scanned on the same day with the same camera.
 - Every fault that was seen and every place that stayed open stands in the card of its cube with its voxel.
 
 ## How I counted
@@ -163,7 +166,8 @@ The first answers come from winding surface model v3 of the Vesuvius Challenge, 
 | `sheets/NAME/w+012_0/` | every sheet as tifxyz for VC3D |
 | `pictures/NAME.jpg` | one section: the scan, the lines, the numbers as colour |
 | `borders.csv` | the steps from one sheet to the next that cost less than 0.62: the two numbers, the price, the voxel where it is weakest, the packs on both sides, which way the count may slip. 1179 of its 2079 rows are borders, there the packs on both sides differ. The other 900 lie inside a pack, `cubes.packs` needs them when you ask for another price |
-| `known_places.csv` | faults that are known and places that nobody can tell, with cube and voxel. Look here before you train |
+| `known_places.csv` | faults that are known and places that nobody can tell, with cube and voxel. Look here before you train. The first row is about all cubes |
+| `origins.csv` | where every cube starts: z, y, x of its first voxel, the voxel size, and the address of the scan these voxels belong to |
 | `cubes.csv` | every cube: papyrus, drawn from the hardest third or from all places, share of papyrus with a number, sheets, packs, borders |
 | `sheets.csv` | every sheet: pack, area, the side of the round strips |
 | `reserved.csv`, `reserved_cubes.csv` | the kept back thirds and the cubes below them |

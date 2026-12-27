@@ -1,4 +1,5 @@
 cube,kind,z,y,x,what
+all 100 cubes,name,-32,-32,-32,"the place in the name of a cube lies here, 32 voxels before its first voxel on every axis, origins.csv has the place of the first voxel"
 PHerc0257_z10368_y03072_x04416,cannot be told,100,160,280,"line -4 runs along a lens, which of its two rims it belongs to cannot be told"
 PHerc0257_z10944_y03456_x04608,cannot be told,72,445,239,"line -2 lies on the lower of two thin sheets for .3 mm before the upper one, mostly masked"
 PHerc0268_z08256_y04800_x10176,cannot be told,168,352,448,"a thin sheet lies in the open between lines 2 and 3, masked, its number is not sure"
