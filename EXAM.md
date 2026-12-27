@@ -14,9 +14,9 @@ python exam.py                             no model, the grey of the scan itself
 
 1. In every window lie pairs of points on surfaces that other people made: two points on one sheet, or two points on two sheets that touch.
 2. The answer of the model is cut at a level. A pair hangs together when both points lie in one connected piece.
-3. The level is set so that 90 of 100 pairs on one sheet still hang together. The result is the share of pairs on two sheets that are apart at that level.
+3. The level is set so that 90% of the pairs on one sheet still hang together. The result is the share of pairs on two sheets that are apart at that level.
 
-The surfaces run through the air in places. A pair counts only when the scan shows papyrus at both of its points: the scan is smoothed, its level between air and papyrus is Otsu's threshold over the 160 windows of a papyrus, and within 2.5 voxels of both points something has to be brighter than that. On PHerc1756p, PHerc0139 and PHerc0172 4, 13 and 29 of 100 pairs on one sheet fall out, 9,189, 8,316 and 6,858 of 9,600 are left. `python exam.py --check-pairs` finds them again from the scan, `--all-pairs` counts all.
+The surfaces run through the air in places. A pair counts only when the scan shows papyrus at both of its points: the scan is smoothed, its level between air and papyrus is Otsu's threshold over the 160 windows of a papyrus, and within 2.5 voxels of both points something has to be brighter than that. On PHerc1756p, PHerc0139 and PHerc0172 4, 13 and 29% of the pairs on one sheet fall out, 9,189, 8,316 and 6,858 of 9,600 are left. `python exam.py --check-pairs` finds them again from the scan, `--all-pairs` counts all.
 
 ## What it cannot see
 
@@ -43,7 +43,7 @@ Numbers to check an installation with, from the grey of the scan to the model th
 
 In version 1.1 windows.py gave an answer at every sheet and did not look at code 4, now it does. On the same places, with the same trainer and the same seed, the old answers give 80.9, 68.5 and 49.2, the new ones 81.7, 68.7 and 47.7. The exam lies where somebody could already follow the sheets, so this says what it costs to leave places out, and not whether the net makes fewer jumps.
 
-The example in the [README](README.md#try-it) uses 16 windows. 400 steps take 118 seconds on an RTX PRO 6000. After them the net keeps 61, 36 and 39 of 100 touching pairs apart (PHerc1756p, PHerc0139, PHerc0172). A second run, installed fresh from the public files, took 119 seconds and gave 58, 33 and 31, so a few points more or less do not mean that something is wrong. 16 windows are few as well: small_net.safetensors reads 80, 47 and 47 on them and 81.7, 68.7 and 47.7 on all 160.
+The example in the [README](README.md#try-it) uses 16 windows. 400 steps take 118 seconds on an RTX PRO 6000. After them the net keeps 61, 36 and 39% of the touching pairs apart (PHerc1756p, PHerc0139, PHerc0172). A second run, installed fresh from the public files, took 119 seconds and gave 58, 33 and 31, so a few points more or less do not mean that something is wrong. 16 windows are few as well: small_net.safetensors reads 80, 47 and 47 on them and 81.7, 68.7 and 47.7 on all 160.
 
 ## Ways to make training windows
 
@@ -59,6 +59,6 @@ Five ways to make windows from these labels, tried on version 1.1 with the same 
 
 ## Where the points come from
 
-- The points of the exam on PHerc1756p lie on surfaces that Qual published ([sandwich-v5](https://dl.ash2txt.org/community-uploads/qual/PHerc1756p/sandwich-v5/), no licence stated), fitted on the predictions of Qual's own net. This repository holds none of their coordinates. Where winding surface model v3 sees one of these surfaces change to the next sheet, 24 voxels on both sides are left out. 76 of 100 points also lie within 2.5 voxels of the surfaces that Forrest published there, which are not in this release.
+- The points of the exam on PHerc1756p lie on surfaces that Qual published ([sandwich-v5](https://dl.ash2txt.org/community-uploads/qual/PHerc1756p/sandwich-v5/), no licence stated), fitted on the predictions of Qual's own net. This repository holds none of their coordinates. Where winding surface model v3 sees one of these surfaces change to the next sheet, 24 voxels on both sides are left out. 76% of the points also lie within 2.5 voxels of the surfaces that Forrest published there, which are not in this release.
 - The points on PHerc0139 and PHerc0172 lie on the published wraps of the organisers and stand under the licence of that data, CC BY-NC 4.0.
 - For PHerc1756p the exam holds no coordinates, only the numbers of the nodes, and reads the 156 files of Qual from their public address, once (119 MB). If that address does not answer, the exam says so and goes on with the other two papyri.

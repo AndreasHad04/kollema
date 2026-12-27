@@ -10,8 +10,8 @@ Every label was computed from the public scans. The model behind all of them is 
 4. **Surfaces** are drawn where the number is whole. Where one steps from one sheet to the next it is cut, pieces that go on at the same height are put together, and the sheets of a crop are numbered in their order.
 5. **Doubt.** The papyrus between two neighbours is weighed in the scan (code 3), surface without fibres is taken for the sample holder (code 5). In the flat blocks v3 is asked once more along every sheet, and where it sees a change to the next sheet, 24 voxels on both sides get code 4. In PHercParis4 code 4 stands where the count contradicts itself or the surface leaves its layer in the scan. These are rules, none of them was trained.
 In version 1.2 a check that does not know the winding model marks more places with code 4, by the heights of the sheets and by the layers in the scan, see the [README](README.md#the-check). It took nothing from anybody else's surfaces.
-6. **Two counts.** Every block of the 32 papyri was counted twice. The labels come from the second count. A crop stays only when the first count gives it the same label on 99 of 100 places, 341 of 12,132 crops did not. `blocks.csv` says for every block how far its counts agree.
-7. **A crop stays** when at least three spaces between neighbouring sheets are sure and 35 of 100 of its volume lie in such spaces.
+6. **Two counts.** Every block of the 32 papyri was counted twice. The labels come from the second count. A crop stays only when the first count gives it the same label on 99% of the places, 341 of 12,132 crops did not. `blocks.csv` says for every block how far its counts agree.
+7. **A crop stays** when at least three spaces between neighbouring sheets are sure and 35% of its volume lie in such spaces.
 
 ## What is left of other people's work
 

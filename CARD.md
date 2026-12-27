@@ -43,11 +43,11 @@ Numbered sheets of 40 Herculaneum papyri: 58,228 crops of 192 voxels, 15,524 cm2
 
 ## Known faults
 
-- Numbers jump onto the next sheet where layers are pressed or fan out. Of 30 crops drawn by lot and gone through one by one at least 19 have a clear jump. A check marks places like that as not sure (code 4). After it 6 of the 30 still have a jump in a place with code 1, and so have 4 of 30 new crops from the part where the check marks least.
+- Numbers jump onto the next sheet where layers are pressed or fan out. 30 random crops were checked line by line, and at least 19 have a clear jump. A check marks places like that as not sure (code 4). After it 6 of the 30 still have a jump in a place with code 1, and so have 4 of 30 new crops from the part where the check marks least.
 - Code 4 means not sure, not wrong: about a third of the marks are jumps, the rest are none or cannot be told.
 - Where a sheet makes a fold or a narrow wave the label often goes straight across its foot. The check does not look for that.
-- By the surfaces of others 1.7 of 100 pairs on one sheet over two crops lie on two layers, and 1.4 of 100 inside one crop. PHercParis4 is the weakest there too.
-- Two points on one sheet of somebody else's surfaces get two numbers here in 0.00 to 2.73 of 100 pairs, by part. PHercParis4 is the weakest. The table by papyrus is in ANCESTRY.md.
+- By the surfaces of others 1.7% of the pairs on one sheet over two crops lie on two layers, and 1.4% inside one crop. PHercParis4 is the weakest there too.
+- Two points on one sheet of somebody else's surfaces get two numbers here in 0.00 to 2.73% of the pairs, by part. PHercParis4 is the weakest. The table by papyrus is in ANCESTRY.md.
 - Where two sheets are pressed into one and v3 sees one, the label sees one too.
 
 ## Licence
