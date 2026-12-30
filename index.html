@@ -13,7 +13,19 @@
 <meta property="og:url" content="https://andreashad04.github.io/kollema/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 3 28 10 16 17 4 10z' fill='%23f9ef2f'/%3E%3Cpath d='M4 10 16 17v13L4 23z' fill='%23eba100'/%3E%3Cpath d='M28 10 16 17v13l12-7z' fill='%237058fd'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="style.css?v=a68718ce">
+<script>
+// when the style or the programs don't come over a bad line the page is asked for again, four times
+let missing = false
+function lost() {
+  if (missing) return
+  missing = true
+  const n = +(sessionStorage.lost || 0)
+  sessionStorage.lost = n + 1
+  if (n < 4) setTimeout(() => location.reload(), 500 * 2 ** n)
+}
+addEventListener('load', () => missing || sessionStorage.removeItem('lost'))
+</script>
+<link rel="stylesheet" href="style.css?v=a68718ce" onerror="lost()">
 <link id="data" rel="preload" href="cubes.json?v=c16fb658" as="fetch" crossorigin>
 </head>
 <body>
@@ -112,6 +124,7 @@ print(scan.shape, c['card']['scroll'], c['card']['voxel_um'], 'um')</pre>
   </div>
 </section>
 <noscript><p class="wide">The viewer needs JavaScript. The cubes themselves are under Download.</p></noscript>
-<script type="module" src="viewer.js?v=b13d86d0"></script>
+<script src="again.js?v=9f3d45" onerror="lost()"></script>
+<script type="module" src="viewer.js?v=b13d86d0" onerror="lost()"></script>
 </body>
 </html>
