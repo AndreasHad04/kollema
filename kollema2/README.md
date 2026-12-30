@@ -1,6 +1,6 @@
 # KOLLEMA 2: 100 cubes of 512 voxels, sheets numbered, with marks where the count is not sure
 
-An experiment: can a computer give every sheet in a cube of 512 voxels its number, one number over the whole cube, also where the papyrus is pressed? Here are 100 such cubes from 29 Herculaneum papyri. It is a first pass and there are faults in it. It is not tested yet whether the cubes help a model, that test is running.
+An experiment: can a computer give every sheet in a cube of 512 voxels its number, one number over the whole cube, also where the papyrus is pressed? Here are 100 such cubes from 29 Herculaneum papyri. There are faults in it. It is not tested yet whether the cubes help a model, that test is running.
 
 **How many faults?** The checks and the second counts were made in random cubes and at random places, the shares are over all cubes.
 
@@ -90,7 +90,7 @@ The settings were chosen on 36 cubes of PHerc. 139 with hand traced fibres and f
 
 ## How I counted
 
-**Lines.** 20 random cubes were checked a second time on bare pictures, without the marks of the first pass. 15 jumps had been put in on purpose. 9 were found at the first try and 13 in the end. The first number is the honest one: jumps that are put in come in pairs on neighbouring lines, and that can be learned. Pages like these hide three kinds of fault: two sheets that swap where they are pressed together without a gap, a line that drifts to the next sheet over hundreds of voxels, and a line that is on the wrong sheet all along.
+**Lines.** 20 random cubes were checked a second time on bare pictures, without the marks of the first round. 15 jumps had been put in on purpose. 9 were found at the first try and 13 in the end. The first number is the honest one: jumps that are put in come in pairs on neighbouring lines, and that can be learned. Pages like these hide three kinds of fault: two sheets that swap where they are pressed together without a gap, a line that drifts to the next sheet over hundreds of voxels, and a line that is on the wrong sheet all along.
 
 **Papyrus without a number.** 320 places at random in 80 cubes, all on papyrus that lies farther from every line than half a sheet, mixed with 50 places where the answer is known. Two passes, neither saw the marks of the other.
 

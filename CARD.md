@@ -15,7 +15,7 @@ size_categories:
 
 # KOLLEMA in one page
 
-Numbered sheets of 40 Herculaneum papyri: 58,228 crops of 192 voxels, 15,524 cm2 of sheet with a trusted space beside it, an experiment, to train surface models. It is a first pass and there are errors in it. The long text is [README.md](README.md), the origin of every part stands in [ANCESTRY.md](ANCESTRY.md).
+Numbered sheets of 40 Herculaneum papyri: 58,228 crops of 192 voxels, 15,524 cm2 of sheet with a trusted space beside it, an experiment, to train surface models. There are errors in it. The long text is [README.md](README.md), the origin of every part stands in [ANCESTRY.md](ANCESTRY.md).
 
 | | |
 |---|---|

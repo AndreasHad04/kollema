@@ -2,7 +2,7 @@
 
 **New: [KOLLEMA 3](kollema3/README.md)**, 973 cubes of 512 voxels from 32 papyri, sheets numbered, with marks where the count is not sure. With the hundred of [KOLLEMA 2](kollema2/README.md) that makes 1,073. [Scroll through 132 of them in the browser](https://andreashad04.github.io/kollema/). This page is about the first KOLLEMA, 58,228 crops of 192 voxels.
 
-An experiment in numbering every sheet of 40 Herculaneum papyri, to train surface models. It is a first pass and there are errors in it.
+An experiment in numbering every sheet of 40 Herculaneum papyri, to train surface models. There are errors in it.
 
 **How many errors?** 30 random crops were checked line by line. In version 1.1 at least 19 of them have a line that jumps onto the next sheet, and in 15 it lies in a place that the label called trusted. Version 1.2 has a [check](#the-check) that marks such places as not sure. After it 6 of the same 30 crops still have a jump in a trusted place. Of 30 new crops, from the part where the check marks least, 4 have one. In 6 of the 30 new ones a label also cuts straight across the foot of a fold, and the check does not look for that.
 
@@ -69,7 +69,7 @@ What lies within 6 voxels of a marked place gets code 4, if it had code 1. That 
 | a number that moves by a sheet within a few voxels, my first idea | 25 | 15 |
 | with the order of the sheets and the layers in the scan | 46 | 23 |
 
-**What its marks are worth.** In those slices it marked 282 places. All of them were checked once more, mixed with known jumps and with places where nothing had been marked, and without a hint which was which. 94 are jumps, 40 of which the first pass had missed. 53 are none. 37 are lines that run through the air or along an edge. 98 cannot be told, most of them in pressed papyrus where no layer can be seen. So code 4 means not sure. It does not mean wrong.
+**What its marks are worth.** In those slices it marked 282 places. All of them were checked once more, mixed with known jumps and with places where nothing had been marked, and without a hint which was which. 94 are jumps, 40 of which the first round had missed. 53 are none. 37 are lines that run through the air or along an edge. 98 cannot be told, most of them in pressed papyrus where no layer can be seen. So code 4 means not sure. It does not mean wrong.
 
 **What it misses.** 10 of the 56. Of these lines five cross a dark gap or run through the air to another layer, three run onto the layer of their neighbour, and two are short pieces that lie on another sheet than the line before them.
 
