@@ -1,6 +1,24 @@
 # KOLLEMA
 
-**New: [KOLLEMA 3](kollema3/README.md)**, 973 cubes of 512 voxels from 32 papyri, sheets numbered, with marks where the count is not sure. With the hundred of [KOLLEMA 2](kollema2/README.md) that makes 1,073. [Scroll through 132 of them in the browser](https://andreashad04.github.io/kollema/). This page is about the first KOLLEMA, 58,228 crops of 192 voxels.
+Herculaneum papyri with their sheets numbered, to train winding and surface models.
+
+**[KOLLEMA 3 is on Hugging Face](https://huggingface.co/datasets/andreashad/kollema-windings)**, and that's the one to take:
+
+- winding model v3 after more training on the fibres the Vesuvius Challenge team traced by hand. On stretches of fibre at heights the training never saw, v3 jumps in 10.1% and this net in 5.4%. `python kollema.py net` makes the file from v3.
+- the traced fibres it learned from, 125 m in 55,323 pieces
+- 1,203 places where one sheet goes on and the count of v3 changes
+- 1,073 random cubes of 512 voxels from 32 papyri with numbered sheets, [132 of them to scroll through in the browser](https://andreashad04.github.io/kollema/)
+- seven scrolls I unrolled, 24,186 cm² of numbered sheets
+
+In this repository:
+
+| | what it is |
+|---|---|
+| [kollema3/](kollema3/README.md) | 973 of the cubes, from 32 papyri |
+| [kollema2/](kollema2/README.md) | the other 100 cubes, from 29 papyri |
+| [the rest of this page](#kollema-1-58228-crops-of-192-voxels) | the first KOLLEMA, 58,228 crops of 192 voxels from 40 papyri |
+
+## KOLLEMA 1: 58,228 crops of 192 voxels
 
 An experiment in numbering every sheet of 40 Herculaneum papyri, to train surface models. There are errors in it.
 
@@ -10,11 +28,11 @@ An experiment in numbering every sheet of 40 Herculaneum papyri, to train surfac
 
 *Three random crops, as they were in version 1.1, left the scan, right the labels. A colour is a sheet number, the space between two sheets is tinted where the label is trusted. Every one of the three has places where a number leaves its sheet. They are circled.*
 
-## Why
+### Why
 
 Where papyrus is pressed, a surface model often draws two touching sheets as one, because its labels never say which sheet lies beside which. I wanted to know whether a computer can number every sheet in a crop well enough to train on it. (A kollema was one sheet of papyrus, glued to the next one to make a roll.)
 
-## What I tried
+### What I tried
 
 1. Winding surface model v3 of the Vesuvius Challenge reads the scan in overlapping crops. Inside one crop it says how many sheets lie between two places.
 2. Every crop votes. Votes along a sheet say "one sheet", votes across say "the next one or a later one". One number a place is found for a whole block at once, so that as few votes as possible are broken. In five of the seven flat blocks a small net of mine votes too, on pairs of points across a hole. It learned from surfaces that Forrest published of three of them and never voted in a block it had learned from.
@@ -24,7 +42,7 @@ Where papyrus is pressed, a surface model often draws two touching sheets as one
 
 No sheet was traced by hand. [ANCESTRY.md](ANCESTRY.md) says for every part which scan and which model it comes from and what is left of other people's work. The program that finds the numbers is not part of this release.
 
-## What came out
+### What came out
 
 For the most part the lines follow the sheets. But numbers still jump onto the next sheet, see [below](#where-it-fails).
 
@@ -41,7 +59,7 @@ For the most part the lines follow the sheets. But numbers still jump onto the n
 
 *One crop of every papyrus, picked at random from the better half of its crops, so the average looks worse. The figure behind the name is the number of sheets in the slice.*
 
-## Where it fails
+### Where it fails
 
 - Numbers jump onto the next sheet where the layers are pressed or fan out. In PHerc1218 the short pink end lies on another sheet, and the yellow piece near the bottom lies on the sheet that is blue next to it. In PHerc0814 a yellow piece lies one sheet too high. In PHerc0306B the yellow line steps over at the kink.
 - In 1.1 three of the circled places counted as trusted: the pink end, the piece that lies too high and the kink. In this version the first two have code 4. The kink still counts as trusted.
@@ -53,7 +71,7 @@ For the most part the lines follow the sheets. But numbers still jump onto the n
 
 So it is something to pretrain on or to mix with cleaner labels, not ground truth. If you see a bad place, an issue with the name of the crop helps.
 
-## The check
+### The check
 
 A line that goes over to the next sheet does it at once, often behind a hole, or slowly, over 20 to 50 voxels. The check asks two things that know nothing of the winding model:
 
@@ -83,7 +101,7 @@ Every place that was marked in the 60 crops is in counted.csv, with the crop, th
 
 **A second judge.** The surfaces of other people know nothing of this check. Two points on one of their sheets carried two numbers in 1.03% of the pairs in version 1.1. In the places that are still trusted it is 0.81, and 85% of the pairs are left.
 
-## How I measured
+### How I measured
 
 On 39 of the 40 papyri I held the labels against surfaces that other people published. Two points on one of their sheets should carry one number here, two points on two of their sheets that touch should carry two. The table counts how often that is not so, in trusted places. These numbers sound better than the labels are: where nobody had a surface nothing was counted, and those are often the places that are hardest to follow. They also count pairs, not crops, so a jump at the end of a sheet hardly shows. The third column is version 1.1, before the check.
 
@@ -132,7 +150,7 @@ Meshes and ways, checked on crops picked at random, 1,587 of them for the meshes
 - Where both sets have the same sheet on the same scan the normals differ by 2.5 and 5.3 degrees (median and 90 of 100, 1,042,012 vertices of ATLAS-30K).
 - A way in the table of pairs goes straight ahead over the sheet. On 2,638 pairs inside one crop, from 80 crops picked at random, its length differs from the shortest way over the mesh by 0.7 percent at most in 90% of the pairs. Those shortest ways agree with an exact method (Mitchell, Mount and Papadimitriou, pygeodesic) within 0.2 percent on 98% of the pairs (2,364 pairs).
 
-## What did not work
+### What did not work
 
 - Taking the votes across the sheets as exact numbers. In pressed papyrus the model leaves sheets out, and every one it did not see pulled the numbers together over whole areas. Now a vote across the sheets only says that there is at least one more.
 - Counting twice. Every block of 32 papyri was counted two times, and 341 of 12,132 crops were taken out because the two counts gave different labels. Before that they contradicted each other on 0.01% of the pairs. But both counts stand on the same votes, so they make the same jumps.
@@ -142,11 +160,11 @@ Meshes and ways, checked on crops picked at random, 1,587 of them for the meshes
 - Training windows that ignore the codes. In 1.1 the loader (windows.py) gave an answer at every sheet and did not look at code 4, now it does.
 - Training windows with the space between two sheets as background. The small net kept fewer touching sheets apart than with no answer there. [EXAM.md](EXAM.md#ways-to-make-training-windows) has all five ways I tried.
 
-## ATLAS-30K
+### ATLAS-30K
 
 [ATLAS-30K](https://huggingface.co/datasets/Qualzz20/ATLAS-30K) by Qual was the reason to try this. It holds 29,359 patches of sheet from 36 papyri, each one a connected piece with normals and flat coordinates, and the large fibres traced on them, which this set has not. 34 of the papyri are in both. A patch there follows one sheet over a longer way, a crop here says how the sheets lie beside each other, so the two go well together. The blocks of 32 papyri were put where it has many patches, its surfaces helped to test these labels, and the small net here is Qual's atlas-mini-h. Many thanks for all of it.
 
-## Try it
+### Try it
 
 160 crops, 4 of every papyrus, with every program, the exam and the net, in 29 MB. Python 3.12 or newer:
 
@@ -170,7 +188,7 @@ NET=my_net.safetensors python exam.py small_net.py --windows 16 --name my_net
 
 These are the exam for the net of this release, a short training on those 78 windows, and the exam for the net that comes out of it. [EXAM.md](EXAM.md#what-should-come-out) says what should come out.
 
-## Use
+### Use
 
 `pip install -r requirements.txt` with Python 3.12 or newer. The labels alone need only numpy.
 
@@ -234,7 +252,7 @@ In pairs.csv.gz `kind` is `near` for two points in one crop and `far` for two cr
 
 `crops.csv` names every crop with its scan, its place, its split (train, val, test) and how much of it is trusted. `core` is 1 for the crops where the check marks least, `checked_out` is the share of the trusted places of version 1.1 that it marks. PHerc1756p is the test part, one block of 1,024 voxels in ten is val. Its columns `sheets` and `touching` count what passes through the crop. A label file holds a few sheets more, up to 32 voxels outside, because the phase at the border needs them.
 
-## Versions
+### Versions
 
 - 1.2: the check, with code 4 where it marks a place that had code 1. The sheets, their numbers and their places are the same as in 1.1, so a label file of 1.1 differs only in its codes and has no score. The table of pairs is new, please do not use the `far` pairs of 1.1 any more. windows.py leaves out what is not trusted, `meshes.py --atlas` writes no groups and no distances over several crops, and the small net was trained again.
 - 1.1: meshes, tables for programs of ATLAS-30K, folders for VC3D, the way along the sheet for every pair.
@@ -243,7 +261,7 @@ In pairs.csv.gz `kind` is `near` for two points in one crop and `far` for two cr
 
 **What it ran on.** RTX PRO 6000 cards, for the winding model and for the small net.
 
-## Where it comes from
+### Where it comes from
 
 - Labels, tables, code and the net: MIT, copyright Andreas Hadjinicolaou. That covers the sheets that meshes.py makes, they are numbers and hold no grey value of the scan. In my sets of whole scrolls the meshes come together with pictures of the papyrus, and those sets are CC BY-NC 4.0 as a whole. LICENSE names the files that stand under another licence.
 - The scans are not in here. The loader reads them from the public bucket. They keep their own licence (CC BY-NC 4.0, Vesuvius Challenge and EduceLab), and so do the pictures above, because they show scan data.
