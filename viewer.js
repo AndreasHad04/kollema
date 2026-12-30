@@ -469,7 +469,7 @@ function facts(c, key) {
   const from = key && key.origin, list = [row(c.sheets, 'sheets'), row(Math.round(100 * c.share), 'of 100 of the papyrus has a number'), row(c.packs, c.packs === 1 ? 'pack' : 'packs'), row(c.um, `um a voxel${c.level ? `, level ${c.level} of the scan` : ''}`)]
   if (key) list.push(row(null, ['z', 'y', 'x'].map((a, j) => `${a} ${from[j]}-${from[j] + N - 1}`).join(', ')))
   if (key?.rises.startsWith('outward')) list.push(row(null, 'the numbers rise outward'))
-  list.push(row(null, `drawn by lot from ${c.hard ? 'hard' : 'all'} places`))
+  list.push(row(null, `drawn at random from ${c.hard ? 'hard' : 'all'} places`))
   $('facts').replaceChildren(...list)
   const box = $('spots'), spots = key?.spots || [], faults = key?.faults || []
   box.hidden = !spots.length && !faults.length
