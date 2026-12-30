@@ -1,0 +1,29 @@
+cube,order,kind,z,y,x,sheet_below,sheet_above,price,voxels,why,file_below,file_above,side_by_side,file_z,file_y,file_x,doubt_z,doubt_y,doubt_x
+PHercMAN5_z04608_y02496_x01536,1,border,5082,2638,2018,-5,-4,0.0,,"the count was changed here, neither sheet has a surface in this cube",,,0,20330,10554,8074,5082,2638,2018
+PHercMAN5_z04608_y02496_x01536,2,border,4862,2558,1906,-3,-2,0.0,,"the count was changed here, neither sheet has a surface in this cube",,,0,19450,10234,7626,4862,2558,1906
+PHercMAN5_z04608_y02496_x01536,3,border,5066,2694,1754,-4,-3,0.024,,"a sheet more or less costs little here, neither sheet has a surface in this cube",,,0,20266,10778,7018,5059,2717,1755
+PHercMAN5_z04608_y02496_x01536,4,border,4851,3012,1643,9,10,0.052,,"the fibres do not keep step here, a sheet more or less costs little here",w+009_0,w+010_0,1,19406,12050,6574,5135,3008,1594
+PHercMAN5_z04608_y02496_x01536,5,border,5046,2712,1605,3,4,0.066,,a sheet more or less costs little here,w+003_0,w+004_0,1,20186,10850,6422,5018,2742,1618
+PHercMAN5_z04608_y02496_x01536,6,border,5038,2534,1742,-1,0,0.153,,"a sheet more or less costs little here, neither sheet has a surface in this cube",,,0,20154,10138,6970,5038,2534,1742
+PHercMAN5_z04608_y02496_x01536,7,border,4804,2950,1653,8,9,0.159,,"the fibres do not keep step here, a sheet more or less costs little here",w+008_0,w+009_0,1,19218,11802,6614,4782,2938,1658
+PHercMAN5_z04608_y02496_x01536,8,border,4667,2705,1654,4,5,0.186,,a sheet more or less costs little here,w+004_0,w+005_0,1,18670,10822,6618,4642,2742,1674
+PHercMAN5_z04608_y02496_x01536,9,border,4974,2892,1623,6,7,0.235,,a sheet more or less costs little here,w+006_0,w+007_0,1,19898,11570,6494,4982,2950,1638
+PHercMAN5_z04608_y02496_x01536,10,border,5017,2804,1653,2,3,0.246,,a sheet more or less costs little here,w+002_0,w+003_0,1,20070,11218,6614,5134,2630,1590
+PHercMAN5_z04608_y02496_x01536,11,near the limit,5037,2910,1698,1,2,0.306,,the price is not far from the limit,w+001_0,w+002_0,1,20150,11642,6794,5134,2618,1607
+PHercMAN5_z04608_y02496_x01536,12,left out,4894,2790,1822,-4,10,,92269632,"the count hangs on which tiles of the winding model were read, sharp fold, the layers turn over within a few blocks, the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",,w+010_0,,19578,11162,7290,,,
+PHercMAN5_z04608_y02496_x01536,13,left out,4662,2662,1634,3,6,,45504,"the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w+003_0,w+006_0,,18650,10650,6538,,,
+PHercMAN5_z04608_y02496_x01536,14,left out,5066,2734,1578,4,6,,28480,"the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w+004_0,w+006_0,,20266,10938,6314,,,
+PHercMAN5_z04608_y02496_x01536,15,left out,4822,2770,1654,3,6,,24640,"the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w+003_0,w+006_0,,19290,11082,6618,,,
+PHercMAN5_z04608_y02496_x01536,16,left out,4662,2730,1618,5,8,,23808,"the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w+005_0,w+008_0,,18650,10922,6474,,,
+PHercMAN5_z04608_y02496_x01536,17,left out,4658,2982,1734,3,6,,22272,"the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w+003_0,w+006_0,,18634,11930,6938,,,
+PHercMAN5_z04608_y02496_x01536,18,left out,5010,2950,2042,0,1,,19584,"the layers of the scan stand across our lines, torn or crumpled",,w+001_0,,20042,11802,8170,,,
+PHercMAN5_z04608_y02496_x01536,19,left out,4818,3022,1654,9,10,,14976,the count hangs on which tiles of the winding model were read,w+009_0,w+010_0,,19274,12090,6618,,,
+PHercMAN5_z04608_y02496_x01536,20,left out,4938,2670,1850,-3,-2,,12544,"the layers of the scan stand across our lines, torn or crumpled",,,,19754,10682,7402,,,
+PHercMAN5_z04608_y02496_x01536,21,left out,4650,2834,1682,5,6,,11520,"the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w+005_0,w+006_0,,18602,11338,6730,,,
+PHercMAN5_z04608_y02496_x01536,22,left out,4650,2534,1874,-2,-1,,10688,"the layers of the scan stand across our lines, torn or crumpled",,,,18602,10138,7498,,,
+PHercMAN5_z04608_y02496_x01536,23,left out,4710,2538,1862,-2,-1,,10560,"the layers of the scan stand across our lines, torn or crumpled",,,,18842,10154,7450,,,
+PHercMAN5_z04608_y02496_x01536,24,left out,5122,2870,1578,7,8,,9472,the count hangs on which tiles of the winding model were read,w+007_0,w+008_1,,20490,11482,6314,,,
+PHercMAN5_z04608_y02496_x01536,25,left out,4862,2534,1574,2,4,,5824,the count hangs on which tiles of the winding model were read,w+002_0,w+004_0,,19450,10138,6298,,,
+PHercMAN5_z04608_y02496_x01536,26,left out,4874,2886,2034,0,1,,4672,"the layers of the scan stand across our lines, torn or crumpled",,w+001_0,,19498,11546,8138,,,
+PHercMAN5_z04608_y02496_x01536,27,left out,5118,2630,1570,3,4,,4352,the count hangs on which tiles of the winding model were read,w+003_0,w+004_0,,20474,10522,6282,,,
+PHercMAN5_z04608_y02496_x01536,28,left out,5138,2762,1574,5,6,,4352,the count hangs on which tiles of the winding model were read,w+005_0,w+006_0,,20554,11050,6298,,,

@@ -1,0 +1,45 @@
+cube,order,kind,z,y,x,sheet_below,sheet_above,price,voxels,why,file_below,file_above,side_by_side,file_z,file_y,file_x,doubt_z,doubt_y,doubt_x
+PHerc0814_z17472_y03072_x04224,1,border,17778,3558,4702,1,2,0.026,,"a sheet more or less costs little here, neither sheet has a surface in this cube",,,0,17778,3558,4702,17775,3560,4702
+PHerc0814_z17472_y03072_x04224,2,border,17778,3551,4293,9,10,0.027,,a sheet more or less costs little here,w+009_0,w+010_0,1,17778,3551,4293,17770,3550,4290
+PHerc0814_z17472_y03072_x04224,3,border,17974,3594,4634,0,1,0.043,,"a sheet more or less costs little here, the upper sheet has no surface in this cube",w+000_0,,0,17974,3594,4634,17974,3594,4634
+PHerc0814_z17472_y03072_x04224,4,border,17970,3106,4450,-12,-11,0.069,,"a sheet more or less costs little here, neither sheet has a surface in this cube",,,0,17970,3106,4450,17970,3106,4450
+PHerc0814_z17472_y03072_x04224,5,border,17750,3546,4270,10,11,0.074,,a sheet more or less costs little here,w+010_0,w+011_0,1,17750,3546,4270,17762,3558,4286
+PHerc0814_z17472_y03072_x04224,6,border,17798,3202,4450,-9,-8,0.086,,"a sheet more or less costs little here, the upper sheet has no surface in this cube",w-009_0,,0,17798,3202,4450,17796,3204,4456
+PHerc0814_z17472_y03072_x04224,7,border,17786,3182,4458,-8,-7,0.089,,"a sheet more or less costs little here, the lower sheet has no surface in this cube",,w-007_0,0,17786,3182,4458,17786,3182,4458
+PHerc0814_z17472_y03072_x04224,8,border,17506,3610,4442,20,21,0.09,,"a sheet more or less costs little here, neither sheet has a surface in this cube",,,0,17506,3610,4442,17506,3610,4442
+PHerc0814_z17472_y03072_x04224,9,border,17979,3167,4346,-10,-9,0.099,,a sheet more or less costs little here,w-010_0,w-009_0,1,17979,3167,4346,17898,3290,4426
+PHerc0814_z17472_y03072_x04224,10,border,17750,3563,4632,3,4,0.1,,a sheet more or less costs little here,w+003_0,w+004_0,1,17750,3563,4632,17666,3522,4678
+PHerc0814_z17472_y03072_x04224,11,border,17538,3614,4310,19,20,0.103,,"a sheet more or less costs little here, neither sheet has a surface in this cube",,,0,17538,3614,4310,17538,3614,4310
+PHerc0814_z17472_y03072_x04224,12,border,17693,3324,4561,-4,-3,0.12,,a sheet more or less costs little here,w-004_0,w-003_0,1,17693,3324,4561,17618,3138,4678
+PHerc0814_z17472_y03072_x04224,13,border,17672,3509,4476,8,9,0.132,,a sheet more or less costs little here,w+008_0,w+009_0,1,17672,3509,4476,17614,3462,4470
+PHerc0814_z17472_y03072_x04224,14,border,17630,3306,4262,2,3,0.14,,"a sheet more or less costs little here, the lower sheet has no surface in this cube",,w+003_0,0,17630,3306,4262,17630,3306,4262
+PHerc0814_z17472_y03072_x04224,15,border,17722,3265,4308,-7,-6,0.164,,a sheet more or less costs little here,w-007_0,w-006_0,1,17722,3265,4308,17598,3182,4258
+PHerc0814_z17472_y03072_x04224,16,border,17755,3341,4426,-3,-2,0.164,,a sheet more or less costs little here,w-003_0,w-002_0,1,17755,3341,4426,17814,3373,4419
+PHerc0814_z17472_y03072_x04224,17,border,17854,3379,4432,-5,-4,0.17,,a sheet more or less costs little here,w-005_0,w-004_0,1,17854,3379,4432,17850,3386,4450
+PHerc0814_z17472_y03072_x04224,18,border,17678,3565,4399,12,13,0.237,,a sheet more or less costs little here,w+012_0,w+013_0,1,17678,3565,4399,17602,3614,4499
+PHerc0814_z17472_y03072_x04224,19,border,17570,3614,4422,18,19,0.265,,"a sheet more or less costs little here, neither sheet has a surface in this cube",,,0,17570,3614,4422,17570,3614,4422
+PHerc0814_z17472_y03072_x04224,20,border,17594,3476,4588,7,8,0.28,,a sheet more or less costs little here,w+007_0,w+008_0,1,17594,3476,4588,17614,3598,4526
+PHerc0814_z17472_y03072_x04224,21,near the limit,17526,3614,4450,17,18,0.342,,"the price is not far from the limit, the upper sheet has no surface in this cube",w+017_0,,0,17526,3614,4450,17526,3614,4450
+PHerc0814_z17472_y03072_x04224,22,near the limit,17685,3603,4329,15,16,0.404,,the price is not far from the limit,w+015_0,w+016_0,1,17685,3603,4329,17706,3606,4302
+PHerc0814_z17472_y03072_x04224,23,near the limit,17637,3569,4402,14,15,0.409,,the price is not far from the limit,w+014_0,w+015_0,1,17637,3569,4402,17610,3606,4474
+PHerc0814_z17472_y03072_x04224,24,left out,17774,3346,4542,-10,10,,82039424,"the count hangs on which tiles of the winding model were read, the number changes along an open gap, a line steps over to another height, or the numbers break from one block to the next, sharp fold, the layers turn over within a few blocks, the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w-010_0,w+010_0,,17774,3346,4542,,,
+PHerc0814_z17472_y03072_x04224,25,left out,17522,3386,4494,6,8,,51712,"the count hangs on which tiles of the winding model were read, the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w+006_0,w+008_0,,17522,3386,4494,,,
+PHerc0814_z17472_y03072_x04224,26,left out,17566,3462,4366,11,14,,39168,"the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w+011_0,w+014_0,,17566,3462,4366,,,
+PHerc0814_z17472_y03072_x04224,27,left out,17834,3114,4750,-1,2,,34432,the count hangs on which tiles of the winding model were read,w-001_1,,,17834,3114,4750,,,
+PHerc0814_z17472_y03072_x04224,28,left out,17958,3154,4282,-12,-9,,33792,"the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",,w-009_0,,17958,3154,4282,,,
+PHerc0814_z17472_y03072_x04224,29,left out,17870,3602,4502,3,5,,25536,"the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w+003_0,w+005_0,,17870,3602,4502,,,
+PHerc0814_z17472_y03072_x04224,30,left out,18002,3118,4270,-16,-14,,23424,the count hangs on which tiles of the winding model were read,,,,18002,3118,4270,,,
+PHerc0814_z17472_y03072_x04224,31,left out,17550,3442,4686,3,5,,18816,"the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w+003_0,w+005_0,,17550,3442,4686,,,
+PHerc0814_z17472_y03072_x04224,32,left out,17622,3422,4270,8,10,,18432,the count hangs on which tiles of the winding model were read,w+008_0,w+010_0,,17622,3422,4270,,,
+PHerc0814_z17472_y03072_x04224,33,left out,17674,3482,4274,10,11,,12992,the count hangs on which tiles of the winding model were read,w+010_0,w+011_0,,17674,3482,4274,,,
+PHerc0814_z17472_y03072_x04224,34,left out,17994,3226,4686,-2,0,,12736,"the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w-002_0,w+000_1,,17994,3226,4686,,,
+PHerc0814_z17472_y03072_x04224,35,left out,17518,3290,4282,7,9,,12160,the count hangs on which tiles of the winding model were read,w+007_0,w+009_0,,17518,3290,4282,,,
+PHerc0814_z17472_y03072_x04224,36,left out,18006,3110,4742,5,6,,9472,the count hangs on which tiles of the winding model were read,w+005_0,w+006_0,,18006,3110,4742,,,
+PHerc0814_z17472_y03072_x04224,37,left out,18006,3210,4758,0,2,,9024,"the number changes along an open gap, a line steps over to another height, or the numbers break from one block to the next, sharp fold, the layers turn over within a few blocks",w+000_1,,,18006,3210,4758,,,
+PHerc0814_z17472_y03072_x04224,38,left out,17518,3382,4266,12,14,,7552,the count hangs on which tiles of the winding model were read,w+012_0,w+014_0,,17518,3382,4266,,,
+PHerc0814_z17472_y03072_x04224,39,left out,17530,3490,4598,10,11,,5184,"the nearest whole number changes along one and the same layer of the scan, or steps from block to block",w+010_0,w+011_0,,17530,3490,4598,,,
+PHerc0814_z17472_y03072_x04224,40,left out,17734,3610,4302,13,15,,4928,"the count hangs on which tiles of the winding model were read, the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w+013_0,w+015_0,,17734,3610,4302,,,
+PHerc0814_z17472_y03072_x04224,41,left out,17570,3426,4262,11,13,,4608,"the number changes along an open gap, a line steps over to another height, or the numbers break from one block to the next",w+011_0,w+013_0,,17570,3426,4262,,,
+PHerc0814_z17472_y03072_x04224,42,left out,17566,3306,4302,5,6,,4160,the count hangs on which tiles of the winding model were read,w+005_0,w+006_0,,17566,3306,4302,,,
+PHerc0814_z17472_y03072_x04224,43,left out,17510,3474,4506,12,14,,4096,the count hangs on which tiles of the winding model were read,w+012_0,w+014_0,,17510,3474,4506,,,
+PHerc0814_z17472_y03072_x04224,44,left out,17930,3106,4718,3,4,,4096,the count hangs on which tiles of the winding model were read,w+003_0,w+004_0,,17930,3106,4718,,,

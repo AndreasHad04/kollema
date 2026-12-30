@@ -1,6 +1,6 @@
 # KOLLEMA
 
-**New: [KOLLEMA 2](kollema2/README.md)**, 100 cubes of 512 voxels from 29 papyri, sheets numbered, with marks where the count is not sure. [Scroll through all of them in the browser](https://andreashad04.github.io/kollema/). This page is about the first KOLLEMA, 58,228 crops of 192 voxels.
+**New: [KOLLEMA 3](kollema3/README.md)**, 973 cubes of 512 voxels from 32 papyri, sheets numbered, with marks where the count is not sure. With the hundred of [KOLLEMA 2](kollema2/README.md) that makes 1,073. [Scroll through 132 of them in the browser](https://andreashad04.github.io/kollema/). This page is about the first KOLLEMA, 58,228 crops of 192 voxels.
 
 An experiment in numbering every sheet of 40 Herculaneum papyri, to train surface models. It is a first pass and there are errors in it.
 

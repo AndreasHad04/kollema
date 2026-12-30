@@ -1,0 +1,60 @@
+cube,order,kind,z,y,x,sheet_below,sheet_above,price,voxels,why,file_below,file_above,side_by_side,file_z,file_y,file_x,doubt_z,doubt_y,doubt_x
+PHerc0268_z08448_y04416_x08448,1,border,8526,4950,8514,-17,-16,0.02,,"a sheet more or less costs little here, neither sheet has a surface in this cube",,,0,8526,4950,8514,8526,4950,8514
+PHerc0268_z08448_y04416_x08448,2,border,8698,4480,8925,4,5,0.086,,a sheet more or less costs little here,w+004_0,w+005_0,1,8698,4480,8925,8722,4506,8986
+PHerc0268_z08448_y04416_x08448,3,border,8551,4862,8808,-6,-5,0.103,,a sheet more or less costs little here,w-006_0,w-005_0,1,8551,4862,8808,8554,4850,8798
+PHerc0268_z08448_y04416_x08448,4,border,8694,4496,8732,2,3,0.114,,a sheet more or less costs little here,w+002_0,w+003_0,1,8694,4496,8732,8662,4450,8710
+PHerc0268_z08448_y04416_x08448,5,border,8686,4843,8496,-4,-3,0.122,,a sheet more or less costs little here,w-004_0,w-003_0,1,8686,4843,8496,8774,4936,8482
+PHerc0268_z08448_y04416_x08448,6,border,8575,4859,8776,-5,-4,0.125,,a sheet more or less costs little here,w-005_0,w-004_0,1,8575,4859,8776,8566,4846,8802
+PHerc0268_z08448_y04416_x08448,7,border,8922,4450,8970,14,15,0.133,,"a sheet more or less costs little here, the upper sheet has no surface in this cube",w+014_0,,0,8922,4450,8970,8919,4450,8970
+PHerc0268_z08448_y04416_x08448,8,border,8721,4508,8553,1,2,0.139,,a sheet more or less costs little here,w+001_1,w+002_0,1,8721,4508,8553,8676,4450,8500
+PHerc0268_z08448_y04416_x08448,9,border,8858,4548,8496,6,7,0.146,,a sheet more or less costs little here,w+006_0,w+007_0,1,8858,4548,8496,8888,4590,8482
+PHerc0268_z08448_y04416_x08448,10,border,8619,4481,8606,-2,-1,0.157,,a sheet more or less costs little here,w-002_2,w-001_3,1,8619,4481,8606,8618,4478,8610
+PHerc0268_z08448_y04416_x08448,11,border,8494,4755,8538,-11,-10,0.162,,a sheet more or less costs little here,w-011_0,w-010_0,1,8494,4755,8538,8482,4726,8490
+PHerc0268_z08448_y04416_x08448,12,border,8917,4509,8696,13,14,0.186,,a sheet more or less costs little here,w+013_0,w+014_0,1,8917,4509,8696,8974,4558,8790
+PHerc0268_z08448_y04416_x08448,13,border,8519,4747,8525,-9,-8,0.2,,a sheet more or less costs little here,w-009_0,w-008_0,1,8519,4747,8525,8493,4727,8515
+PHerc0268_z08448_y04416_x08448,14,border,8502,4906,8614,-16,-15,0.222,,"a sheet more or less costs little here, neither sheet has a surface in this cube",,,0,8502,4906,8614,8502,4906,8614
+PHerc0268_z08448_y04416_x08448,15,border,8884,4544,8749,10,11,0.225,,a sheet more or less costs little here,w+010_0,w+011_0,1,8884,4544,8749,8990,4450,8750
+PHerc0268_z08448_y04416_x08448,16,border,8520,4904,8706,-13,-12,0.227,,a sheet more or less costs little here,w-013_0,w-012_0,1,8520,4904,8706,8518,4930,8726
+PHerc0268_z08448_y04416_x08448,17,border,8905,4516,8700,12,13,0.251,,a sheet more or less costs little here,w+012_0,w+013_0,1,8905,4516,8700,8989,4615,8824
+PHerc0268_z08448_y04416_x08448,18,near the limit,8541,4870,8819,-7,-6,0.322,,the price is not far from the limit,w-007_0,w-006_0,1,8541,4870,8819,8578,4934,8810
+PHerc0268_z08448_y04416_x08448,19,near the limit,8486,4958,8782,-15,-14,0.384,,"the price is not far from the limit, the lower sheet has no surface in this cube",,w-014_0,0,8486,4958,8782,8486,4958,8782
+PHerc0268_z08448_y04416_x08448,20,left out,8726,4698,8754,-6,13,,53070720,"the count hangs on which tiles of the winding model were read, sharp fold, the layers turn over within a few blocks, the layers of the scan stand across our lines, torn or crumpled, the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w-006_0,w+013_0,,8726,4698,8754,,,
+PHerc0268_z08448_y04416_x08448,21,left out,8506,4898,8918,-10,-4,,200832,"the layers of the scan stand across our lines, torn or crumpled",w-010_0,w-004_0,,8506,4898,8918,,,
+PHerc0268_z08448_y04416_x08448,22,left out,8526,4910,8498,-17,-13,,157824,"the count hangs on which tiles of the winding model were read, the layers of the scan stand across our lines, torn or crumpled",,w-013_0,,8526,4910,8498,,,
+PHerc0268_z08448_y04416_x08448,23,left out,8558,4938,8830,-10,-3,,118144,"the layers of the scan stand across our lines, torn or crumpled",w-010_0,w-003_0,,8558,4938,8830,,,
+PHerc0268_z08448_y04416_x08448,24,left out,8566,4898,8710,-11,-7,,82816,"the layers of the scan stand across our lines, torn or crumpled",w-011_0,w-007_0,,8566,4898,8710,,,
+PHerc0268_z08448_y04416_x08448,25,left out,8950,4814,8802,0,6,,71808,"the layers of the scan stand across our lines, torn or crumpled",w+000_2,w+006_0,,8950,4814,8802,,,
+PHerc0268_z08448_y04416_x08448,26,left out,8510,4934,8642,-17,-14,,65664,"the layers of the scan stand across our lines, torn or crumpled",,w-014_0,,8510,4934,8642,,,
+PHerc0268_z08448_y04416_x08448,27,left out,8574,4870,8546,-13,-9,,53504,"the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w-013_0,w-009_0,,8574,4870,8546,,,
+PHerc0268_z08448_y04416_x08448,28,left out,8778,4654,8506,-4,-1,,51456,"the layers of the scan stand across our lines, torn or crumpled",w-004_1,w-001_3,,8778,4654,8506,,,
+PHerc0268_z08448_y04416_x08448,29,left out,8530,4782,8802,-7,-3,,50240,"the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w-007_0,w-003_0,,8530,4782,8802,,,
+PHerc0268_z08448_y04416_x08448,30,left out,8542,4782,8506,-13,-8,,41920,"the layers of the scan stand across our lines, torn or crumpled",w-013_0,w-008_0,,8542,4782,8506,,,
+PHerc0268_z08448_y04416_x08448,31,left out,8522,4742,8654,-9,-4,,41344,"the layers of the scan stand across our lines, torn or crumpled",w-009_0,w-004_0,,8522,4742,8654,,,
+PHerc0268_z08448_y04416_x08448,32,left out,8506,4942,8726,-15,-12,,38784,"the layers of the scan stand across our lines, torn or crumpled",,w-012_0,,8506,4942,8726,,,
+PHerc0268_z08448_y04416_x08448,33,left out,8874,4778,8950,0,3,,35392,"the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w+000_2,w+003_0,,8874,4778,8950,,,
+PHerc0268_z08448_y04416_x08448,34,left out,8714,4490,8494,0,2,,31296,"the layers of the scan stand across our lines, torn or crumpled, the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w+000_2,w+002_0,,8714,4490,8494,,,
+PHerc0268_z08448_y04416_x08448,35,left out,8986,4926,8750,-1,2,,30720,"the layers of the scan stand across our lines, torn or crumpled",w-001_3,w+002_0,,8986,4926,8750,,,
+PHerc0268_z08448_y04416_x08448,36,left out,8990,4470,8750,11,12,,29696,"the count hangs on which tiles of the winding model were read, the layers of the scan stand across our lines, torn or crumpled",w+011_0,w+012_1,,8990,4470,8750,,,
+PHerc0268_z08448_y04416_x08448,37,left out,8970,4770,8634,3,5,,28992,"the layers of the scan stand across our lines, torn or crumpled",w+003_0,w+005_0,,8970,4770,8634,,,
+PHerc0268_z08448_y04416_x08448,38,left out,8486,4886,8746,-14,-12,,24192,the count hangs on which tiles of the winding model were read,w-014_0,w-012_0,,8486,4886,8746,,,
+PHerc0268_z08448_y04416_x08448,39,left out,8510,4830,8706,-11,-8,,24064,"the layers of the scan stand across our lines, torn or crumpled",w-011_0,w-008_0,,8510,4830,8706,,,
+PHerc0268_z08448_y04416_x08448,40,left out,8982,4726,8558,4,7,,22336,"the layers of the scan stand across our lines, torn or crumpled",w+004_0,w+007_0,,8982,4726,8558,,,
+PHerc0268_z08448_y04416_x08448,41,left out,8486,4786,8742,-10,-6,,18688,"the layers of the scan stand across our lines, torn or crumpled",w-010_0,w-006_0,,8486,4786,8742,,,
+PHerc0268_z08448_y04416_x08448,42,left out,8918,4934,8802,-4,-2,,17728,"the layers of the scan stand across our lines, torn or crumpled",w-004_2,w-002_2,,8918,4934,8802,,,
+PHerc0268_z08448_y04416_x08448,43,left out,8658,4470,8866,1,4,,16896,"the layers of the scan stand across our lines, torn or crumpled",w+001_1,w+004_0,,8658,4470,8866,,,
+PHerc0268_z08448_y04416_x08448,44,left out,8894,4714,8694,2,5,,15424,"the layers of the scan stand across our lines, torn or crumpled",w+002_0,w+005_0,,8894,4714,8694,,,
+PHerc0268_z08448_y04416_x08448,45,left out,8622,4782,8590,-5,-3,,13568,"the layers of the scan stand across our lines, torn or crumpled",w-005_0,w-003_0,,8622,4782,8590,,,
+PHerc0268_z08448_y04416_x08448,46,left out,8538,4766,8710,-6,-3,,13440,"the layers of the scan stand across our lines, torn or crumpled",w-006_0,w-003_0,,8538,4766,8710,,,
+PHerc0268_z08448_y04416_x08448,47,left out,8954,4878,8758,-1,1,,11520,"the layers of the scan stand across our lines, torn or crumpled",w-001_3,w+001_1,,8954,4878,8758,,,
+PHerc0268_z08448_y04416_x08448,48,left out,8638,4782,8518,-5,-2,,10624,"the layers of the scan stand across our lines, torn or crumpled",w-005_0,w-002_0,,8638,4782,8518,,,
+PHerc0268_z08448_y04416_x08448,49,left out,8954,4718,8494,3,5,,10176,"the layers of the scan stand across our lines, torn or crumpled",w+003_0,w+005_0,,8954,4718,8494,,,
+PHerc0268_z08448_y04416_x08448,50,left out,8654,4474,8978,2,4,,9408,"the layers of the scan stand across our lines, torn or crumpled",w+002_0,w+004_0,,8654,4474,8978,,,
+PHerc0268_z08448_y04416_x08448,51,left out,8982,4794,8562,2,4,,9280,"the layers of the scan stand across our lines, torn or crumpled",w+002_0,w+004_0,,8982,4794,8562,,,
+PHerc0268_z08448_y04416_x08448,52,left out,8610,4766,8486,-7,-4,,8704,"the layers of the scan stand across our lines, torn or crumpled",w-007_0,w-004_0,,8610,4766,8486,,,
+PHerc0268_z08448_y04416_x08448,53,left out,8650,4954,8738,-5,-3,,8704,"the layers of the scan stand across our lines, torn or crumpled",w-005_0,w-003_0,,8650,4954,8738,,,
+PHerc0268_z08448_y04416_x08448,54,left out,8954,4554,8486,10,12,,8704,"the layers of the scan stand across our lines, torn or crumpled",w+010_0,w+012_0,,8954,4554,8486,,,
+PHerc0268_z08448_y04416_x08448,55,left out,8486,4686,8646,-7,-5,,8320,"the layers of the scan stand across our lines, torn or crumpled",w-007_0,w-005_0,,8486,4686,8646,,,
+PHerc0268_z08448_y04416_x08448,56,left out,8986,4874,8602,-1,1,,8064,"the layers of the scan stand across our lines, torn or crumpled",w-001_3,w+001_1,,8986,4874,8602,,,
+PHerc0268_z08448_y04416_x08448,57,left out,8878,4690,8758,3,5,,7808,"the layers of the scan stand across our lines, torn or crumpled",w+003_0,w+005_0,,8878,4690,8758,,,
+PHerc0268_z08448_y04416_x08448,58,left out,8614,4842,8650,-7,-5,,7680,"the layers of the scan stand across our lines, torn or crumpled",w-007_0,w-005_0,,8614,4842,8650,,,
+PHerc0268_z08448_y04416_x08448,59,left out,8506,4814,8570,-13,-11,,7616,"the layers of the scan stand across our lines, torn or crumpled",w-013_0,w-011_0,,8506,4814,8570,,,

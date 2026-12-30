@@ -1,0 +1,42 @@
+cube,order,kind,z,y,x,sheet_below,sheet_above,price,voxels,why,file_below,file_above,side_by_side,file_z,file_y,file_x,doubt_z,doubt_y,doubt_x
+PHercMANB_z14976_y03072_x03072,1,border,15414,3526,3610,1,2,0.0,,"the count was changed here, the lower sheet has no surface in this cube",,w+002_0,0,61658,14106,14442,15414,3526,3610
+PHercMANB_z14976_y03072_x03072,2,border,15190,3406,3602,0,1,0.007,,"a sheet more or less costs little here, neither sheet has a surface in this cube",,,0,60762,13626,14410,15189,3420,3602
+PHercMANB_z14976_y03072_x03072,3,border,15212,3217,3198,-5,-4,0.041,,a sheet more or less costs little here,w-005_0,w-004_0,1,60850,12870,12794,15262,3294,3590
+PHercMANB_z14976_y03072_x03072,4,border,15295,3239,3314,-6,-5,0.047,,a sheet more or less costs little here,w-006_0,w-005_0,1,61182,12958,13258,15262,3274,3590
+PHercMANB_z14976_y03072_x03072,5,border,15038,3238,3170,-1,0,0.087,,"a sheet more or less costs little here, neither sheet has a surface in this cube",,,0,60154,12954,12682,15038,3238,3170
+PHercMANB_z14976_y03072_x03072,6,border,15400,3218,3582,-10,-9,0.099,,a sheet more or less costs little here,w-010_0,w-009_0,1,61602,12874,14330,15462,3222,3498
+PHercMANB_z14976_y03072_x03072,7,border,15042,3290,3610,-3,-2,0.15,,"a sheet more or less costs little here, the upper sheet has no surface in this cube",w-003_0,,0,60170,13162,14442,15042,3292,3610
+PHercMANB_z14976_y03072_x03072,8,border,15186,3614,3134,15,16,0.16,,"a sheet more or less costs little here, neither sheet has a surface in this cube",,,0,60746,14458,12538,15186,3614,3134
+PHercMANB_z14976_y03072_x03072,9,border,15370,3614,3138,13,14,0.185,,"a sheet more or less costs little here, neither sheet has a surface in this cube",,,0,61482,14458,12554,15370,3614,3123
+PHercMANB_z14976_y03072_x03072,10,border,15496,3170,3225,-11,-10,0.204,,a sheet more or less costs little here,w-011_1,w-010_0,1,61986,12682,12902,15498,3142,3126
+PHercMANB_z14976_y03072_x03072,11,border,15501,3525,3274,6,7,0.21,,a sheet more or less costs little here,w+006_1,w+007_1,1,62006,14102,13098,15486,3522,3252
+PHercMANB_z14976_y03072_x03072,12,border,15054,3590,3210,14,15,0.233,,"a sheet more or less costs little here, neither sheet has a surface in this cube",,,0,60218,14362,12842,15054,3590,3210
+PHercMANB_z14976_y03072_x03072,13,border,15410,3482,3289,5,6,0.249,,a sheet more or less costs little here,w+005_0,w+006_1,1,61642,13930,13158,15238,3470,3342
+PHercMANB_z14976_y03072_x03072,14,border,15123,3510,3362,7,8,0.26,,a sheet more or less costs little here,w+007_0,w+008_0,1,60494,14042,13450,15351,3468,3180
+PHercMANB_z14976_y03072_x03072,15,border,15250,3570,3246,11,12,0.262,,"a sheet more or less costs little here, neither sheet has a surface in this cube",,,0,61002,14282,12986,15250,3570,3246
+PHercMANB_z14976_y03072_x03072,16,border,15265,3202,3533,-9,-8,0.291,,a sheet more or less costs little here,w-009_0,w-008_0,1,61062,12810,14134,15322,3218,3542
+PHercMANB_z14976_y03072_x03072,17,near the limit,15314,3134,3614,-14,-13,0.322,,"the price is not far from the limit, the upper sheet has no surface in this cube",w-014_0,,0,61258,12538,14458,15310,3141,3610
+PHercMANB_z14976_y03072_x03072,18,near the limit,15019,3406,3378,3,4,0.342,,the price is not far from the limit,w+003_1,w+004_0,1,60078,13626,13514,15010,3374,3314
+PHercMANB_z14976_y03072_x03072,19,near the limit,15430,3182,3614,-13,-12,0.35,,"the price is not far from the limit, the lower sheet has no surface in this cube",,w-012_0,0,61722,12730,14458,15430,3182,3614
+PHercMANB_z14976_y03072_x03072,20,near the limit,15458,3118,3570,-17,-16,0.386,,"the price is not far from the limit, neither sheet has a surface in this cube",,,0,61834,12474,14282,15458,3118,3570
+PHercMANB_z14976_y03072_x03072,21,near the limit,15454,3106,3586,-18,-17,0.404,,"the price is not far from the limit, neither sheet has a surface in this cube",,,0,61818,12426,14346,15454,3106,3586
+PHercMANB_z14976_y03072_x03072,22,near the limit,15471,3147,3536,-15,-14,0.405,,the price is not far from the limit,w-015_0,w-014_0,1,61886,12590,14146,15482,3174,3614
+PHercMANB_z14976_y03072_x03072,23,left out,15258,3358,3362,-12,12,,88221632,"the count hangs on which tiles of the winding model were read, the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w-012_0,,,61034,13434,13450,,,
+PHercMANB_z14976_y03072_x03072,24,left out,15382,3250,3234,-7,-5,,102848,"the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w-007_0,w-005_0,,61530,13002,12938,,,
+PHercMANB_z14976_y03072_x03072,25,left out,15474,3242,3138,-7,-5,,34368,"the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w-007_0,w-005_0,,61898,12970,12554,,,
+PHercMANB_z14976_y03072_x03072,26,left out,15210,3558,3402,7,10,,28352,"the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w+007_0,w+010_0,,60842,14234,13610,,,
+PHercMANB_z14976_y03072_x03072,27,left out,15278,3106,3562,-15,-14,,27648,the count hangs on which tiles of the winding model were read,w-015_0,w-014_0,,61114,12426,14250,,,
+PHercMANB_z14976_y03072_x03072,28,left out,15018,3518,3386,8,11,,26368,"the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w+008_0,,,60074,14074,13546,,,
+PHercMANB_z14976_y03072_x03072,29,left out,15262,3482,3118,9,10,,24576,the count hangs on which tiles of the winding model were read,w+009_0,w+010_0,,61050,13930,12474,,,
+PHercMANB_z14976_y03072_x03072,30,left out,15154,3442,3118,8,10,,21120,the count hangs on which tiles of the winding model were read,w+008_0,w+010_0,,60618,13770,12474,,,
+PHercMANB_z14976_y03072_x03072,31,left out,15206,3150,3578,-13,-10,,16128,"the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",,w-010_0,,60826,12602,14314,,,
+PHercMANB_z14976_y03072_x03072,32,left out,15018,3590,3154,15,17,,15232,the count hangs on which tiles of the winding model were read,,,,60074,14362,12618,,,
+PHercMANB_z14976_y03072_x03072,33,left out,15186,3558,3598,4,5,,11328,the count hangs on which tiles of the winding model were read,w+004_0,w+005_0,,60746,14234,14394,,,
+PHercMANB_z14976_y03072_x03072,34,left out,15438,3490,3342,3,5,,8000,"the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w+003_0,w+005_0,,61754,13962,13370,,,
+PHercMANB_z14976_y03072_x03072,35,left out,15166,3478,3150,9,10,,7232,"the layers of the scan stand across our lines, torn or crumpled",w+009_0,w+010_0,,60666,13914,12602,,,
+PHercMANB_z14976_y03072_x03072,36,left out,15502,3598,3402,7,8,,6720,the count hangs on which tiles of the winding model were read,w+007_1,w+008_0,,62010,14394,13610,,,
+PHercMANB_z14976_y03072_x03072,37,left out,15214,3130,3602,-14,-13,,5888,"the count hangs on which tiles of the winding model were read, the nearest whole number changes along one and the same layer of the scan, or steps from block to block",w-014_0,,,60858,12522,14410,,,
+PHercMANB_z14976_y03072_x03072,38,left out,15270,3562,3606,4,6,,5440,"the number changes along an open gap, a line steps over to another height, or the numbers break from one block to the next",w+004_0,w+006_1,,61082,14250,14426,,,
+PHercMANB_z14976_y03072_x03072,39,left out,15442,3530,3494,2,4,,5440,"the number changes along an open gap, a line steps over to another height, or the numbers break from one block to the next",w+002_0,w+004_0,,61770,14122,13978,,,
+PHercMANB_z14976_y03072_x03072,40,left out,15294,3566,3598,4,6,,5184,"the number changes along an open gap, a line steps over to another height, or the numbers break from one block to the next",w+004_0,w+006_1,,61178,14266,14394,,,
+PHercMANB_z14976_y03072_x03072,41,left out,15018,3486,3374,8,9,,4864,the count hangs on which tiles of the winding model were read,w+008_0,w+009_0,,60074,13946,13498,,,

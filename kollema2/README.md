@@ -44,7 +44,7 @@ There are many single surfaces and small crops to train on by now, and few cubes
 
 A cube is one zarr on the voxels of the public scan, 512 x 512 x 512, axes z y x.
 
-**A cube starts 32 voxels after the place in its name, on all three axes.** Cut the scan at `origin_zyx` of its card or with `origins.csv`, `cubes.py` does it for you.
+**A cube starts 32 voxels after the place in its name, on all three axes.** Cut the scan at `origin_zyx` of its card or with `origins.csv`, `cubes.py` does it for you. The sheets count in voxels of the scan at full size. For a cube whose card says level 2 that is 4 x (origin + voxel) + 1.5.
 
 | array | what it holds |
 |---|---|

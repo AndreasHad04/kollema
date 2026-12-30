@@ -1,0 +1,40 @@
+cube,order,kind,z,y,x,sheet_below,sheet_above,price,voxels,why,file_below,file_above,side_by_side,file_z,file_y,file_x,doubt_z,doubt_y,doubt_x
+PHerc0841_z05376_y02688_x04416,1,border,5785,2978,4776,-1,0,0.067,,a sheet more or less costs little here,w-001_1,w+000_1,1,5785,2978,4776,5774,2934,4818
+PHerc0841_z05376_y02688_x04416,2,border,5718,2897,4783,0,1,0.097,,a sheet more or less costs little here,w+000_1,w+001_1,1,5718,2897,4783,5774,2922,4802
+PHerc0841_z05376_y02688_x04416,3,border,5728,2906,4584,3,4,0.097,,a sheet more or less costs little here,w+003_1,w+004_2,1,5728,2906,4584,5814,2878,4686
+PHerc0841_z05376_y02688_x04416,4,border,5724,2840,4578,4,5,0.099,,a sheet more or less costs little here,w+004_2,w+005_2,1,5724,2840,4578,5758,2738,4614
+PHerc0841_z05376_y02688_x04416,5,border,5722,2887,4766,1,2,0.101,,a sheet more or less costs little here,w+001_1,w+002_2,1,5722,2887,4766,5774,2918,4795
+PHerc0841_z05376_y02688_x04416,6,border,5738,2762,4580,5,6,0.101,,a sheet more or less costs little here,w+005_2,w+006_0,1,5738,2762,4580,5826,2798,4549
+PHerc0841_z05376_y02688_x04416,7,border,5670,3158,4942,-10,-9,0.112,,"a sheet more or less costs little here, the lower sheet has no surface in this cube",,w-009_0,0,5670,3158,4942,5672,3158,4942
+PHerc0841_z05376_y02688_x04416,8,border,5797,2837,4542,6,7,0.113,,a sheet more or less costs little here,w+006_0,w+007_0,1,5797,2837,4542,5882,2754,4528
+PHerc0841_z05376_y02688_x04416,9,border,5878,2794,4474,8,9,0.117,,"a sheet more or less costs little here, the upper sheet has no surface in this cube",w+008_0,,0,5878,2794,4474,5878,2794,4474
+PHerc0841_z05376_y02688_x04416,10,border,5542,3103,4665,-2,-1,0.118,,a sheet more or less costs little here,w-002_0,w-001_0,1,5542,3103,4665,5458,3018,4794
+PHerc0841_z05376_y02688_x04416,11,border,5773,2960,4596,2,3,0.122,,a sheet more or less costs little here,w+002_2,w+003_1,1,5773,2960,4596,5842,2902,4694
+PHerc0841_z05376_y02688_x04416,12,border,5494,3222,4806,-11,-10,0.129,,"a sheet more or less costs little here, neither sheet has a surface in this cube",,,0,5494,3222,4806,5494,3222,4806
+PHerc0841_z05376_y02688_x04416,13,border,5862,3136,4747,-3,-2,0.132,,a sheet more or less costs little here,w-003_2,w-002_1,1,5862,3136,4747,5754,3190,4739
+PHerc0841_z05376_y02688_x04416,14,border,5865,2944,4460,7,8,0.135,,a sheet more or less costs little here,w+007_0,w+008_0,1,5865,2944,4460,5858,2814,4506
+PHerc0841_z05376_y02688_x04416,15,border,5790,2918,4470,9,10,0.145,,"a sheet more or less costs little here, neither sheet has a surface in this cube",,,0,5790,2918,4470,5790,2918,4470
+PHerc0841_z05376_y02688_x04416,16,border,5757,3054,4806,-5,-4,0.193,,a sheet more or less costs little here,w-005_1,w-004_1,1,5757,3054,4806,5770,3138,4758
+PHerc0841_z05376_y02688_x04416,17,border,5537,3119,4700,-4,-3,0.213,,a sheet more or less costs little here,w-004_0,w-003_0,1,5537,3119,4700,5630,3090,4738
+PHerc0841_z05376_y02688_x04416,18,border,5676,3137,4849,-8,-7,0.227,,a sheet more or less costs little here,w-008_0,w-007_0,1,5676,3137,4849,5766,3106,4898
+PHerc0841_z05376_y02688_x04416,19,border,5619,3100,4817,-7,-6,0.254,,a sheet more or less costs little here,w-007_0,w-006_0,1,5619,3100,4817,5846,3054,4878
+PHerc0841_z05376_y02688_x04416,20,near the limit,5506,3230,4894,-14,-13,0.472,,"the price is not far from the limit, neither sheet has a surface in this cube",,,0,5506,3230,4894,5506,3230,4894
+PHerc0841_z05376_y02688_x04416,21,left out,5662,2962,4702,-8,7,,78577536,"the count hangs on which tiles of the winding model were read, sharp fold, the layers turn over within a few blocks, the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w-008_0,w+007_0,,5662,2962,4702,,,
+PHerc0841_z05376_y02688_x04416,22,left out,5890,3182,4510,3,6,,291072,"the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w+003_1,w+006_0,,5890,3182,4510,,,
+PHerc0841_z05376_y02688_x04416,23,left out,5706,2966,4934,-7,-4,,97792,"the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w-007_0,w-004_1,,5706,2966,4934,,,
+PHerc0841_z05376_y02688_x04416,24,left out,5478,3162,4490,-1,1,,62208,"the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w-001_0,w+001_0,,5478,3162,4490,,,
+PHerc0841_z05376_y02688_x04416,25,left out,5906,3218,4674,2,4,,35840,"the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w+002_2,w+004_2,,5906,3218,4674,,,
+PHerc0841_z05376_y02688_x04416,26,left out,5806,3090,4946,-10,-8,,27776,"the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",,w-008_0,,5806,3090,4946,,,
+PHerc0841_z05376_y02688_x04416,27,left out,5706,2746,4950,0,2,,21440,the count hangs on which tiles of the winding model were read,w+000_1,w+002_2,,5706,2746,4950,,,
+PHerc0841_z05376_y02688_x04416,28,left out,5754,2906,4926,-6,-3,,15680,"the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w-006_1,w-003_2,,5754,2906,4926,,,
+PHerc0841_z05376_y02688_x04416,29,left out,5762,2934,4670,0,3,,10816,"the number changes along an open gap, a line steps over to another height, or the numbers break from one block to the next",w+000_1,w+003_1,,5762,2934,4670,,,
+PHerc0841_z05376_y02688_x04416,30,left out,5730,3218,4794,-7,-5,,8896,"the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w-007_0,w-005_0,,5730,3218,4794,,,
+PHerc0841_z05376_y02688_x04416,31,left out,5866,3118,4518,4,6,,8320,"the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w+004_2,w+006_0,,5866,3118,4518,,,
+PHerc0841_z05376_y02688_x04416,32,left out,5750,2730,4954,0,2,,6592,the count hangs on which tiles of the winding model were read,w+000_1,w+002_2,,5750,2730,4954,,,
+PHerc0841_z05376_y02688_x04416,33,left out,5626,2978,4774,-4,-3,,6144,the count hangs on which tiles of the winding model were read,w-004_0,w-003_1,,5626,2978,4774,,,
+PHerc0841_z05376_y02688_x04416,34,left out,5434,3034,4814,-3,-1,,6080,"the number changes along an open gap, a line steps over to another height, or the numbers break from one block to the next",w-003_0,w-001_0,,5434,3034,4814,,,
+PHerc0841_z05376_y02688_x04416,35,left out,5570,3094,4914,-9,-8,,5120,"the nearest whole number changes along one and the same layer of the scan, or steps from block to block",w-009_0,w-008_0,,5570,3094,4914,,,
+PHerc0841_z05376_y02688_x04416,36,left out,5834,2734,4762,3,4,,4736,the count hangs on which tiles of the winding model were read,w+003_1,w+004_2,,5834,2734,4762,,,
+PHerc0841_z05376_y02688_x04416,37,left out,5918,3178,4602,3,4,,4416,the count hangs on which tiles of the winding model were read,w+003_1,w+004_2,,5918,3178,4602,,,
+PHerc0841_z05376_y02688_x04416,38,left out,5914,2934,4942,-7,-4,,4288,"the papyrus between two lines does not weigh one sheet, one number holds more papyrus than one sheet, or a piece that no line counts",w-007_0,w-004_1,,5914,2934,4942,,,
+PHerc0841_z05376_y02688_x04416,39,left out,5826,3106,4578,1,3,,4224,the count hangs on which tiles of the winding model were read,w+001_1,w+003_1,,5826,3106,4578,,,
