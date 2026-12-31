@@ -133,7 +133,7 @@ def rise(path, low=(0, 0, 0), side=512):
 
 
 class Crops:
-    """crops by lot, the same ones for the same SEED. An item: scan (1, z, y, x), air 0 and papyrus 1. phase (2, z, y, x), cos and sin of 2 pi times the number. rise (3, z, y, x). known (1, z, y, x), the voxels to learn from, the rest of phase and rise is 0. winding (1, z, y, x) with nan. pack (1, z, y, x).
+    """crops at random, the same ones for the same SEED. An item: scan (1, z, y, x), air 0 and papyrus 1. phase (2, z, y, x), cos and sin of 2 pi times the number. rise (3, z, y, x). known (1, z, y, x), the voxels to learn from, the rest of phase and rise is 0. winding (1, z, y, x) with nan. pack (1, z, y, x).
     LEAST: share of the crop that has to have a number. Works as a torch.utils.data.Dataset, a DataLoader puts the arrays together"""
 
     def __init__(self, paths, side=128, items=10000, seed=0, least=.2, scans=None):

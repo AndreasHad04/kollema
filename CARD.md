@@ -26,7 +26,7 @@ Numbered sheets of 40 Herculaneum papyri: 58,228 crops of 192 voxels, 15,524 cm2
 | voxel size | 8.14 to 9.60 um |
 | download | 6.1 GB in 42 archives of at most 1 GB, a sample of 29 MB to try. archives.csv lists size and hash |
 | scans | not in here, read from the public bucket by the loader |
-| made by | a computer, from the scans and winding surface model v3. On 39 of the 40 papyri the labels were held against surfaces that other people published, the README has the numbers |
+| made from | the scans, with winding surface model v3. On 39 of the 40 papyri the labels were held against surfaces that other people published, the README has the numbers |
 
 ## Good for
 

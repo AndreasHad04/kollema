@@ -40,7 +40,7 @@ def step(w):
 
 
 def places(w, n, r, near=None):
-    """N places by lot with a number, NEAR a whole one"""
+    """N places at random with a number, NEAR a whole one"""
     out = []
     while sum(len(p) for p in out) < n:
         p = r.integers(8, 504, (4 * n, 3))

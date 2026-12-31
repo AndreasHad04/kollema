@@ -1,8 +1,8 @@
 """pairs.py: the table of pairs, drawn from the label files alone. python pairs.py LABELS OUT.csv.gz [--each 40] [--walks 100] [--part PHerc0125 ...]
 apart 1: two points on two sheets that touch, one over the other (4 to 20 voxels between them, the papyrus between them weighs one sheet, code 1).
-apart 0: two points of one sheet. They come from a walk: it starts at a trusted place, by lot, and goes straight ahead over the sheet in steps of 2 voxels. The direction is laid into the sheet at every step, so the line is a shortest way.
+apart 0: two points of one sheet. They come from a walk: it starts at a trusted place, at random, and goes straight ahead over the sheet in steps of 2 voxels. The direction is laid into the sheet at every step, so the line is a shortest way.
 Where the sheet leaves its crop the walk goes on in the next one, on the sheet that passes the same place. It ends where the label is not trusted, has a hole, or where no sheet goes on. So every step between the two points lies in a trusted place.
-near: both points in one crop. far: the second point in another crop, where the sheet can have another number. Both by lot from all steps of the walk after the first 60 voxels of way.
+near: both points in one crop. far: the second point in another crop, where the sheet can have another number. Both at random from all steps of the walk after the first 60 voxels of way.
 straight_voxels is the straight line between the points, along_voxels and along_mm the length of the walk"""
 import argparse
 import csv
@@ -149,7 +149,7 @@ def walks(crops, start, n, rng):
 
 
 def touching(c, n, rng):
-    """n places by lot where two sheets touch: rows as from walks()"""
+    """n places at random where two sheets touch: rows as from walks()"""
     h = c['h']
     with np.errstate(invalid='ignore'):
         d = h[1:] - h[:-1]

@@ -33,7 +33,7 @@ An experiment in numbering every sheet of 40 Herculaneum papyri, to train surfac
 
 ### Why
 
-Where papyrus is pressed, a surface model often draws two touching sheets as one, because its labels never say which sheet lies beside which. I wanted to know whether a computer can number every sheet in a crop well enough to train on it. (A kollema was one sheet of papyrus, glued to the next one to make a roll.)
+Where papyrus is pressed, a surface model often draws two touching sheets as one, because its labels never say which sheet lies beside which. I wanted to know whether every sheet in a crop can be numbered well enough to train on it. (A kollema was one sheet of papyrus, glued to the next one to make a roll.)
 
 ### What I tried
 
@@ -43,7 +43,7 @@ Where papyrus is pressed, a surface model often draws two touching sheets as one
 4. The papyrus between two neighbours is weighed in the scan. If it does not weigh one sheet, there may be a sheet that nobody saw, and the space gets code 3.
 5. New in version 1.2: a [check](#the-check) that does not know the model looks for places where a line may jump. They get code 4.
 
-No sheet was traced by hand. [ANCESTRY.md](ANCESTRY.md) says for every part which scan and which model it comes from and what is left of other people's work. The program that finds the numbers is not part of this release.
+[ANCESTRY.md](ANCESTRY.md) says for every part which scan and which model it comes from and what is left of other people's work. The program that finds the numbers is not part of this release.
 
 ### What came out
 

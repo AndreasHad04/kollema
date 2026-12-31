@@ -1,6 +1,6 @@
 # KOLLEMA 2: 100 cubes of 512 voxels, sheets numbered, with marks where the count is not sure
 
-An experiment: can a computer give every sheet in a cube of 512 voxels its number, one number over the whole cube, also where the papyrus is pressed? Here are 100 such cubes from 29 Herculaneum papyri. There are faults in it. It is not tested yet whether the cubes help a model, that test is running.
+An experiment: can every sheet in a cube of 512 voxels get its number, one number over the whole cube, also where the papyrus is pressed? Here are 100 such cubes from 29 Herculaneum papyri. There are faults in it. It is not tested yet whether the cubes help a model, that test is running.
 
 **How many faults?** The checks and the second counts were made in random cubes and at random places, the shares are over all cubes.
 
@@ -83,8 +83,8 @@ The settings were chosen on 36 cubes of PHerc. 139 with hand traced fibres and f
 - **Pressed packs.** In 42 cubes papyrus fills more than three quarters of the room. There both rims of a sheet can be seen on 62.5% of the area only, in the worst cube on 41.6. Where the rims cannot be seen, there is no telling a right line from a wrong one.
 - **The count from one sheet to the next.** 29.9% of the steps are not certain. One sheet more or one less may lie there, and then every number behind it is one off. These steps are the borders of the packs, `borders.csv` has the place and the price of each of the 1179.
 - **Sheets without a number of their own.** At 320 places picked at random on papyrus far from every line, 5 were a whole sheet that the count had passed over.
-- **Lines that leave their sheet.** 10 on 923.0 cm. The second pass found 9 of 15 jumps that had been put in on purpose, so the true number is nearer 0.36 on 20 cm.
-- **Which way is out.** The numbers grow away from the core. In 8 cubes I could not tell the way, their cards say so.
+- **Lines that leave their sheet.** 10 on 923.0 cm. The second round found 9 of 15 jumps that had been put in on purpose, so the true number is nearer 0.36 on 20 cm.
+- **Which way is out.** The numbers grow away from the core. In 8 cubes the way can't be told, their cards say so.
 - **Three scans with an outer ring that does not line up.** In the scans of PHerc0841, PHerc0358 and PHerc0846B the outer pass sits beside its place ([villa #3165](https://github.com/ScrollPrize/villa/issues/3165)). Seven cubes come from these scans (5, 1 and 1). All seven lie inside the ring: no corner is more than 1,394 voxels from the turning axis, and the outer pass begins at about 1,680. That start was measured in PHerc0358 and taken over for the other two, which were scanned on the same day with the same camera.
 - Every fault that was seen and every place that stayed open stands in the card of its cube with its voxel.
 

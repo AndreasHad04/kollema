@@ -1,6 +1,6 @@
 # Where these labels come from
 
-Every label was computed from the public scans. The model behind all of them is winding surface model v3 of the Vesuvius Challenge (scrollprize, Hugging Face). In five of the seven flat blocks a small net of ours had votes too, and that net learned from surfaces that Forrest published. No sheet was traced by hand.
+Every label was computed from the public scans. The model behind all of them is winding surface model v3 of the Vesuvius Challenge (scrollprize, Hugging Face). In five of the seven flat blocks a small net of ours had votes too, and that net learned from surfaces that Forrest published.
 
 ## The chain
 
