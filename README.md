@@ -4,7 +4,7 @@ Herculaneum papyri with their sheets numbered, to train winding and surface mode
 
 **[KOLLEMA 3.1 is on Hugging Face](https://huggingface.co/datasets/andreashad/kollema-windings)**, and that's the one to take:
 
-- winding model v4 after more training on the sheet counts and fibres the Vesuvius Challenge team marked by hand. At heights it never saw, two places on one sheet get different numbers in 9.7% of the pairs with v4 and in 5.3% with this net. In 28 whole cubes of PHerc. 1667, a scroll it never learned from, 19.0% of the places have a wrong number with v4 and 12.6% with this net, and nearly all of that comes from three of the cubes.
+- winding model v4 after more training on the sheet counts and fibres the Vesuvius Challenge team marked by hand. At heights it never saw, two places on one sheet get different numbers in 9.7% of the pairs with v4 and in 5.3% with this net. In 28 whole cubes of PHerc. 1667, a scroll it never learned from, 17.4% of the places have a wrong number with v4 and 11.1% with this net, and most of that comes from three of the cubes.
 - one command that numbers the sheets anywhere in a scan with it, `python kollema.py count`
 - 141 cubes of 512 voxels and 300 of 256 out of seven scrolls with a number on every sheet. In the best 119 of them 1,409 of 1,441 counts made by hand are right.
 - up to 198 joints in five scrolls, where one sheet of papyrus is glued to the next
